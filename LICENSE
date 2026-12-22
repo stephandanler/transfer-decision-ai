@@ -1,7 +1,3 @@
-This repository uses two licences.
-
-1. Code (all .js, .py, .html build scripts and n8n workflow files): MIT License
-
 MIT License
 
 Copyright (c) 2026 Stephan Danler
@@ -23,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-2. Text, figures and derived data (reports, appendices, Markdown files, images,
-   CSV and JSON files produced in this project): Creative Commons Attribution 4.0
-   International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
-
-Third-party material keeps its own terms. Figures taken from public sources
-(club accounts, LaLiga, UEFA, Transfermarkt, FBref, FMInside, FIFA Index and the
-press) are cited in data/sources/ and are not relicensed here. Player, club and
-competition names are used for analysis only; no affiliation or endorsement is
-implied.

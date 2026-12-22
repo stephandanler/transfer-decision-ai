@@ -1,11 +1,11 @@
 # Transfer decisions with an AI workflow
 
-**Which players should Real Madrid have signed in summer 2026? An LLM workflow that reads the evidence, a deterministic model that does the numbers, and a person who approves every step. Built in n8n with Claude and evaluated on 24 pre-registered test cases.**
+**Which players should Real Madrid have signed in summer 2026? An LLM workflow that reads the evidence, a deterministic model that does the numbers, and a person who approves the evidence and the shortlist. Built in n8n with Claude and evaluated on 24 pre-registered test cases.**
 
 [![Tests](https://github.com/stephandanler/transfer-decision-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/stephandanler/transfer-decision-ai/actions/workflows/tests.yml)
 [![Live demo](https://img.shields.io/badge/live_demo-open-c9a227)](https://stephandanler.github.io/transfer-decision-ai/)
 [![Report](https://img.shields.io/badge/report-PDF-111214)](docs/decision_report.pdf)
-[![Licence](https://img.shields.io/badge/licence-MIT_%2B_CC_BY_4.0-lightgrey)](LICENSE)
+[![Licence](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
 [![Demo: Vinícius is sold and Mbappé injured, and the recommended signings are recalculated](docs/img/demo.gif)](https://stephandanler.github.io/transfer-decision-ai/)
 
@@ -33,7 +33,7 @@ Cutoff 1 June 2026, budget €225m, positions right back, centre back and right 
 | Right wing | Nico Paz, Como | €9m buy-back | Chosen in 27 of 27 sensitivity runs |
 | Centre back | Jan Paul van Hecke, Brighton, or Ibrahima Konaté, free from Liverpool | €54m to €101m, or no fee | The two plans are within about 2% on expected value |
 
-The plan costs €158m and adds €41m a year in squad cost, 29% of the estimated headroom under the LaLiga limit. It was deliberately not scored against what the club actually did: a match would prove neither quality nor foresight.
+With van Hecke, the plan costs €158m and adds €41m a year in squad cost, 29% of the estimated headroom under the LaLiga limit. It was deliberately not scored against what the club actually did: a match would prove neither quality nor foresight.
 
 ## Does the workflow beat a single prompt?
 
@@ -90,4 +90,4 @@ Built by [Stephan Danler](https://github.com/stephandanler), MSc in Management a
 
 I set the question, the rules and the evaluation design, approved or rejected the AI signals and own the recommendation. Claude was my research and coding assistant and wrote most of the code and tests under my direction.
 
-Independent student project, not affiliated with or endorsed by Real Madrid C.F., LaLiga, UEFA or any player. Code under MIT; text, figures and derived data under CC BY 4.0.
+Independent student project, not affiliated with or endorsed by Real Madrid C.F., LaLiga, UEFA or any player. Code under [MIT](LICENSE); text, figures and derived data under [CC BY 4.0](LICENSE-CONTENT.md).
