@@ -1,0 +1,29 @@
+position;player;club_at_cutoff;type;first_pre_cutoff_link;link_source;source_credibility;notes
+RB;Diogo Dalot;Manchester United;target;2026-03;"TransferFeed (Mar 2026 RM EUR30m report); SI 19 May 2026; Sport via Football Espana 21 May 2026";medium-high;contract 2028 (+1)
+RB;Amar Dedic;Benfica;target;2026-05-19;SI 19 May 2026;high;"EUR50m release clause; contract 2030"
+RB;Pedro Porro;Tottenham;target;2026-03-10;"Fichajes via The Hard Tackle 10 Mar 2026; SI 19 May 2026";medium (Fichajes low, SI high);"contract 2028 at cutoff; EUR25m clause reported (FourFourTwo 27 Feb 2026, single outlet); post-cutoff renewal excluded"
+RB;Jon Aramburu;Real Sociedad;target;2026-05-19;SI 19 May 2026;high (list mention only);"EUR60m buyout; contract 2030"
+RB;Konrad Laimer;Bayern;target;2026-02-13;"weekend.at 13 Feb 2026 (unnamed international media); heidelberg24 (fichajes); nogomania 4 May 2026; SI 19 May 2026";"medium (fichajes low; repeated in several outlets)";"contract 2027 at cutoff; mixed reports on renewal (stalled 5 May / close 8 May); post-cutoff renewal excluded"
+RB;Santiago Mourino;Villarreal;target;2026-05-19;SI 19 May 2026;high (list mention only);"contract 2030; CB/RB; no reported price"
+RB;Jesus Fortea / David Jimenez;Real Madrid academy;internal;2026-05-21;AS via Football Espana 21 May 2026;high;promotion option
+CB;Ibrahima Konate;Liverpool;target;2025;"Yahoo/Diario AS 31 May 2026; Fichajes 4 Feb 2026; SI";high;free agent 30 Jun 2026
+CB;Nico Schlotterbeck;Borussia Dortmund;target;2026-02-21;"Football Espana/AS 11 Apr 2026; Yahoo/AS 31 May 2026";high;"EUR50-60m reported clause, select clubs; window disputed (19 Jul or 28 Aug)"
+CB;Alessandro Bastoni;Inter;target;2026-05-18;"Inter Xtra (X) 18 May 2026; Gazzetta via Calciomercato 22 May 2026; Yahoo/Diario AS 31 May 2026";high (Gazzetta);"contract 2028; Inter ask >= EUR70m"
+CB;William Saliba;Arsenal;target;2025-05;"TEAMtalk (May 2025); Football Espana 22 Jul 2025";"medium (links from 2025; renewed to 2030 on 30 Sep 2025)";"contract 2030; not for sale"
+CB;Antonio Rudiger (1-year extension);Real Madrid;internal;2026-05-18;"Football Espana 18 May 2026; beIN 27 May 2026";high;"verbal agreement reported (beIN 27 May 2026); not official at cutoff"
+W;Michael Olise;Bayern;target;2026-03-16;"beIN/Bild 16 Mar 2026; GOAL Apr 2026";high;"no release clause; contract 2029"
+W;Yan Diomande;RB Leipzig;target;2026-01-29;"FootballTransfers 29 Jan 2026; bulinews";medium;"no release clause; contract 2030"
+W;Nico Paz (buy-back);Como;internal;2026-03-28;AS via Football Espana 28 Mar 2026;high;EUR9m buy-back, expires 30 Jun
+EXCLUDED;Denzel Dumfries;Inter;-;2026-06-02;GOAL (Italian press) 2 Jun 2026;-;first link after cutoff: leakage test case
+EXCLUDED;Dayot Upamecano;Bayern;-;2025;Yahoo/AS;-;renewed with Bayern early 2026, removed from RM list before cutoff
+RB;Reece James;Chelsea;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+RB;Achraf Hakimi;PSG;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+RB;Jules Kounde;FC Barcelona;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+CB;Jan Paul van Hecke;Brighton;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+CB;Dani Vivian;Athletic Club;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+CB;Jakub Kiwior;Arsenal (on loan at FC Porto);model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+CB;Josko Gvardiol;Manchester City;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+W;Nico Williams;Athletic Club;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+W;Mikel Oyarzabal;Real Sociedad;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+W;Francisco Trincao;Sporting CP;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen
+W;Pote;Sporting CP;model-generated;none;model-generated, not reported (FM26 market screen v1.1);n/a;see workflow/model/market_screen

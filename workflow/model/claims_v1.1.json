@@ -1,0 +1,62 @@
+{
+ "base": {
+  "portfolio": "Jon Aramburu | Jan Paul van Hecke | Nico Paz (buy-back)",
+  "EV": 4.67,
+  "cash": 158,
+  "yearly": 41.1,
+  "top5_within_pct": 2.6,
+  "top": [
+   {
+    "portfolio": "Jon Aramburu | Jan Paul van Hecke | Nico Paz (buy-back)",
+    "EV": 4.67
+   },
+   {
+    "portfolio": "Jon Aramburu | Ibrahima Konate | Nico Paz (buy-back)",
+    "EV": 4.6
+   },
+   {
+    "portfolio": "Jon Aramburu | William Saliba | Nico Paz (buy-back)",
+    "EV": 4.58
+   },
+   {
+    "portfolio": "Jon Aramburu | No signing | Nico Paz (buy-back)",
+    "EV": 4.57
+   },
+   {
+    "portfolio": "Jon Aramburu | Jakub Kiwior | Nico Paz (buy-back)",
+    "EV": 4.55
+   }
+  ]
+ },
+ "grid": {
+  "RB_Aramburu": 24,
+  "W_Paz": 27,
+  "CB_none": 9,
+  "CB_Kiwior": 0,
+  "CB_vanHecke": 12
+ },
+ "grid_cells": 27,
+ "breakevens": [
+  "cost weight above 0.059: Jon Aramburu / No signing / Nico Paz",
+  "cost weight above 0.111: academy RB (Fortea/Jimenez) / No signing / Nico Paz",
+  "cost weight above 0.312: academy RB (Fortea/Jimenez) / No signing / No signing",
+  "resale weight above 0.068: Jon Aramburu / Josko Gvardiol / Nico Paz",
+  "resale weight above 0.697: Jon Aramburu / Ibrahima Konate / Nico Williams",
+  "budget EUR m below 159: Jon Aramburu / Ibrahima Konate / Nico Paz",
+  "budget EUR m below 110: academy RB (Fortea/Jimenez) / Jan Paul van Hecke / Nico Paz",
+  "budget EUR m below 96: academy RB (Fortea/Jimenez) / Ibrahima Konate / Nico Paz",
+  "budget EUR m below 42: academy RB (Fortea/Jimenez) / No signing / Nico Paz",
+  "budget EUR m below 14: academy RB (Fortea/Jimenez) / No signing / No signing",
+  "budget EUR m below 1: No signing / No signing / No signing"
+ ],
+ "variants": {
+  "n": 10,
+  "RB_Aramburu": 10,
+  "W_Paz": 10,
+  "CB_picks": [
+   "Jan Paul van Hecke",
+   "Jakub Kiwior",
+   "No signing"
+  ]
+ }
+}

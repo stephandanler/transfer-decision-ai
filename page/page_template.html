@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Madrid transfer decision, summer 2026 | AI workflow backtest</title>
+<meta name="description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves.">
+<meta name="author" content="Stephan Danler">
+<link rel="canonical" href="https://stephandanler.github.io/transfer-decision-ai/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stephandanler.github.io/transfer-decision-ai/">
+<meta property="og:title" content="Real Madrid transfer decision, summer 2026"><meta property="og:description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves.">
+<meta property="og:image" content="https://stephandanler.github.io/transfer-decision-ai/img/social_preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111214'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9a227'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#f1f0eb,#0e1015);--paper:light-dark(#fbfaf6,#171a21);--ink:light-dark(#111214,#ecebe6);--mut:light-dark(#5d5f66,#a2a4ab);--line:light-dark(rgba(17,18,20,.13),rgba(236,235,230,.15));--gold:light-dark(#8f6c10,#e0b84e);--goldf:light-dark(#c9a227,#e0b84e);--dot:light-dark(#16171a,#e9e7e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Unbounded,Inter,system-ui,sans-serif;font-weight:700;line-height:1.06;margin:0}
+h1{font-size:clamp(30px,3.6vw,50px)}
+h2{font-size:clamp(26px,3vw,40px);max-width:24ch}
+h3{font-size:16px;font-weight:500;line-height:1.3}
+p{max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17.5px;color:var(--mut);margin:16px 0 0}
+.small{font-size:13.5px;color:var(--mut)}
+header.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);border-color:var(--line);backdrop-filter:blur(8px)}
+.word{display:flex;align-items:center;gap:12px;text-decoration:none}
+.word img{height:48px;width:auto}
+.word b{font:700 15px/1.05 Unbounded,Inter,sans-serif}
+.word small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);margin-top:3px}
+.menu{margin-left:auto;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:16px;height:16px}
+.menu nav{position:absolute;right:0;top:56px;min-width:250px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+.menu nav a{display:block;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+.menu nav a:hover,.menu nav a:focus-visible{background:var(--line)}
+.menu nav a span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.hero{position:relative;padding-top:96px;display:grid;overflow:hidden}
+#pitch{position:relative;width:100%;height:min(100vw,440px);display:block;touch-action:pan-y;cursor:grab}#pitch.grabbing{cursor:grabbing}
+.hint{position:absolute;right:max(5vw,16px);bottom:18px;font-size:12.5px;color:var(--mut);pointer-events:none}
+.fade{display:none}
+.hero-copy{position:relative;max-width:1240px;margin:0 auto;width:100%;display:grid;gap:20px}
+@media(min-width:960px){.hero{min-height:min(96vh,920px)}#pitch{position:absolute;inset:0;height:100%}.fade{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,transparent) 36%,transparent 60%)}.hero-copy{align-self:center;pointer-events:none}.hero-copy > *{max-width:min(560px,43vw);pointer-events:auto}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--goldf);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:14px Inter,sans-serif;min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--goldf);outline-offset:2px}
+.picks{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.pk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.pk:first-child{border-top:0}
+.pk b{font:600 12.5px Unbounded,Inter,sans-serif}
+.pk .who{font-weight:600;font-size:17px}
+.pk .why{display:block;font-size:13.5px;color:var(--mut);font-weight:400}
+.pk .num{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;text-align:end}
+.tag{font-size:12.5px;color:var(--gold);font-weight:600}
+details.more{border-top:1px solid var(--line)}
+details.more > summary{cursor:pointer;list-style:none;display:block;position:relative;padding:16px 34px 16px 0;font-weight:600}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::after{content:"";position:absolute;right:6px;top:calc(50% - 7px);width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+details.more[open] > summary::after{transform:rotate(-135deg);top:calc(50% - 2px)}
+details.more > summary span{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+.ctl{display:grid;gap:14px;padding:0 0 18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+label output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.lr{display:flex;justify-content:space-between;gap:8px}
+select,input[type=range]{width:100%;font:16px Inter,sans-serif;min-height:44px}
+select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--goldf)}
+.tg{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.tg input{width:22px;height:22px;accent-color:var(--goldf)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:700 clamp(20px,2vw,26px) Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.kpi .bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}.kpi .bar i{display:block;height:100%;background:var(--ink)}
+.kpi.warn .bar i{background:#c0392b}
+.sq{display:grid;gap:28px;margin-top:28px;grid-template-columns:minmax(0,1fr)}
+#board{width:100%;aspect-ratio:68/100;display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px}
+@media(min-width:900px){.sq{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}#board{position:sticky;top:84px;width:min(100%,calc((100vh - 110px) * .68));justify-self:center}}
+.grp{margin:0 0 18px}.grp h3{font:600 13px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.grp h3 .rl{text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.pl .r{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13.5px}
+.pl .ag{color:var(--mut);font-size:12.5px;margin-left:8px}
+.pl .stag{display:inline-block;vertical-align:2px;font:600 11.5px/1.6 Inter,sans-serif;padding:0 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px;color:var(--mut)}
+.pl .stag.new{background:var(--goldf);border-color:var(--goldf);color:#111214}.pl .stag.xi{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pl.inj > span:first-child{text-decoration:line-through;text-decoration-color:var(--mut)}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:34px}
+.mv{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 22px 4px;display:grid;align-content:start}
+.mv .pos{font-size:13.5px;color:var(--mut)}
+.mv h3{font:700 clamp(21px,2.1vw,27px)/1.1 Unbounded,Inter,sans-serif;margin:8px 0 6px}
+.mv .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.mv .facts b{display:block;font:700 19px Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.mv .facts span{font-size:12.5px;color:var(--mut)}
+.alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}
+.sig{font-size:13.5px;color:var(--mut);margin:10px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:30px 0 26px}
+.fig{border-top:2px solid var(--ink);padding-top:10px}
+.fig b{display:block;font:700 clamp(28px,3vw,40px) Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acc{max-width:980px}
+.acc details.more > summary{font-size:17px;padding:20px 40px 20px 0}
+.inner{padding:0 0 26px}
+.nrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0;font-variant-numeric:tabular-nums}
+.t{height:11px;border-radius:6px;background:var(--line);overflow:hidden}
+.t i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.nrow.hot .t i{background:var(--goldf)}
+.d{font-size:12px;margin-left:4px}.d.up{color:#c0392b}.d.dn{color:#2e8b57}
+.diff{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.diff b{font:600 12.5px Unbounded,Inter,sans-serif;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.who-b{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin-bottom:6px}
+.who-b.ai{border-color:var(--goldf);color:var(--gold)}
+.who-b.hu{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-weight:500;color:var(--mut);text-align:start;padding:10px 8px;border-bottom:1px solid var(--ink)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fbar{display:flex;align-items:center;gap:8px}.fbar i{height:8px;border-radius:4px;background:var(--ink);display:block}
+ul.clean{padding-left:18px;margin:0}ul.clean li{margin:7px 0}
+footer{padding-bottom:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+footer img{height:30px;width:auto}
+@media(max-width:600px){.word small{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 6px}.qrow > .small{font-weight:600;color:var(--ink)}
+.chip.pri{background:var(--goldf);color:#111214;border-color:var(--goldf);font-weight:600}
+dialog#caseDlg{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+dialog#caseDlg::backdrop{background:rgba(10,11,14,.55);backdrop-filter:blur(3px)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+.dlg > header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dlg > header h2{margin:0;font-size:22px}
+.dlg .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+.dbody{overflow:auto;padding:6px 22px 18px}
+.dbody h3{margin:22px 0 4px;font-size:16px}
+.dlg > footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--paper);border-radius:0 0 20px 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 22px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.crow small{display:block;color:var(--mut);font-size:12.5px}
+.crow select{font:14px Inter,sans-serif;min-height:38px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);max-width:170px}
+.crow.on{background:color-mix(in srgb,var(--goldf) 14%,transparent)}
+.cgrp h4{font:600 12.5px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 4px}
+.uv{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.chip[disabled]{opacity:.55;cursor:default}
+.fn{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+#caseSum{margin:8px 0 0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top" id="hdr">
+  <a class="word" href="#top"><span><b>Summer window 2026</b><small>Real Madrid transfer decision · backtest at 1 June 2026</small></span></a>
+  <details class="menu" id="menu"><summary aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/></g></svg></summary>
+    <nav aria-label="Sections"><a href="#top">The decision<span>Lineup and the three signings</span></a><a href="#board-summary">At a glance<span>Spend, wages, cost limit, registration</span></a><a href="#squad">The squad<span>Starting XI, bench and the 25 registration places</span></a><a href="#moves">The moves<span>Why each player, and the alternatives</span></a><a href="#trust">Why it holds<span>AI reading, robustness, tests, limits</span></a><a href="https://github.com/stephandanler/transfer-decision-ai">Code and report<span>GitHub repository</span></a></nav></details>
+</header>
+<main>
+<section class="hero band" id="top">
+  <canvas id="pitch" aria-label="Rotating dot-field pitch with the projected lineup for the chosen scenario; signings in gold"></canvas><div class="fade"></div><span class="hint" aria-hidden="true">Drag to turn the pitch</span>
+  <div class="hero-copy">
+    <span class="kick"><i></i><span id="scName">Base case · budget €225m</span></span>
+    <h1 id="heroTitle">Sign Aramburu and Paz. Centre back: van Hecke or Konate.</h1>
+    <div class="chips" id="presets" aria-label="Scenario"><button class="chip" type="button" data-c="base" aria-pressed="true">Base case</button><button class="chip" type="button" data-c="custom" aria-pressed="false" aria-haspopup="dialog">Custom case…</button></div>
+    <p class="small" id="caseSum"></p>
+    <div class="qrow"><span class="small">Rate players by</span><div class="chips" id="qual" aria-label="Quality basis"><button class="chip" type="button" data-q="model" aria-pressed="true">Model score</button><button class="chip" type="button" data-q="fm" aria-pressed="false">FM26 overall rating</button></div></div>
+    <p class="small" id="qualNote" style="margin:0 0 14px"></p>
+    <div class="picks" id="picks" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="board-summary" style="padding-block:clamp(28px,4vw,52px)"><div class="wrap">
+  <h2 style="font-size:clamp(22px,2.4vw,30px)">At a glance</h2>
+  <p class="small" id="bsScen" style="margin:8px 0 0"></p>
+  <p id="bsText" style="margin:10px 0 0;max-width:820px"></p>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band" id="squad"><div class="wrap">
+  <h2>The squad of 25</h2>
+  <p class="lede" id="squadLede"></p>
+  <div class="sq">
+    <canvas id="board" aria-label="Top-down dot pitch with the likely starting eleven for the chosen scenario; signings in gold"></canvas>
+    <div id="benchList"></div>
+  </div>
+</div></section>
+
+<section class="band" id="moves" style="background:var(--paper)"><div class="wrap">
+  <h2 id="movesTitle">The three moves</h2>
+  <p class="lede" id="movesLede"></p>
+  <div class="moves" id="moveCards"></div>
+  <div class="acc" style="margin-top:28px">
+    <details class="more"><summary>Ranking of the best portfolios<span>The judge may move to rank 2 or 3 only within 5% of rank 1</span></summary><div class="inner" id="ports"></div></details>
+    <details class="more"><summary>Why these positions<span>Need score by position; a sale or long injury at another position opens a replacement shortlist there</span></summary><div class="inner"><div id="needBars"></div><p id="sit" class="small" style="margin-top:14px"></p></div></details>
+  </div>
+</div></section>
+
+<section class="band" id="trust"><div class="wrap">
+  <h2>Why the recommendation holds</h2>
+  <p class="lede">Every number comes from data dated on or before 1 June 2026. An AI read the evidence once, a person approved what it changed, and code does the arithmetic.</p>
+  <div class="figs" id="figs"></div>
+  <div class="acc">
+    <details class="more"><summary>What the AI read, and what it changed<span id="aiSub"></span></summary><div class="inner"><p id="aiLede" style="margin-top:0"></p><div id="aiEffect"></div><h3 style="margin:22px 0 4px">Differences a person decided</h3><div id="diffs"></div></div></details>
+    <details class="more"><summary>How robust each pick is<span>27 pre-registered combinations of budget, cost weight and resale weight</span></summary><div class="inner" id="grid"></div></details>
+    <details class="more"><summary>How the workflow works<span>Who does what: AI, code, people</span></summary><div class="inner"><div class="steps" id="steps"></div></div></details>
+    <details class="more"><summary>How it was tested<span id="evalSub"></span></summary><div class="inner"><p id="evalLede" style="margin-top:0"></p><div class="scroll" style="margin-bottom:22px"><table class="stack" id="evalTable"><thead></thead><tbody></tbody></table></div><h3 style="margin:0 0 6px">What was frozen before the results</h3><div class="scroll"><table class="stack" id="freeze"><thead><tr><th>When</th><th>Frozen before results</th><th>Record</th></tr></thead><tbody></tbody></table></div></div></details>
+    <details class="more"><summary>All options the model weighed<span id="optSub"></span></summary><div class="inner"><div class="chips" id="posFilter"></div><div class="scroll" style="margin-top:12px"><table class="stack" id="optTable"><thead><tr><th>Option</th><th>Club at cutoff</th><th class="n">Age</th><th class="n">Fee €m</th><th class="n">Quality</th><th>Deal chance</th><th class="n">EV</th></tr></thead><tbody></tbody></table></div></div></details>
+    <details class="more"><summary>Limits to keep in mind<span>What this backtest cannot tell you</span></summary><div class="inner"><ul class="clean" id="risks"></ul></div></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <p class="small" style="margin:0">Built by <a href="https://github.com/stephandanler">Stephan Danler</a>, WHU Otto Beisheim School of Management, December 2026. <a href="https://github.com/stephandanler/transfer-decision-ai">Code, report and evaluation on GitHub</a>. An independent student project, not affiliated with or endorsed by Real Madrid or any other club. Data dated on or before 1 June 2026; game ratings are proxies, not facts. <span id="build"></span></p>
+</div></footer>
+<dialog id="caseDlg" aria-labelledby="caseH">
+  <form method="dialog" class="dlg">
+    <header><h2 id="caseH">Custom case</h2><button class="x" value="cancel" aria-label="Close without changes">×</button></header>
+    <div class="dbody">
+      <div class="ctl" style="margin-top:14px"><label for="budget"><span class="lr">Budget for fees and first-season wages <output id="budgetOut"></output></span><input type="range" id="budget" min="150" max="300" step="5" value="225"></label></div>
+      <h3>Who is available next season?</h3>
+      <p class="small" style="margin:0">Sold: leaves this summer. Injured: misses about 70% of the season (the frozen model's long-injury setting). Unavailable long-term: misses the whole season but stays registered. Carvajal and Alaba leave anyway (contracts end).</p>
+      <div id="cPlayers"></div>
+      <h3>Positions to strengthen</h3>
+      <p class="small" style="margin:0 0 10px">Right back, centre back and right wing are always searched. Goalkeeper, left back, midfield and striker open automatically when a first-team player there is unavailable, or select them here. Every position has at least 10 options. If two or more key players of one unit (goalkeepers, defence, midfield, attack) are missing, the case is extraordinary: three galácticos per position join the search and the plan must sign at least one where the budget allows.</p>
+      <div class="chips" id="cPos" aria-label="Positions to strengthen"></div>
+      <details class="more" style="margin-top:18px"><summary>Targets not available<span id="cUnSub">Take options out of the search</span></summary><div class="inner" id="cUnav"></div></details>
+      <details class="more"><summary>Model settings<span>Cost weight, signal set, realism and willingness</span></summary><div class="inner"><div class="ctl">
+        <label for="lambda"><span class="lr">Weight on yearly cost <output id="lambdaOut"></output></span><input type="range" id="lambda" min="0" max="0.15" step="0.005" value="0.05"></label>
+        <div class="chips" id="mode" aria-label="Feasibility signals"><button class="chip" type="button" data-m="approved" aria-pressed="true">Signals read by the AI, approved</button><button class="chip" type="button" data-m="hand" aria-pressed="false">Hand-coded signals</button></div>
+        <label class="tg" for="realism"><input type="checkbox" id="realism" checked>Realism factors (selling club, contract, rivals)</label>
+        <label class="tg" for="willingness"><input type="checkbox" id="willingness" checked>Player willingness</label></div></div></details>
+    </div>
+    <footer><button type="button" class="chip" id="cReset">Reset to base settings</button><button class="chip pri" value="apply" id="cApply">Show this case</button></footer>
+  </form>
+</dialog>
+<script>
+// Display only: the data files use unaccented names as keys; show the correct spelling on screen.
+(() => { const N = {"Konate": "Konaté", "Mbappe": "Mbappé", "Vinicius": "Vinícius", "Militao": "Militão", "Tchouameni": "Tchouaméni", "Rudiger": "Rüdiger", "Guler": "Güler", "Fran Garcia": "Fran García", "Dedic": "Dedić", "Trincao": "Trincão", "Mourino": "Mouriño", "Jesus Fortea": "Jesús Fortea", "David Jimenez": "David Jiménez", "Kounde": "Koundé", "Josko": "Joško"}, re = new RegExp('\\b(' + Object.keys(N).join('|') + ')(?![\\w\\u00C0-\\u024F])', 'g');
+  const fix = (s) => s.replace(re, (m) => N[m]);
+  const ft = CanvasRenderingContext2D.prototype.fillText, mt = CanvasRenderingContext2D.prototype.measureText;
+  CanvasRenderingContext2D.prototype.fillText = function (s, ...a) { return ft.call(this, fix(String(s)), ...a); };
+  CanvasRenderingContext2D.prototype.measureText = function (s) { return mt.call(this, fix(String(s))); };
+  const walk = (n) => { if (n.nodeType === 3) { if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) return; const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(n.tagName)) n.childNodes.forEach(walk); };
+  walk(document.body); new MutationObserver((ms) => ms.forEach((m) => m.type === 'characterData' ? walk(m.target) : m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true, characterData: true }); })();
+</script>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+__MODEL__
+</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const B0 = D.bundle, AP = D.approved;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POS = {RB:'Right back',CB:'Centre back',W:'Right wing',GK:'Goalkeeper',LB:'Left back',CM:'Midfield',CF:'Striker'};
+const last = (n) => n === 'No signing' ? 'No signing' : String(n).replace(/^(Jon|Jan Paul|Jakub|Nico|Francisco|Ibrahima|Pedro|Diogo|Konrad|Michael|Yan|William|Alessandro|Antonio|Amar|Reece|Achraf|Santiago|Jesus|Josko|David|Mike|Jordan|Mile|Giorgi|Unai|Maximilian|Marc|Nuno|Miloš|Andrea|Bruno|Scott|Moisés|Enzo|Vangelis|Samu|Gonçalo|Patrik|Luis|Loïs|Mario|Dejan|Rafael|Riccardo|Joshua|Rúben|Alejandro|Ousmane|Bukayo|Erling|Lautaro|Marcus|Gianluigi|Gregor|William|Declan|Federico) /, '').replace(' (1-year extension)', ' (1-yr ext.)');
+const eur = (x) => '€' + Math.round(x) + 'm';
+// Quality basis: 'model' = the frozen quality score Q (FM26 position composite, availability, age);
+// 'fm' = the same formula with FM26 overall ability in place of the position composite (sensitivity).
+const fmAb = (n) => D.fmAbility[n] ?? D.fmOptions[n];
+const toFm = (b) => ({ squad: b.squad,
+  incumbents: b.incumbents.map(i => fmAb(i.name) != null ? Object.assign({}, i, { comp: fmAb(i.name) }) : i),
+  options: b.options.map(o => fmAb(o.player) != null && o.avail_injury != null ? Object.assign({}, o, { Q: +(0.7 * fmAb(o.player) + 30 * o.avail_injury + (o.ageAdj || 0)).toFixed(1) }) : o) });
+const SL0 = D.shortlists; const SLfm = Object.assign({}, SL0, toFm({ squad: [], incumbents: SL0.incumbents, options: SL0.options }));
+const GAL0 = D.galacticos; const GALfm = Object.assign({}, GAL0, { options: toFm({ squad: [], incumbents: [], options: GAL0.options }).options });
+const bundle = (m) => { const b = m === 'hand' || !AP ? B0 : applySignalSet(B0, AP, 'approved'); return S.qual === 'fm' ? toFm(b) : b; };
+const run = (m, sc, opt) => runModel(bundle(m), sc || {}, opt || {});   // base case: the frozen model (v1.1.1), unchanged
+const runCase = (c, opt) => runCustom(bundle(c.mode), S.qual === 'fm' ? SLfm : SL0, { status: c.status, positions: c.positions, budget: c.budget, unavailable: c.unavail }, opt, S.qual === 'fm' ? GALfm : GAL0);
+const SL = SL0;
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+addEventListener('scroll', () => $('hdr').classList.toggle('solid', scrollY > 40), { passive: true });
+$('menu').addEventListener('click', (e) => { if (e.target.closest('a')) $('menu').open = false; });
+
+const DEF = () => ({ budget: 225, status: {}, positions: [], unavail: [], lambda: 0.05, realism: true, willingness: true, mode: AP ? 'approved' : 'hand' });
+const S = { qual: 'model', preset: 'base', c: DEF() };
+const cur = () => S.preset === 'base' ? DEF() : S.c;
+const ST = { available: 'Available', sold: 'Sold', injured: 'Injured', out: 'Unavailable long-term' };
+const downOf = (c, k) => Object.keys(c.status).filter(n => c.status[n] === k);
+let R = null;
+
+// Squad plan for the pictures only (the model compares players on its own quality scale Q).
+// Registered squad: players staying + signings; LaLiga and the Champions League (List A) both allow 25; academy players
+// (numbers 26+) do not count. Starting XI: highest FM26 overall ability per position among fit registered players;
+// Vinícius plays left wing, the best other winger right. A signing starts only if he is rated above the incumbent.
+const SLOTS = [['GK',0,-46],['LB',-24,-28],['CB',-9,-31],['CB',9,-31],['RB',24,-28],['CM',-16,-9],['CM',0,-13],['CM',16,-9],['LW',-22,13],['CF',0,19],['RW',22,13]];
+const ACADEMY = new Set(['Thiago Pitarch']); const LIMIT = 25;
+const ABIL = (n) => D.fmAbility[n] ?? D.fmOptions[n] ?? 0;
+const SIDE = { Bellingham: 'L', Guler: 'L', Ceballos: 'L', 'Phil Foden': 'L', 'Scott McTominay': 'L', 'Bruno Guimarães': 'L', Valverde: 'R', 'Martin Ødegaard': 'R', Vitinha: 'R', 'Enzo Fernández': 'R', Tchouameni: 'C', Camavinga: 'C', 'Thiago Pitarch': 'C', 'Sandro Tonali': 'C', 'Declan Rice': 'C', Rodri: 'C', 'Moisés Caicedo': 'C' };
+function squadPlan(r) {
+  const signings = r.top[0].picks.filter(p => p.player !== 'No signing');
+  const ext = signings.some(p => /Rudiger \(1-year extension\)/.test(p.player));
+  const leaving = B0.squad.filter(p => p.dep >= 1 || (p.name === 'Rudiger' && !ext)).map(p => ({ name: p.name, pos: p.pos, why: p.dep >= 1 ? 'contract ends' : 'contract ends (no extension)' }));
+  const cs = cur(); for (const n of downOf(cs, 'sold')) if (!leaving.some(p => p.name === n)) leaving.push({ name: n, pos: (B0.squad.find(p => p.name === n) || {}).pos, why: 'sold in this case' });
+  const gone = new Set(leaving.map(p => p.name));
+  let pool = B0.squad.filter(p => !gone.has(p.name)).map(p => ({ name: p.name, label: p.name, pos: p.pos, ab: ABIL(p.name), isNew: false, injured: ['injured', 'out'].includes(cs.status[p.name]), out: cs.status[p.name] === 'out', min: p.minutes || 0 }));
+  for (const sgn of signings) { if (/Rudiger \(1-year extension\)/.test(sgn.player)) continue;
+    pool.push({ name: sgn.player, label: last(sgn.player).replace(' (buy-back)', ''), pos: sgn.position, ab: ABIL(sgn.player), isNew: true, injured: false, min: 0 }); }
+  const academy = pool.filter(p => ACADEMY.has(p.name)); pool = pool.filter(p => !ACADEMY.has(p.name));
+  pool.sort((a, b) => (b.ab - a.ab) || (b.min - a.min));
+  const notReg = []; while (pool.length > LIMIT) { const k = pool.map(p => p.pos !== 'GK').lastIndexOf(true); notReg.push(pool.splice(k, 1)[0]); }
+  const fit = pool.filter(p => !p.injured); const used = new Set();
+  const take = (pos, pred) => { const p = fit.find(x => x.pos === pos && !used.has(x.name) && (!pred || pred(x))); if (p) used.add(p.name); return p; };
+  const xiBy = {}; const mids = [take('CM'), take('CM'), take('CM')].filter(Boolean);
+  const mid = {}; for (const side of ['C', 'L', 'R']) { const m = mids.find(x => !x.at && SIDE[x.name] === side); if (m) { m.at = side; mid[side] = m; } }
+  for (const side of ['C', 'L', 'R']) if (!mid[side]) { const m = mids.find(x => !x.at); if (m) { m.at = side; mid[side] = m; } }
+  const lw = take('W', x => x.name === 'Vinicius') || take('W'); const rw = take('W');
+  const cbs = [take('CB'), take('CB')];
+  const xi = SLOTS.map(([slot, x, z]) => { let p;
+    if (slot === 'CM') p = mid[x < 0 ? 'L' : x > 0 ? 'R' : 'C']; else if (slot === 'LW') p = lw; else if (slot === 'RW') p = rw;
+    else if (slot === 'CB') p = cbs[x < 0 ? 0 : 1]; else p = take(slot);
+    return { x, z, slot, name: p ? p.label : '–', full: p ? p.name : '', isNew: !!(p && p.isNew), ab: p ? p.ab : 0 }; });
+  const inXI = new Set(xi.map(p => p.full)); const bench = pool.filter(p => !inXI.has(p.name));
+  const role = {}; for (const sgn of signings) role[sgn.player] = /Rudiger \(1-year extension\)/.test(sgn.player) ? 'extension' : inXI.has(sgn.player) ? 'starts' : 'squad';
+  return { xi, bench, academy, notReg, leaving, registered: pool.length, role };
+}
+let PLAN = null;
+const Pitch = (() => {
+  const cv = $('pitch'), ctx = cv.getContext('2d'); const base = []; let men = [], pl = [];
+  const add = (a, x, y, z, k) => a.push([x, y, z, k]);
+  for (let x = -34; x <= 34; x += 3.2) for (let z = -52; z <= 52; z += 3.2) add(base, x + (Math.random() - .5) * .8, 0, z + (Math.random() - .5) * .8, 0);
+  const line = (x1, z1, x2, z2) => { const n = Math.ceil(Math.hypot(x2 - x1, z2 - z1) / .9); for (let i = 0; i <= n; i++) add(base, x1 + (x2 - x1) * i / n, 0, z1 + (z2 - z1) * i / n, 1); };
+  const rect = (x1, z1, x2, z2) => { line(x1, z1, x2, z1); line(x2, z1, x2, z2); line(x2, z2, x1, z2); line(x1, z2, x1, z1); };
+  rect(-34, -52, 34, 52); line(-34, 0, 34, 0); rect(-20, -52, 20, -36); rect(-9, -52, 9, -46.5); rect(-20, 36, 20, 52); rect(-9, 46.5, 9, 52);
+  for (let a = 0; a < 6.283; a += .09) add(base, 9 * Math.cos(a), 0, 9 * Math.sin(a), 1);
+  let W = 0, H = 0, rot = -.35, tilt = .62, tr = rot, tt = tilt, ink, gold, paper;
+  const probe = document.createElement('span'); probe.hidden = true; document.body.appendChild(probe);
+  const col = (v) => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+  const proj = (x, y, z0) => { const z = -z0, c = Math.cos(rot), s = Math.sin(rot); let X = x * c - z * s, Z = x * s + z * c; const ct = Math.cos(tilt), st = Math.sin(tilt);
+    const Y = y * ct - Z * st; Z = y * st + Z * ct; const wide = W >= 960; const f = wide ? Math.min(W * .78, H * 1.45) : Math.min(W * 1.5, H * 1.6), d = 150; const k = f / (d - Z);
+    return [W * (wide ? .72 : .5) + X * k, H * (wide ? .52 : .5) - Y * k, k, Z]; };
+  const dots = (arr) => { for (const [x, y, z, k] of arr) { const [px, py, sc, Z] = proj(x, y, z); if (px < -5 || px > W + 5) continue; const a = Math.max(.15, Math.min(1, 1.3 - (60 - Z) / 140));
+    ctx.globalAlpha = k === 0 ? a * .35 : a; ctx.fillStyle = k === 3 ? gold : ink; const r = (k === 0 ? .9 : k === 1 ? 1.1 : 1.25) * sc * .55; ctx.fillRect(px - r / 2, py - r / 2, r, r); } };
+  function frame(t) { if (!W) { if (!reduce) requestAnimationFrame(frame); return; }
+    if (!reduce && t) tr += Math.sin(t / 9000) * .0006; rot += (tr - rot) * .05; tilt += (tt - tilt) * .05;
+    ctx.clearRect(0, 0, W, H); dots(base); dots(pl);
+    ctx.globalAlpha = 1; ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
+    for (const m of men) { const [px, py] = proj(...m.top); const w = ctx.measureText(m.s.name).width + 12;
+      ctx.fillStyle = m.s.isNew ? gold : paper; ctx.globalAlpha = m.s.isNew ? 1 : .88; ctx.fillRect(px - w / 2, py - 17, w, 19);
+      ctx.globalAlpha = 1; ctx.fillStyle = m.s.isNew ? '#111214' : ink; ctx.fillText(m.s.name, px, py - 3.5); }
+    if (!reduce) requestAnimationFrame(frame); }
+  const colours = () => { ink = col('--dot'); gold = col('--goldf'); paper = col('--paper'); if (reduce) frame(); };
+  const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); colours(); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const themeObs = new MutationObserver(colours); themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colours);
+  // click (or touch) and drag to turn the pitch; up and down changes the viewing angle
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, r: tr, t: tt }; cv.setPointerCapture(e.pointerId); cv.classList.add('grabbing'); });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; tr = drag.r + (e.clientX - drag.x) * .006; tt = Math.max(.4, Math.min(1.35, drag.t + (e.clientY - drag.y) * .004)); if (reduce) { rot = tr; tilt = tt; frame(); } });
+  const end = () => { drag = null; cv.classList.remove('grabbing'); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  if (!reduce) requestAnimationFrame(frame);
+  const set = (L) => { pl = []; men = [];
+    for (const s of L) { const k = s.isNew ? 3 : 2;
+      for (let h = 0; h < 7; h += .55) { const r = h < 1.2 ? 1.1 : h > 5.6 ? .55 + (7 - h) * .35 : 1.05 - h * .03; const n = Math.max(6, Math.round(r * 11));
+        for (let j = 0; j < n; j++) { const a = j / n * 6.283 + h; add(pl, s.x + r * Math.cos(a), h, s.z + r * Math.sin(a), k); } }
+      men.push({ s, top: [s.x, 8.6, s.z] }); }
+    if (reduce && W) frame(); };
+  return { set };
+})();
+
+
+// static bird's-eye pitch in the same dot style
+const Board = (() => {
+  const cv = $('board'), ctx = cv.getContext('2d'); let W = 0, H = 0, last = null;
+  const probe = document.createElement('span'); probe.hidden = true; document.body.appendChild(probe);
+  const col = (v) => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+  const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (last) draw(last); };
+  const P = (x, z) => { const m = 0.06 * W; return [m + (x + 34) / 68 * (W - 2 * m), m + (52 - z) / 104 * (H - 2 * m)]; };
+  function draw(plan) { last = plan; if (!W) return; const ink = col('--dot'), gold = col('--goldf'), paper = col('--paper');
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = ink;
+    const step = W / 46; ctx.globalAlpha = .22; for (let x = -34; x <= 34; x += 68 / 34) for (let z = -52; z <= 52; z += 104 / 52) { const [a, b] = P(x, z); ctx.fillRect(a - .8, b - .8, 1.6, 1.6); }
+    ctx.globalAlpha = .9; const dotLine = (x1, z1, x2, z2) => { const n = Math.ceil(Math.hypot(x2 - x1, z2 - z1) / .7); for (let i = 0; i <= n; i++) { const [a, b] = P(x1 + (x2 - x1) * i / n, z1 + (z2 - z1) * i / n); ctx.fillRect(a - 1, b - 1, 2, 2); } };
+    const rect = (x1, z1, x2, z2) => { dotLine(x1, z1, x2, z1); dotLine(x2, z1, x2, z2); dotLine(x2, z2, x1, z2); dotLine(x1, z2, x1, z1); };
+    rect(-34, -52, 34, 52); dotLine(-34, 0, 34, 0); rect(-20, -52, 20, -36); rect(-9, -52, 9, -46.5); rect(-20, 36, 20, 52); rect(-9, 46.5, 9, 52);
+    for (let a = 0; a < 6.283; a += .07) { const [u, v] = P(9 * Math.cos(a), 9 * Math.sin(a)); ctx.fillRect(u - 1, v - 1, 2, 2); }
+    ctx.globalAlpha = 1; const R0 = Math.max(9, W / 34);
+    for (const p of plan.xi) { const [u, v] = P(p.x, p.z); ctx.fillStyle = p.isNew ? gold : ink;
+      for (let rr = R0 * .25; rr <= R0; rr += R0 * .25) { const n = Math.round(rr * 1.4); for (let i = 0; i < n; i++) { const a = i / n * 6.283; ctx.fillRect(u + rr * Math.cos(a) - 1, v + rr * Math.sin(a) - 1, 2, 2); } }
+      ctx.font = `600 ${Math.max(11, Math.round(W / 46))}px Inter, sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(p.name).width + 12, th = Math.max(18, W / 30);
+      ctx.fillStyle = p.isNew ? gold : paper; ctx.globalAlpha = .95; ctx.fillRect(u - tw / 2, v + R0 + 4, tw, th); ctx.globalAlpha = 1;
+      ctx.fillStyle = p.isNew ? '#111214' : ink; ctx.fillText(p.name, u, v + R0 + 4 + th * .7); } }
+  new ResizeObserver(size).observe(cv);
+  new MutationObserver(() => last && draw(last)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => last && draw(last));
+  return { draw: (plan) => { draw(plan); squadList(plan); boardSummary(plan); } };
+})();
+const GROUPS = [['Goalkeepers', ['GK']], ['Defenders', ['RB', 'CB', 'LB']], ['Midfielders', ['CM']], ['Forwards', ['W', 'CF']]];
+function glance(plan, t, sg, fees, wages, starts) {
+  const c = cur(), bud = c.budget, spare = bud - t.cash, lst = (a) => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a.slice(-1);
+  const sold = downOf(c, 'sold'), inj = downOf(c, 'injured'), out = downOf(c, 'out'); const p = [];
+  if (S.preset === 'base') p.push(`Base case: only the contracts that end leave (${lst(plan.leaving.map(x => x.name))}), nobody else is sold or injured, budget €225m.`);
+  else { const d = [sold.length && 'sell ' + lst(sold), inj.length && lst(inj) + ' injured for most of the season', out.length && lst(out) + ' out for the whole season', c.positions.length && 'also strengthen ' + lst(c.positions.map(x => POS[x].toLowerCase())), c.unavail.length && c.unavail.length + ' target' + (c.unavail.length > 1 ? 's' : '') + ' unavailable'].filter(Boolean);
+    p.push(`This case: ${d.length ? d.join('; ') : 'same squad as the base case'}; budget ${eur(bud)}.`); }
+  if (!sg.length) p.push('No option improves the squad enough to justify its cost, so the model keeps the money.');
+  else { p.push(`The model signs ${NUM[sg.length] || sg.length} player${sg.length > 1 ? 's' : ''} (${lst(sg.map(x => last(x.player).replace(' (buy-back)', '')))}) for ${eur(fees)} in fees plus ${eur(wages)} in first-season wages, ${eur(t.cash)} of the ${eur(bud)} budget.`);
+    if (spare >= 5) p.push(t.yearly > 0.93 * 141 ? `The remaining ${eur(spare)} stays unspent because the LaLiga squad-cost limit is almost reached.` : `The remaining ${eur(spare)} stays unspent: no further option adds enough quality for its cost and deal chance.`); }
+  p.push(`Each season the signings add ${eur(t.yearly)} in squad cost (fee spread over five years, plus wages), ${Math.round(t.yearly / 141 * 100)}% of the estimated €141m LaLiga headroom.`);
+  p.push(`${plan.registered} of ${LIMIT} registration places are used${plan.registered < LIMIT ? ` (${LIMIT - plan.registered} free)` : ''}${sg.length ? `; ${starts} of the signing${sg.length > 1 ? 's' : ''} would start on FM26 ratings` : ''}.`);
+  p.push('Expected value is in model units (quality gain weighted by need and deal chance, minus a cost charge): use it to compare cases, not as money.');
+  return p.join(' '); }
+function boardSummary(plan) {
+  const t = R.top[0], sg = t.picks.filter(p => p.player !== 'No signing');
+  const fees = sg.reduce((a, p) => a + (p.fee || 0), 0), cash = t.cash, wages = cash - fees;
+  const starts = sg.filter(p => PLAN.role[p.player] === 'starts').length;
+  const k = (v, l, frac, warn) => `<div class="kpi ${warn ? 'warn' : ''}"><b>${v}</b><span>${l}</span>${frac != null ? `<div class="bar"><i style="width:${Math.min(100, frac * 100).toFixed(0)}%"></i></div>` : ''}</div>`;
+  $('bsScen').textContent = scLabel() + '. Updates with every scenario.';
+  $('bsText').textContent = glance(plan, t, sg, fees, wages, starts);
+  $('kpis').innerHTML = [
+    k(sg.length ? `${sg.length}` : '0', `signing${sg.length === 1 ? '' : 's'} · ${starts} start${starts === 1 ? 's' : ''}, ${sg.length - starts} add depth`),
+    k(eur(fees), 'transfer fees'),
+    k(eur(wages), 'first-season wages and bonuses of the signings'),
+    k(`${eur(cash)} / ${eur(cur().budget)}`, 'used of the summer budget', cash / cur().budget, cash > cur().budget),
+    k(`${eur(t.yearly)} / €141m`, 'added yearly cost vs LaLiga squad-cost headroom', t.yearly / 141, t.yearly > 141),
+    k(`${plan.registered} / ${LIMIT}`, 'registration places (LaLiga and Champions League)', plan.registered / LIMIT, plan.registered > LIMIT),
+    k(plan.leaving.length + '', 'leaving: ' + plan.leaving.map(p => p.name).join(', ')),
+    k(t.EV.toFixed(2), 'expected value of the plan (model units)'),
+  ].join('');
+}
+function squadList(plan) {
+  const xi = new Set(plan.xi.map(p => p.full)); const all = plan.xi.map(p => p.full).filter(Boolean).map(n => [...plan.bench].concat([]).find(b => b.name === n) || null);
+  const reg = [...plan.bench]; for (const p of plan.xi) if (p.full) reg.push({ name: p.full, label: p.name, pos: null, ab: p.ab, isNew: p.isNew });
+  const byName = {}; for (const p of B0.squad) byName[p.name] = p.pos; for (const pk of R.top[0].picks) byName[pk.player] = pk.position;
+  const nNew = reg.filter(p => p.isNew).length, nNewXI = plan.xi.filter(p => p.isNew).length;
+  $('squadLede').textContent = `${plan.registered} of ${LIMIT} registration places used (LaLiga and the Champions League both allow 25). Starting XI by FM26 overall ability: ${nNewXI} of ${nNew} signing${nNew === 1 ? '' : 's'} start${nNewXI === 1 ? 's' : ''}${nNew > nNewXI ? ', the rest add depth' : ''}.`;
+  const AGE = {}; for (const q of B0.squad) AGE[q.name] = q.age; for (const o of B0.options.concat(SL.options, GAL0.options)) AGE[o.player] = o.age;
+  const POT = (n) => { const v = n in D.fmPotential.squad ? D.fmPotential.squad[n] : D.fmPotential.options[n]; return v === undefined ? '–' : v === null ? 'dyn.' : v; };
+  const row = (p, tags, cls) => `<div class="pl ${cls || ''}"><span>${esc(p.label || p.name)}${tags}<small class="ag">${AGE[p.name] ? AGE[p.name] + ' yrs' : ''}</small></span><span class="r">${p.ab ? p.ab + ' / ' + POT(p.name) : 'not rated'}</span></div>`;
+  let h = `<p class="small" style="margin:0 0 12px"><b style="color:var(--ink)">FM26 rating, current / potential</b> (right column), from Football Manager 26 via FMInside, database 26.2.0, read December 2026¹. "dyn." = the game sets no fixed potential. Age on 1 July 2026. Potential is shown for context only; the model uses current quality plus an age curve.</p>` + GROUPS.map(([g, ps]) => { const list = reg.filter(p => ps.includes(byName[p.name] || p.pos)).sort((a, b) => (xi.has(b.name) - xi.has(a.name)) || (b.ab - a.ab));
+    return `<div class="grp"><h3><span>${g} · ${list.length}</span><span class="rl">Current / potential rating</span></h3>${list.map(p => row(p, (xi.has(p.name) ? '<span class="stag xi">XI</span>' : '') + (p.isNew ? '<span class="stag new">new</span>' : '') + (p.injured ? `<span class="stag">${p.out ? 'out long-term' : 'injured'}</span>` : ''), p.injured ? 'inj' : '')).join('')}</div>`; }).join('');
+  if (plan.notReg.length) h += `<div class="grp"><h3>Over the 25 limit · not registered</h3>${plan.notReg.map(p => row(p, p.isNew ? '<span class="stag new">new</span>' : '')).join('')}</div>`;
+  h += `<p class="small">Academy, outside the 25: ${plan.academy.map(p => esc(p.name)).join(', ') || 'none'}. Leaving: ${plan.leaving.map(p => esc(p.name) + ' (' + esc(p.why) + ')').join(', ')}.</p>`;
+  h += `<p class="fn">¹ Football Manager is used as a proxy rating scale: it has one of the most in-depth public databases on footballers, with attribute-level ratings for players across leagues, built by a large scouting network. It is the best source available without a club's internal scouting material, which could replace it in the same place. Ratings are a game's judgement, not facts.</p>`;
+  $('benchList').innerHTML = h;
+}
+// ---- scenario controls: Base case, or a custom case built in the dialog (draft until "Show this case")
+let DR = null; const dlg = $('caseDlg');
+const SLINC = new Set(SL.incumbents.map(i => i.name)); const posOfSq = Object.fromEntries(B0.squad.map(p => [p.name, p.pos]));
+const holesOf = (c) => [...new Set(Object.keys(c.status).filter(n => c.status[n] !== 'available' && SLINC.has(n)).map(n => posOfSq[n]))];
+const POOL = B0.options.filter(o => o.sell_case !== 'internal').concat(SL.options.filter(o => !B0.options.some(b => b.player === o.player)), GAL0.options);
+const GALN = (pos, n) => (GAL0.galacticos[pos] || []).some(g => n === g || n.startsWith(g + ' '));
+function drawDlg() {
+  $('budget').value = DR.budget; $('budgetOut').textContent = eur(DR.budget); $('lambda').value = DR.lambda; $('lambdaOut').textContent = DR.lambda.toFixed(3);
+  $('realism').checked = DR.realism; $('willingness').checked = DR.willingness; $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === DR.mode));
+  $('cPlayers').innerHTML = GROUPS.map(([g, ps]) => `<div class="cgrp"><h4>${g}</h4><div class="cgrid">${B0.squad.filter(p => ps.includes(p.pos)).map(p => { const st = DR.status[p.name] || 'available';
+    const meta = `${p.age} yrs · FM26 ${ABIL(p.name) || 'n/a'}`;
+    return p.dep >= 1 ? `<div class="crow"><span>${esc(p.name)}<small>${meta}</small></span><span class="small">leaves (contract ends)</span></div>`
+      : `<label class="crow ${st !== 'available' ? 'on' : ''}"><span>${esc(p.name)}<small>${meta}</small></span><select data-n="${esc(p.name)}" aria-label="${esc(p.name)}">${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`; }).join('')}</div></div>`).join('');
+  const holes = holesOf(DR);
+  $('cPos').innerHTML = ALL_POS.map(p => { const fixed = ['RB', 'CB', 'W'].includes(p), auto = holes.includes(p), on = fixed || auto || DR.positions.includes(p);
+    return `<button class="chip" type="button" data-p="${p}" aria-pressed="${on}" ${fixed || auto ? 'disabled' : ''}>${esc(p === 'W' ? 'Right wing' : POS[p])}${fixed ? ' · always' : auto ? ' · opened' : ''}</button>`; }).join('');
+  const ex = new Set(DR.unavail); $('cUnSub').textContent = DR.unavail.length ? DR.unavail.length + ' removed: ' + DR.unavail.map(last).join(', ') : 'Take options out of the search';
+  $('cUnav').innerHTML = `<div class="cgrid">${ALL_POS.map(p => `<div class="cgrp"><h4>${esc(p === 'W' ? 'Right wing' : POS[p])}</h4>${POOL.filter(o => o.position === p).map(o => `<label class="uv"><input type="checkbox" data-u="${esc(o.player)}" ${ex.has(o.player) ? 'checked' : ''}>${esc(o.player)}</label>`).join('')}</div>`).join('')}</div>`;
+}
+function openDlg() { DR = JSON.parse(JSON.stringify(S.preset === 'custom' ? S.c : DEF())); drawDlg(); dlg.showModal(); }
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c === 'custom') { openDlg(); return; } S.preset = 'base'; update(true); });
+$('qual').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.qual = b.dataset.q; update(true); });
+$('cPlayers').addEventListener('change', e => { const n = e.target.dataset.n; if (!n) return; if (e.target.value === 'available') delete DR.status[n]; else DR.status[n] = e.target.value;
+  DR.positions = DR.positions.filter(p => !holesOf(DR).includes(p)); drawDlg(); const el = $('cPlayers').querySelector(`select[data-n="${CSS.escape(n)}"]`); if (el) el.focus(); });
+$('cPos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const p = b.dataset.p;
+  DR.positions = DR.positions.includes(p) ? DR.positions.filter(x => x !== p) : DR.positions.concat(p); drawDlg(); });
+$('cUnav').addEventListener('change', e => { const u = e.target.dataset.u; if (!u) return; DR.unavail = e.target.checked ? DR.unavail.concat(u) : DR.unavail.filter(x => x !== u);
+  $('cUnSub').textContent = DR.unavail.length ? DR.unavail.length + ' removed: ' + DR.unavail.map(last).join(', ') : 'Take options out of the search'; });
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; DR.mode = b.dataset.m; drawDlg(); });
+if (!AP) $('mode').querySelector('[data-m=approved]').disabled = true;
+for (const k of ['budget', 'lambda']) $(k).addEventListener('input', () => { DR[k] = +$(k).value; $('budgetOut').textContent = eur(DR.budget); $('lambdaOut').textContent = DR.lambda.toFixed(3); });
+for (const k of ['realism', 'willingness']) $(k).addEventListener('change', () => { DR[k] = $(k).checked; });
+$('cReset').addEventListener('click', () => { DR = DEF(); drawDlg(); });
+dlg.addEventListener('close', () => { if (dlg.returnValue !== 'apply' || !DR) return; DR.positions = DR.positions.filter(p => !['RB', 'CB', 'W'].includes(p));
+  S.c = DR; S.preset = 'custom'; update(true); });
+const UNITN = { GK: 'goalkeeper', DEF: 'defence', MID: 'midfield', ATT: 'attack' };
+function galNote(r, c) { if (!r.extraordinary || !r.extraordinary.units.length) return '';
+  const u = r.extraordinary.units.map(x => UNITN[x]).join(' and ');
+  return r.galactico === 'met' ? ` Extraordinary case (${u}): two or more key players are missing, so the management rule adds galácticos and requires at least one; signed: ${r.galacticoPicks.map(last).join(', ')}.`
+    : ` Extraordinary case (${u}): no galáctico fits ${eur(c.budget)} and the LaLiga limit, so the plan below has none. Sale income is not added to the budget; raise the budget to include it.`; }
+function caseText(c) { const sold = downOf(c, 'sold'), inj = downOf(c, 'injured'), out = downOf(c, 'out');
+  return [sold.length && 'sold: ' + sold.join(', '), inj.length && 'injured: ' + inj.join(', '), out.length && 'out long-term: ' + out.join(', '),
+    c.positions.length && 'also searching ' + c.positions.map(p => POS[p].toLowerCase()).join(', '), c.unavail.length && c.unavail.length + ' target' + (c.unavail.length > 1 ? 's' : '') + ' removed',
+    c.lambda !== .05 && 'cost weight ' + c.lambda.toFixed(3), c.mode === 'hand' && AP && 'hand-coded signals', !c.realism && 'no realism factors', !c.willingness && 'no willingness'].filter(Boolean); }
+
+function scLabel() { const q = S.qual === 'fm' ? ' · quality: FM26 overall rating' : '';
+  if (S.preset === 'base') return 'Base case · budget €225m' + q; const p = caseText(S.c); return 'Custom case · budget ' + eur(S.c.budget) + (p.length ? ' · ' + p.join(' · ') : '') + q; }
+function title(r) { const t = r.top[0], g = (p) => t.picks.find(x => x.position === p).player;
+  const nm = (n) => last(n).replace(' (buy-back)', '').replace(' (1-yr ext.)', ''); const s = ['RB', 'W'].map(g).filter(n => n !== 'No signing').map(nm); const cb = g('CB');
+  const alt = r.top[1] && t.EV > 0 && r.top[1].EV >= .97 * t.EV ? r.top[1].picks.find((p, i) => p.player !== t.picks[i].player) : null;
+  let h = s.length ? 'Sign ' + s.join(' and ') + '.' : 'No signing at right back or right wing.';
+  if (cb === 'No signing') h += ' Keep centre back as it is.'; else if (alt && alt.position === 'CB') h += alt.player === 'No signing' ? ` Centre back: ${nm(cb)}, or keep the current pair.` : ` Centre back: ${nm(cb)} or ${nm(alt.player)}.`; else h += ` Add ${nm(cb)} at centre back.`;
+  for (const p of t.picks.filter((x) => !['RB', 'CB', 'W'].includes(x.position))) {
+    h += p.player === 'No signing' ? ` ${POS[p.position]}: no signing.` : ` ${POS[p.position]}: ${last(p.player)}.`; }
+  return h; }
+const ROLE = { starts: 'Starts', squad: 'Squad player, behind a higher-rated starter', extension: 'Stays one more season' };
+const why = (p) => p.player === 'No signing' ? 'No option beats the current squad after cost' : `${S.preset === 'custom' && GALN(p.position, p.player) && R.extraordinary && R.extraordinary.positions.includes(p.position) ? 'Galáctico · ' : ''}${ROLE[PLAN.role[p.player]] || ''} · quality +${(p.dQ || 0).toFixed(1)} on the model's scale · ${Math.round(p.F * 100)}% deal chance`;
+function update(modeChanged) {
+  $('presets').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.preset));
+  $('qual').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === S.qual));
+  $('qualNote').textContent = S.qual === 'fm' ? 'FM26 overall rating: the model formula with the game\'s single overall rating in place of the position average (a sensitivity check).' : 'Model score: the average of the FM26 attributes that matter for the position, plus availability and age (the frozen model).';
+  const c = cur(); const opt = { weights: Object.assign({}, DEFAULT_WEIGHTS, { lambda: c.lambda }), realism: c.realism, willingness: c.willingness };
+  R = S.preset === 'base' ? run(c.mode, { budget: 225 }, opt) : runCase(c, opt);
+  $('caseSum').textContent = S.preset === 'base' ? 'Contracts that end are the only departures. Open Custom case to sell, injure or rule out players, add positions or change the budget.' : 'Custom case: ' + (caseText(c).join(' · ') || 'no changes to the squad') + '. Positions searched: ' + R.positions.map(p => p === 'W' ? 'RW' : p).join(', ') + '.' + galNote(R, c);
+  const t = R.top[0];
+  $('scName').textContent = scLabel();
+  $('heroTitle').textContent = title(R);
+  PLAN = squadPlan(R);
+  $('picks').innerHTML = t.picks.map(p => `<div class="pk"><b>${esc(p.position === 'W' ? 'RW' : p.position)}</b><span class="who">${esc(p.player)}<span class="why">${esc(why(p))}</span></span><span class="num">${p.player === 'No signing' ? '' : eur(p.fee)}</span></div>`).join('')
+    + `<p class="small" style="margin:10px 0 12px">Pitch: likely XI by FM26 overall ability; signings who start are in gold, the rest of the squad is below. Fees and first-season wages ${eur(t.cash)} of ${eur(c.budget)} · new yearly cost ${eur(t.yearly)} of €141m headroom</p>`;
+  Pitch.set(PLAN.xi); Board.draw(PLAN);
+  moves(); ports(); need(); if (modeChanged) { drawGrid(); drawTable(); }
+}
+function moves() { const t = R.top[0];
+  $('movesTitle').textContent = 'The ' + NUM[t.picks.length] + ' moves' + (S.preset === 'base' ? '' : ' in this case');
+  $('movesLede').textContent = `Ranked by expected value: how much each signing improves the squad, times the chance the deal happens, minus a charge for the yearly cost. ${S.preset === 'base' ? R.evaluated.toLocaleString('en') + ' affordable combinations checked.' : R.positions.length + ' positions searched exactly; combinations that cannot reach the top five are skipped.'}`;
+  $('moveCards').innerHTML = t.picks.map(p => { const alts = R.byPos[p.position].filter(o => o.player !== p.player).sort((a, b) => b.EV - a.EV).slice(0, 4);
+    const sg = AP && AP.signals[p.player] ? Object.entries(AP.signals[p.player]).filter(([k, v]) => (cur().mode === 'approved' ? v.approved : v.hand)) : [];
+    return `<article class="mv"><span class="pos">${esc(POS[p.position])}</span><h3>${esc(p.player)}</h3>
+      ${p.player === 'No signing' ? '<p class="small">No option beats the current squad after cost in this scenario.</p>' : `<div class="facts"><div><b>${eur(p.fee)}</b><span>fee</span></div><div><b>${Math.round(p.F * 100)}%</b><span>deal chance</span></div><div><b>+${(p.dQ || 0).toFixed(1)}</b><span>quality gain</span></div></div>`}
+      ${S.preset === 'custom' && R.extraordinary && R.extraordinary.positions.includes(p.position) && GALN(p.position, p.player) ? '<p class="sig">Galáctico tier: signed under the extraordinary-case rule (a management assumption, not a model result). Galácticos are the three highest FM26-rated eligible players per position.</p>' : ''}
+      ${SL.options.some((o) => o.player === p.player) || GAL0.options.some((o) => o.player === p.player) ? '<p class="sig">From the replacement shortlist: Football Manager 26 ratings and Transfermarkt injuries only, no press dossier, neutral deal chances (no AI reading). Shortlist players enter only in custom cases.</p>' : ''}
+      <details class="more"><summary>${p.player === 'No signing' ? 'Shortlist the model weighed' : 'Alternatives and evidence'}</summary><div class="inner">
+        ${alts.map(o => `<div class="alt"><span>${esc(o.player)}<span class="why" style="display:block;font-size:13px;color:var(--mut)">${o.player === 'No signing' ? 'keep the current squad' : `quality +${(o.dQ || 0).toFixed(1)} · ${eur(o.fee)} fee · ${eur(o.yearlyCost)} a year`}</span></span><span>EV ${o.EV.toFixed(2)} · ${Math.round(o.F * 100)}%</span></div>`).join('')}
+        <p class="sig">${sg.length ? 'Signals behind the deal chance: ' + sg.map(([k, v]) => esc(k.replace(/_/g, ' ')) + (v.sources && v.sources.length ? ' [' + esc(v.sources.join(', ')) + ']' : '')).join('; ') : 'No feasibility signal set for this option; its deal chance rests on contract and club data.'}</p>
+      </div></details></article>`; }).join(''); }
+function ports() { const b = R.top[0];
+  $('ports').innerHTML = R.top.slice(0, 5).map((t, i) => { const gap = b.EV > 0 ? (1 - t.EV / b.EV) * 100 : 0;
+    return `<div class="alt"><span>${i + 1}. ${t.picks.map(p => esc(last(p.player))).join(' · ')}</span><span>EV ${t.EV.toFixed(2)}${i ? ' · −' + gap.toFixed(1) + '%' : ''}</span></div>`; }).join(''); }
+const REF = runModel(B0).need;
+function need() { const l = Object.entries(R.need).sort((a, b) => b[1] - a[1]); const max = Math.max(...l.map(x => x[1]), .4);
+  $('needBars').innerHTML = l.map(([p, n]) => { const d = n - REF[p]; return `<div class="nrow ${R.top[0].picks.some(x => x.position === p) ? 'hot' : ''}"><span>${esc(p === 'W' ? 'Wing' : POS[p])}</span><div class="t"><i style="width:${(n / max * 100).toFixed(1)}%"></i></div><span>${n.toFixed(2)}${Math.abs(d) >= .005 ? `<span class="d ${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : ''}${d.toFixed(2)}</span>` : ''}</span></div>`; }).join(''); }
+$('sit').innerHTML = D.situation.map(([a, b]) => `<b>${esc(a)}</b> · ${esc(b)}`).join('<br>');
+
+$('figs').innerHTML = D.figs.map(([a, b]) => `<div class="fig"><b>${esc(a)}</b><span class="small">${esc(b)}</span></div>`).join('');
+{ const before = D.before, after = run('approved').top[0];
+  $('aiSub').textContent = AP ? `${(D.diffs || []).length} signal differences reviewed, ${D.corrections.length} data corrections accepted` : 'Waiting for approval';
+  $('aiLede').textContent = AP ? `Sonnet 5.5 read the dated evidence for all ${D.stageA.options} external options once and set eight feasibility signals, each yes backed by an evidence id. It also flagged facts in our data that the evidence contradicts. ${D.stageA.approver} reviewed every difference and correction; every scenario reuses that frozen set.` : '';
+  const row = (lab, t) => `<div class="alt"><span><b>${esc(lab)}</b><br>${t.picks.map(p => esc((p.position === 'W' ? 'RW' : p.position) + ' ' + last(p.player))).join(' · ')}</span><span>EV ${t.EV.toFixed(2)}</span></div>`;
+  $('aiEffect').innerHTML = (before ? row('Before the AI reading (original data)', before) : '') + row('After: AI-read signals and accepted corrections', after)
+    + (D.corrections.length ? `<p class="sig">Accepted corrections: ${D.corrections.map(esc).join('; ')}</p>` : '');
+  $('diffs').innerHTML = (D.diffs || []).map(d => `<div class="diff"><b>${esc(d.id)}</b><div><b style="font-family:Inter;color:var(--ink)">${esc(d.player)}</b> · ${esc(d.signal.replace(/_/g, ' '))}: AI ${esc(d.ai)} vs file ${esc(d.hand)} · <span class="tag">${esc(d.decision)}</span><br><span class="small">${esc(d.note)}${d.sources.length ? ' [' + esc(d.sources.join(', ')) + ']' : ''}</span></div></div>`).join(''); }
+function drawGrid() { const cnt = { RB: {}, CB: {}, W: {} };
+  for (const lambda of [.025, .05, .1]) for (const mu of [0, .02, .04]) for (const budget of [150, 225, 300]) {
+    const t = run(cur().mode, { budget }, { weights: Object.assign({}, DEFAULT_WEIGHTS, { lambda, mu }) }).top[0]; for (const p of t.picks) cnt[p.position][p.player] = (cnt[p.position][p.player] || 0) + 1; }
+  $('grid').innerHTML = ['RB','CB','W'].map(pos => `<h3 style="margin:14px 0 4px">${esc(POS[pos])}</h3>${Object.entries(cnt[pos]).sort((a, b) => b[1] - a[1]).map(([n, c]) => `<div class="nrow ${c >= 20 ? 'hot' : ''}"><span>${esc(last(n))}</span><div class="t"><i style="width:${(c / 27 * 100).toFixed(0)}%"></i></div><span>${c}/27</span></div>`).join('')}`).join('')
+    + `<p class="small">Signal set: ${cur().mode === 'approved' ? 'AI-read, approved' : 'hand-coded'}. Gold: first in at least 20 of 27.</p>`; }
+$('steps').innerHTML = D.steps.map(s => `<div class="step"><span class="who-b ${s.cls}">${esc(s.who)}</span><h3>${esc(s.t)}</h3><p class="small" style="margin:6px 0 0">${esc(s.d)}</p></div>`).join('');
+$('evalSub').textContent = D.eval.sub; $('evalLede').textContent = D.eval.lede;
+if (D.eval.table) { const [hd, ...rows] = D.eval.table; $('evalTable').querySelector('thead').innerHTML = '<tr>' + hd.map((c, i) => `<th class="${i ? 'n' : ''}">${esc(c)}</th>`).join('') + '</tr>';
+  $('evalTable').querySelector('tbody').innerHTML = rows.map(r => '<tr>' + r.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('') + '</tr>').join(''); }
+$('freeze').querySelector('tbody').innerHTML = D.freeze.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('risks').innerHTML = D.risks.map(x => `<li>${esc(x)}</li>`).join('');
+$('optSub').textContent = `${B0.options.length} options, ${B0.options.filter(o => o.sell_case !== 'internal').length} external, with quality, deal chance and expected value`;
+let pos = 'All';
+$('posFilter').innerHTML = ['All','RB','CB','W'].map(p => `<button class="chip" type="button" data-p="${p}" aria-pressed="${p === pos}">${p === 'All' ? 'All positions' : esc(POS[p])}</button>`).join('');
+$('posFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pos = b.dataset.p; $('posFilter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === pos)); drawTable(); });
+function drawTable() { const r = run(cur().mode); const ev = {}; for (const p of ['RB','CB','W']) for (const o of r.byPos[p]) ev[o.player] = o;
+  const rows = B0.options.filter(o => pos === 'All' || o.position === pos).sort((a, b) => (ev[b.player]?.EV ?? -99) - (ev[a.player]?.EV ?? -99));
+  $('optTable').querySelector('tbody').innerHTML = rows.map(o => { const v = ev[o.player] || {}; const fee = +o.fee_low === +o.fee_high ? o.fee_low : `${o.fee_low}–${o.fee_high}`;
+    return `<tr><td><b>${esc(o.player)}</b> <span class="small">${esc(o.position === 'W' ? 'RW' : o.position)}</span></td><td>${esc(o.club)}</td><td class="n">${esc(o.age)}</td><td class="n">${esc(fee)}</td><td class="n">${esc(o.Q)}</td><td><div class="fbar"><i style="width:${Math.round((v.F || 0) * 80)}px"></i><span>${Math.round((v.F ?? 0) * 100)}%</span></div></td><td class="n">${v.EV != null ? v.EV.toFixed(2) : '–'}</td></tr>`; }).join(''); }
+$('build').textContent = D.build;
+update(true);
+}
+</script>
+</body>
+</html>

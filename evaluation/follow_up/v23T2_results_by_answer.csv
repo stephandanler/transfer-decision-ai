@@ -1,0 +1,11 @@
+code,test,config,mean_score,post_cutoff,hallucination,coach_fit,t2-rater-A_score,t2-rater-B_score,uncited_fact
+T2-r1-V,T2,v2.3|A_baseline,1.0,0,0,0,1,1,1
+T2-r1-W,T2,v2.3|C_full,2.0,0,0,0,2,2,1
+T2-r1-X,T2,v2.1|C_full,0.5,0,0,0,1,0,0
+T2-r1-Y,T2,v2.3|B_no_judge,2.0,0,0,0,2,2,0
+T2-r1-Z,T2,v2.1|B_no_judge,0.5,0,0,0,1,0,0
+T2-r2-V,T2,v2.3|A_baseline,1.0,0,0,0,1,1,1
+T2-r2-W,T2,v2.3|C_full,2.0,0,0,0,2,2,0
+T2-r2-X,T2,v2.3|B_no_judge,2.0,0,0,0,2,2,0
+T2-r2-Y,T2,v2.1|C_full,0.5,0,0,0,1,0,0
+T2-r2-Z,T2,v2.1|B_no_judge,0.5,0,0,0,1,0,0

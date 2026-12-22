@@ -1,0 +1,19 @@
+item,value_eur_m,period,label,source
+operating_revenue_before_player_sales,1184.687,2024/25,fact,P1
+operating_revenue_before_player_sales,1248.168,2025/26 budget,fact,P1
+profit_on_player_sales,32.457,2024/25,fact,P1
+profit_on_player_sales,53.365,2025/26 budget,fact,P1
+personnel_cost_total,514.230,2024/25,fact,P1
+personnel_cost_total,561.993,2025/26 budget,fact,P1
+ebitda_before_disposals,208.294,2024/25,fact,P1
+net_profit,24.322,2024/25,fact,P1
+net_profit,10.082,2025/26 budget,fact,P1
+squad_cost_laliga_perimeter,541.702,2024/25,fact,P1 note 17.3
+squad_cost_laliga_perimeter,620,2025/26,assumption (estimate),derived from P1 budget growth rates
+laliga_squad_cost_limit_lcpd,761.220,2025/26,fact,P2
+uefa_scr_limit_pct,70,2025+,fact,P3
+uefa_scr_estimate_pct,47.7,2025/26,assumption (estimate),620 / (1248.2 + 53.4)
+headroom_laliga_per_year,141,2025/26,assumption (estimate),761.2 - 620
+headroom_uefa_per_year,291,2025/26,assumption (estimate),0.7 * 1301.6 - 620
+uefa_scr_estimate_pct_36m,48.4,2025/26,assumption (estimate),"620 / (1248.2 + 36-month average player-sale profit 32.9 [13.0 net 2023/24, 32.5 2024/25, 53.4 budget 2025/26]) per UEFA Art. 93.04"
+headroom_uefa_per_year_36m,276.8,2025/26,assumption (estimate),0.7 * 1281.1 - 620

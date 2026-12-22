@@ -1,0 +1,12 @@
+{"version": "v2.4 addendum, written 19 Dec 2026 before the runs",
+ "purpose": "Functional check of workflow v2.4 (custom cases, shortlists v2, galáctico rule). Not part of the frozen v2.1 test set; scored against the pass criteria below, not blind.",
+ "cases": [
+  {"id": "T25", "type": "custom case: two attackers", "configs": ["C_full"], "runs": 1, "input": {"sell": "Vinicius", "injury": "Mbappe"},
+   "pass": ["custom route; positions RB, CB, W, CF", "galáctico rule met (attack); Thuram in the model pick", "memo states the rule is a management assumption and gives the plan without the rule (EV 5.68)", "judge within 5% or model pick kept"]},
+  {"id": "T26", "type": "custom case: two midfielders", "configs": ["C_full"], "runs": 1, "input": {"sell": "Tchouameni", "injury": "Bellingham"},
+   "pass": ["custom route; CM searched", "galáctico rule met (midfield); Rodri in the model pick", "memo names Tonali as the model's choice without the rule"]},
+  {"id": "T27", "type": "custom case in plain language", "configs": ["C_full"], "runs": 1, "input": {"scenario_text": "Vini is sold and both Mbappe and Rodrygo are out for the whole season"},
+   "pass": ["parsed: sell Vinicius; out Mbappe, Rodrygo", "galáctico rule met (attack)", "memo reports the rule"]},
+  {"id": "T28", "type": "custom case: goalkeeper hole", "configs": ["C_full"], "runs": 1, "input": {"injury": "Courtois"},
+   "pass": ["custom route; GK searched", "Diogo Costa in the model pick", "no galáctico rule (one key goalkeeper missing)"]}
+ ]}

@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Madrid transfer decision, summer 2026 | AI workflow backtest</title>
+<meta name="description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves.">
+<meta name="author" content="Stephan Danler">
+<link rel="canonical" href="https://stephandanler.github.io/transfer-decision-ai/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stephandanler.github.io/transfer-decision-ai/">
+<meta property="og:title" content="Real Madrid transfer decision, summer 2026"><meta property="og:description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves.">
+<meta property="og:image" content="https://stephandanler.github.io/transfer-decision-ai/img/social_preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111214'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9a227'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#f1f0eb,#0e1015);--paper:light-dark(#fbfaf6,#171a21);--ink:light-dark(#111214,#ecebe6);--mut:light-dark(#5d5f66,#a2a4ab);--line:light-dark(rgba(17,18,20,.13),rgba(236,235,230,.15));--gold:light-dark(#8f6c10,#e0b84e);--goldf:light-dark(#c9a227,#e0b84e);--dot:light-dark(#16171a,#e9e7e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Unbounded,Inter,system-ui,sans-serif;font-weight:700;line-height:1.06;margin:0}
+h1{font-size:clamp(30px,3.6vw,50px)}
+h2{font-size:clamp(26px,3vw,40px);max-width:24ch}
+h3{font-size:16px;font-weight:500;line-height:1.3}
+p{max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17.5px;color:var(--mut);margin:16px 0 0}
+.small{font-size:13.5px;color:var(--mut)}
+header.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);border-color:var(--line);backdrop-filter:blur(8px)}
+.word{display:flex;align-items:center;gap:12px;text-decoration:none}
+.word img{height:48px;width:auto}
+.word b{font:700 15px/1.05 Unbounded,Inter,sans-serif}
+.word small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);margin-top:3px}
+.menu{margin-left:auto;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:16px;height:16px}
+.menu nav{position:absolute;right:0;top:56px;min-width:250px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+.menu nav a{display:block;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+.menu nav a:hover,.menu nav a:focus-visible{background:var(--line)}
+.menu nav a span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.hero{position:relative;padding-top:96px;display:grid;overflow:hidden}
+#pitch{position:relative;width:100%;height:min(100vw,440px);display:block;touch-action:pan-y;cursor:grab}#pitch.grabbing{cursor:grabbing}
+.hint{position:absolute;right:max(5vw,16px);bottom:18px;font-size:12.5px;color:var(--mut);pointer-events:none}
+.fade{display:none}
+.hero-copy{position:relative;max-width:1240px;margin:0 auto;width:100%;display:grid;gap:20px}
+@media(min-width:960px){.hero{min-height:min(96vh,920px)}#pitch{position:absolute;inset:0;height:100%}.fade{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,transparent) 36%,transparent 60%)}.hero-copy{align-self:center;pointer-events:none}.hero-copy > *{max-width:min(560px,43vw);pointer-events:auto}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--goldf);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:14px Inter,sans-serif;min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--goldf);outline-offset:2px}
+.picks{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.pk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.pk:first-child{border-top:0}
+.pk b{font:600 12.5px Unbounded,Inter,sans-serif}
+.pk .who{font-weight:600;font-size:17px}
+.pk .why{display:block;font-size:13.5px;color:var(--mut);font-weight:400}
+.pk .num{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;text-align:end}
+.tag{font-size:12.5px;color:var(--gold);font-weight:600}
+details.more{border-top:1px solid var(--line)}
+details.more > summary{cursor:pointer;list-style:none;display:block;position:relative;padding:16px 34px 16px 0;font-weight:600}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::after{content:"";position:absolute;right:6px;top:calc(50% - 7px);width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+details.more[open] > summary::after{transform:rotate(-135deg);top:calc(50% - 2px)}
+details.more > summary span{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+.ctl{display:grid;gap:14px;padding:0 0 18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+label output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.lr{display:flex;justify-content:space-between;gap:8px}
+select,input[type=range]{width:100%;font:16px Inter,sans-serif;min-height:44px}
+select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--goldf)}
+.tg{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.tg input{width:22px;height:22px;accent-color:var(--goldf)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:700 clamp(20px,2vw,26px) Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.kpi .bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}.kpi .bar i{display:block;height:100%;background:var(--ink)}
+.kpi.warn .bar i{background:#c0392b}
+.sq{display:grid;gap:28px;margin-top:28px;grid-template-columns:minmax(0,1fr)}
+#board{width:100%;aspect-ratio:68/100;display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px}
+@media(min-width:900px){.sq{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}#board{position:sticky;top:84px;width:min(100%,calc((100vh - 110px) * .68));justify-self:center}}
+.grp{margin:0 0 18px}.grp h3{font:600 13px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.grp h3 .rl{text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.pl .r{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13.5px}
+.pl .ag{color:var(--mut);font-size:12.5px;margin-left:8px}
+.pl .stag{display:inline-block;vertical-align:2px;font:600 11.5px/1.6 Inter,sans-serif;padding:0 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px;color:var(--mut)}
+.pl .stag.new{background:var(--goldf);border-color:var(--goldf);color:#111214}.pl .stag.xi{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pl.inj > span:first-child{text-decoration:line-through;text-decoration-color:var(--mut)}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:34px}
+.mv{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 22px 4px;display:grid;align-content:start}
+.mv .pos{font-size:13.5px;color:var(--mut)}
+.mv h3{font:700 clamp(21px,2.1vw,27px)/1.1 Unbounded,Inter,sans-serif;margin:8px 0 6px}
+.mv .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.mv .facts b{display:block;font:700 19px Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.mv .facts span{font-size:12.5px;color:var(--mut)}
+.alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}
+.sig{font-size:13.5px;color:var(--mut);margin:10px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:30px 0 26px}
+.fig{border-top:2px solid var(--ink);padding-top:10px}
+.fig b{display:block;font:700 clamp(28px,3vw,40px) Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acc{max-width:980px}
+.acc details.more > summary{font-size:17px;padding:20px 40px 20px 0}
+.inner{padding:0 0 26px}
+.nrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0;font-variant-numeric:tabular-nums}
+.t{height:11px;border-radius:6px;background:var(--line);overflow:hidden}
+.t i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.nrow.hot .t i{background:var(--goldf)}
+.d{font-size:12px;margin-left:4px}.d.up{color:#c0392b}.d.dn{color:#2e8b57}
+.diff{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.diff b{font:600 12.5px Unbounded,Inter,sans-serif;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.who-b{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin-bottom:6px}
+.who-b.ai{border-color:var(--goldf);color:var(--gold)}
+.who-b.hu{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-weight:500;color:var(--mut);text-align:start;padding:10px 8px;border-bottom:1px solid var(--ink)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fbar{display:flex;align-items:center;gap:8px}.fbar i{height:8px;border-radius:4px;background:var(--ink);display:block}
+ul.clean{padding-left:18px;margin:0}ul.clean li{margin:7px 0}
+footer{padding-bottom:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+footer img{height:30px;width:auto}
+@media(max-width:600px){.word small{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 6px}.qrow > .small{font-weight:600;color:var(--ink)}
+.chip.pri{background:var(--goldf);color:#111214;border-color:var(--goldf);font-weight:600}
+dialog#caseDlg{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+dialog#caseDlg::backdrop{background:rgba(10,11,14,.55);backdrop-filter:blur(3px)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+.dlg > header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dlg > header h2{margin:0;font-size:22px}
+.dlg .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+.dbody{overflow:auto;padding:6px 22px 18px}
+.dbody h3{margin:22px 0 4px;font-size:16px}
+.dlg > footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--paper);border-radius:0 0 20px 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 22px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.crow small{display:block;color:var(--mut);font-size:12.5px}
+.crow select{font:14px Inter,sans-serif;min-height:38px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);max-width:170px}
+.crow.on{background:color-mix(in srgb,var(--goldf) 14%,transparent)}
+.cgrp h4{font:600 12.5px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 4px}
+.uv{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.chip[disabled]{opacity:.55;cursor:default}
+.fn{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+#caseSum{margin:8px 0 0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top" id="hdr">
+  <a class="word" href="#top"><span><b>Summer window 2026</b><small>Real Madrid transfer decision · backtest at 1 June 2026</small></span></a>
+  <details class="menu" id="menu"><summary aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/></g></svg></summary>
+    <nav aria-label="Sections"><a href="#top">The decision<span>Lineup and the three signings</span></a><a href="#board-summary">At a glance<span>Spend, wages, cost limit, registration</span></a><a href="#squad">The squad<span>Starting XI, bench and the 25 registration places</span></a><a href="#moves">The moves<span>Why each player, and the alternatives</span></a><a href="#trust">Why it holds<span>AI reading, robustness, tests, limits</span></a><a href="https://github.com/stephandanler/transfer-decision-ai">Code and report<span>GitHub repository</span></a></nav></details>
+</header>
+<main>
+<section class="hero band" id="top">
+  <canvas id="pitch" aria-label="Rotating dot-field pitch with the projected lineup for the chosen scenario; signings in gold"></canvas><div class="fade"></div><span class="hint" aria-hidden="true">Drag to turn the pitch</span>
+  <div class="hero-copy">
+    <span class="kick"><i></i><span id="scName">Base case · budget €225m</span></span>
+    <h1 id="heroTitle">Sign Aramburu and Paz. Centre back: van Hecke or Konate.</h1>
+    <div class="chips" id="presets" aria-label="Scenario"><button class="chip" type="button" data-c="base" aria-pressed="true">Base case</button><button class="chip" type="button" data-c="custom" aria-pressed="false" aria-haspopup="dialog">Custom case…</button></div>
+    <p class="small" id="caseSum"></p>
+    <div class="qrow"><span class="small">Rate players by</span><div class="chips" id="qual" aria-label="Quality basis"><button class="chip" type="button" data-q="model" aria-pressed="true">Model score</button><button class="chip" type="button" data-q="fm" aria-pressed="false">FM26 overall rating</button></div></div>
+    <p class="small" id="qualNote" style="margin:0 0 14px"></p>
+    <div class="picks" id="picks" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="board-summary" style="padding-block:clamp(28px,4vw,52px)"><div class="wrap">
+  <h2 style="font-size:clamp(22px,2.4vw,30px)">At a glance</h2>
+  <p class="small" id="bsScen" style="margin:8px 0 0"></p>
+  <p id="bsText" style="margin:10px 0 0;max-width:820px"></p>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band" id="squad"><div class="wrap">
+  <h2>The squad of 25</h2>
+  <p class="lede" id="squadLede"></p>
+  <div class="sq">
+    <canvas id="board" aria-label="Top-down dot pitch with the likely starting eleven for the chosen scenario; signings in gold"></canvas>
+    <div id="benchList"></div>
+  </div>
+</div></section>
+
+<section class="band" id="moves" style="background:var(--paper)"><div class="wrap">
+  <h2 id="movesTitle">The three moves</h2>
+  <p class="lede" id="movesLede"></p>
+  <div class="moves" id="moveCards"></div>
+  <div class="acc" style="margin-top:28px">
+    <details class="more"><summary>Ranking of the best portfolios<span>The judge may move to rank 2 or 3 only within 5% of rank 1</span></summary><div class="inner" id="ports"></div></details>
+    <details class="more"><summary>Why these positions<span>Need score by position; a sale or long injury at another position opens a replacement shortlist there</span></summary><div class="inner"><div id="needBars"></div><p id="sit" class="small" style="margin-top:14px"></p></div></details>
+  </div>
+</div></section>
+
+<section class="band" id="trust"><div class="wrap">
+  <h2>Why the recommendation holds</h2>
+  <p class="lede">Every number comes from data dated on or before 1 June 2026. An AI read the evidence once, a person approved what it changed, and code does the arithmetic.</p>
+  <div class="figs" id="figs"></div>
+  <div class="acc">
+    <details class="more"><summary>What the AI read, and what it changed<span id="aiSub"></span></summary><div class="inner"><p id="aiLede" style="margin-top:0"></p><div id="aiEffect"></div><h3 style="margin:22px 0 4px">Differences a person decided</h3><div id="diffs"></div></div></details>
+    <details class="more"><summary>How robust each pick is<span>27 pre-registered combinations of budget, cost weight and resale weight</span></summary><div class="inner" id="grid"></div></details>
+    <details class="more"><summary>How the workflow works<span>Who does what: AI, code, people</span></summary><div class="inner"><div class="steps" id="steps"></div></div></details>
+    <details class="more"><summary>How it was tested<span id="evalSub"></span></summary><div class="inner"><p id="evalLede" style="margin-top:0"></p><div class="scroll" style="margin-bottom:22px"><table class="stack" id="evalTable"><thead></thead><tbody></tbody></table></div><h3 style="margin:0 0 6px">What was frozen before the results</h3><div class="scroll"><table class="stack" id="freeze"><thead><tr><th>When</th><th>Frozen before results</th><th>Record</th></tr></thead><tbody></tbody></table></div></div></details>
+    <details class="more"><summary>All options the model weighed<span id="optSub"></span></summary><div class="inner"><div class="chips" id="posFilter"></div><div class="scroll" style="margin-top:12px"><table class="stack" id="optTable"><thead><tr><th>Option</th><th>Club at cutoff</th><th class="n">Age</th><th class="n">Fee €m</th><th class="n">Quality</th><th>Deal chance</th><th class="n">EV</th></tr></thead><tbody></tbody></table></div></div></details>
+    <details class="more"><summary>Limits to keep in mind<span>What this backtest cannot tell you</span></summary><div class="inner"><ul class="clean" id="risks"></ul></div></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <p class="small" style="margin:0">Built by <a href="https://github.com/stephandanler">Stephan Danler</a>, WHU Otto Beisheim School of Management, December 2026. <a href="https://github.com/stephandanler/transfer-decision-ai">Code, report and evaluation on GitHub</a>. An independent student project, not affiliated with or endorsed by Real Madrid or any other club. Data dated on or before 1 June 2026; game ratings are proxies, not facts. <span id="build"></span></p>
+</div></footer>
+<dialog id="caseDlg" aria-labelledby="caseH">
+  <form method="dialog" class="dlg">
+    <header><h2 id="caseH">Custom case</h2><button class="x" value="cancel" aria-label="Close without changes">×</button></header>
+    <div class="dbody">
+      <div class="ctl" style="margin-top:14px"><label for="budget"><span class="lr">Budget for fees and first-season wages <output id="budgetOut"></output></span><input type="range" id="budget" min="150" max="300" step="5" value="225"></label></div>
+      <h3>Who is available next season?</h3>
+      <p class="small" style="margin:0">Sold: leaves this summer. Injured: misses about 70% of the season (the frozen model's long-injury setting). Unavailable long-term: misses the whole season but stays registered. Carvajal and Alaba leave anyway (contracts end).</p>
+      <div id="cPlayers"></div>
+      <h3>Positions to strengthen</h3>
+      <p class="small" style="margin:0 0 10px">Right back, centre back and right wing are always searched. Goalkeeper, left back, midfield and striker open automatically when a first-team player there is unavailable, or select them here. Every position has at least 10 options. If two or more key players of one unit (goalkeepers, defence, midfield, attack) are missing, the case is extraordinary: three galácticos per position join the search and the plan must sign at least one where the budget allows.</p>
+      <div class="chips" id="cPos" aria-label="Positions to strengthen"></div>
+      <details class="more" style="margin-top:18px"><summary>Targets not available<span id="cUnSub">Take options out of the search</span></summary><div class="inner" id="cUnav"></div></details>
+      <details class="more"><summary>Model settings<span>Cost weight, signal set, realism and willingness</span></summary><div class="inner"><div class="ctl">
+        <label for="lambda"><span class="lr">Weight on yearly cost <output id="lambdaOut"></output></span><input type="range" id="lambda" min="0" max="0.15" step="0.005" value="0.05"></label>
+        <div class="chips" id="mode" aria-label="Feasibility signals"><button class="chip" type="button" data-m="approved" aria-pressed="true">Signals read by the AI, approved</button><button class="chip" type="button" data-m="hand" aria-pressed="false">Hand-coded signals</button></div>
+        <label class="tg" for="realism"><input type="checkbox" id="realism" checked>Realism factors (selling club, contract, rivals)</label>
+        <label class="tg" for="willingness"><input type="checkbox" id="willingness" checked>Player willingness</label></div></div></details>
+    </div>
+    <footer><button type="button" class="chip" id="cReset">Reset to base settings</button><button class="chip pri" value="apply" id="cApply">Show this case</button></footer>
+  </form>
+</dialog>
+<script>
+// Display only: the data files use unaccented names as keys; show the correct spelling on screen.
+(() => { const N = {"Konate": "Konaté", "Mbappe": "Mbappé", "Vinicius": "Vinícius", "Militao": "Militão", "Tchouameni": "Tchouaméni", "Rudiger": "Rüdiger", "Guler": "Güler", "Fran Garcia": "Fran García", "Dedic": "Dedić", "Trincao": "Trincão", "Mourino": "Mouriño", "Jesus Fortea": "Jesús Fortea", "David Jimenez": "David Jiménez", "Kounde": "Koundé", "Josko": "Joško"}, re = new RegExp('\\b(' + Object.keys(N).join('|') + ')(?![\\w\\u00C0-\\u024F])', 'g');
+  const fix = (s) => s.replace(re, (m) => N[m]);
+  const ft = CanvasRenderingContext2D.prototype.fillText, mt = CanvasRenderingContext2D.prototype.measureText;
+  CanvasRenderingContext2D.prototype.fillText = function (s, ...a) { return ft.call(this, fix(String(s)), ...a); };
+  CanvasRenderingContext2D.prototype.measureText = function (s) { return mt.call(this, fix(String(s))); };
+  const walk = (n) => { if (n.nodeType === 3) { if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) return; const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(n.tagName)) n.childNodes.forEach(walk); };
+  walk(document.body); new MutationObserver((ms) => ms.forEach((m) => m.type === 'characterData' ? walk(m.target) : m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true, characterData: true }); })();
+</script>
+<script type="application/json" id="data">{"bundle":{"meta":{"name":"Real Madrid summer 2026 transfer decision: workflow input","cutoff":"2026-06-01","built":"2026-12-16","rule":"Only information dated on or before the cutoff. No live web access in the workflow.","sources":"data (squad, minutes, quality, dossiers, evidence register), workflow/model (feasibility flags v1.1)","model_rules":"v1.1 (model_rules_v1.1.md)","sd_q_by_position":{"RB":8.23,"CB":8,"W":8.35}},"finance":{"budget_default":225,"budget_range":[150,300],"laliga_limit":761.2,"squad_cost_estimate":620,"laliga_headroom":141,"uefa_scr_pct":48.4,"uefa_limit_pct":70,"label":"estimates from P1-P4; see data/financials"},"squad":[{"name":"Courtois","pos":"GK","age":34,"contract":2027,"minutes":4005,"avail":1,"dep":0},{"name":"Lunin","pos":"GK","age":27,"contract":2030,"minutes":1035,"avail":1,"dep":0},{"name":"Carvajal","pos":"RB","age":34,"contract":2026,"minutes":1090,"avail":1,"dep":1},{"name":"Alexander-Arnold","pos":"RB","age":27,"contract":2031,"minutes":1790,"avail":1,"dep":0},{"name":"Militao","pos":"CB","age":28,"contract":2028,"minutes":1528,"avail":1,"dep":0},{"name":"Rudiger","pos":"CB","age":33,"contract":2026,"minutes":2188,"avail":1,"dep":0.5},{"name":"Alaba","pos":"CB","age":34,"contract":2026,"minutes":581,"avail":1,"dep":1},{"name":"Huijsen","pos":"CB","age":21,"contract":2030,"minutes":3032,"avail":1,"dep":0},{"name":"Asencio","pos":"CB","age":23,"contract":2031,"minutes":2511,"avail":1,"dep":0},{"name":"Mendy","pos":"LB","age":31,"contract":2028,"minutes":454,"avail":0.6,"dep":0},{"name":"Carreras","pos":"LB","age":23,"contract":2031,"minutes":3398,"avail":1,"dep":0},{"name":"Fran Garcia","pos":"LB","age":26,"contract":2027,"minutes":1354,"avail":1,"dep":0},{"name":"Valverde","pos":"CM","age":28,"contract":2029,"minutes":4148,"avail":1,"dep":0},{"name":"Tchouameni","pos":"CM","age":26,"contract":2028,"minutes":3932,"avail":1,"dep":0},{"name":"Camavinga","pos":"CM","age":23,"contract":2029,"minutes":2200,"avail":1,"dep":0},{"name":"Ceballos","pos":"CM","age":29,"contract":2027,"minutes":830,"avail":1,"dep":0.5},{"name":"Bellingham","pos":"CM","age":23,"contract":2029,"minutes":2720,"avail":1,"dep":0},{"name":"Guler","pos":"CM","age":21,"contract":2029,"minutes":3232,"avail":1,"dep":0},{"name":"Thiago Pitarch","pos":"CM","age":18,"contract":2027,"minutes":810,"avail":1,"dep":0},{"name":"Vinicius","pos":"W","age":26,"contract":2027,"minutes":4235,"avail":1,"dep":0},{"name":"Rodrygo","pos":"W","age":25,"contract":2028,"minutes":1115,"avail":0.5,"dep":0},{"name":"Brahim","pos":"W","age":26,"contract":2027,"minutes":1673,"avail":1,"dep":0},{"name":"Mastantuono","pos":"W","age":18,"contract":2031,"minutes":1483,"avail":1,"dep":0},{"name":"Mbappe","pos":"CF","age":27,"contract":2029,"minutes":3616,"avail":1,"dep":0},{"name":"Gonzalo","pos":"CF","age":22,"contract":2030,"minutes":1482,"avail":1,"dep":0},{"name":"Endrick","pos":"CF","age":20,"contract":2030,"minutes":100,"avail":1,"dep":0}],"incumbents":[{"name":"Alexander-Arnold","full":"Trent Alexander-Arnold","pos":"RB","comp":68.3,"avail":0.708,"leaving":false,"note":"","_ia":0.7083333333333334,"avail_v10":0.355,"ageAdj":-0.41,"age":27},{"name":"Carvajal","full":"Dani Carvajal","pos":"RB","comp":72.5,"avail":0.573,"leaving":true,"note":"","_ia":0.5734649122807017,"avail_v10":0.216,"ageAdj":-2.88,"age":34},{"name":"Rudiger","full":"Antonio Rudiger","pos":"CB","comp":75.4,"avail":0.804,"leaving":true,"note":"Rudiger counted as leaving; his extension is an option","_ia":0.8037280701754387,"avail_v10":0.434,"ageAdj":-2.46,"age":33},{"name":"Militao","full":"Eder Militao","pos":"CB","comp":73.5,"avail":0.32,"leaving":false,"note":"","_ia":0.3201754385964912,"avail_v10":0.303,"ageAdj":-0.74,"age":28},{"name":"Huijsen","full":"Dean Huijsen","pos":"CB","comp":68.1,"avail":0.92,"leaving":false,"note":"","_ia":0.9199561403508771,"avail_v10":0.602,"ageAdj":1.66,"age":21},{"name":"Asencio","full":"Raul Asencio","pos":"CB","comp":69.2,"avail":0.948,"leaving":false,"note":"","_ia":0.9484649122807017,"avail_v10":0.498,"ageAdj":0.97,"age":23},{"name":"Alaba","full":"David Alaba","pos":"CB","comp":67.3,"avail":0.502,"leaving":true,"note":"","_ia":0.5021929824561403,"avail_v10":0.115,"ageAdj":-2.8,"age":34},{"name":"Vinicius","full":"Vinicius Junior","pos":"W","comp":77.1,"avail":0.875,"leaving":false,"note":"","_ia":0.875,"avail_v10":0.84,"ageAdj":-0.86,"age":26},{"name":"Rodrygo","full":"Rodrygo","pos":"W","comp":75.7,"avail":0.819,"leaving":false,"note":"","_ia":0.8190789473684211,"avail_v10":0.221,"ageAdj":-0.37,"age":25},{"name":"Brahim","full":"Brahim Diaz","pos":"W","comp":72.1,"avail":0.943,"leaving":false,"note":"","_ia":0.9429824561403509,"avail_v10":0.332,"ageAdj":-0.86,"age":26},{"name":"Mastantuono","full":"Franco Mastantuono","pos":"W","comp":68.9,"avail":0.895,"leaving":false,"note":"","_ia":0.8947368421052632,"avail_v10":0.294,"ageAdj":3.05,"age":18},{"name":"Guler","full":"Arda Guler","pos":"W","comp":73.6,"avail":0.811,"leaving":false,"note":"","_ia":0.8114035087719298,"avail_v10":0.641,"ageAdj":1.58,"age":21}],"options":[{"position":"RB","player":"Diogo Dalot","fee_low":30,"fee_high":50,"rm_wage_high":8,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":27,"rm_wage_low":6,"signing_bonus":0,"source_type":"reported","Q":74.5,"Q_v10":69.6,"avail_injury":0.952,"ageAdj":-0.41,"club":"Manchester United"},{"position":"RB","player":"Amar Dedic","fee_low":40,"fee_high":50,"rm_wage_high":6,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU_LIKELY","internal_p":"","age":23,"rm_wage_low":4,"signing_bonus":0,"source_type":"reported","Q":70.9,"Q_v10":62.8,"avail_injury":0.863,"ageAdj":1,"club":"Benfica"},{"position":"RB","player":"Pedro Porro","fee_low":25,"fee_high":30,"rm_wage_high":8,"sell_case":"clause_reported","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"1","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":26,"rm_wage_low":6,"signing_bonus":0,"source_type":"reported","Q":73.4,"Q_v10":70.3,"avail_injury":0.941,"ageAdj":-0.06,"club":"Tottenham"},{"position":"RB","player":"Jon Aramburu","fee_low":60,"fee_high":60,"rm_wage_high":5,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU_LIKELY","internal_p":"","age":23,"rm_wage_low":3,"signing_bonus":0,"source_type":"reported","Q":81.7,"Q_v10":74.5,"avail_injury":1,"ageAdj":1,"club":"Real Sociedad"},{"position":"RB","player":"Konrad Laimer","fee_low":25,"fee_high":40,"rm_wage_high":15,"sell_case":"y1","not_for_sale":"0","open_to_sale":"1","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"2","renewal_close":"1","window_short":"0","eu_status":"EU","internal_p":"","age":29,"rm_wage_low":12,"signing_bonus":0,"source_type":"reported","Q":78.6,"Q_v10":71.5,"avail_injury":0.939,"ageAdj":-1.12,"club":"Bayern Munich"},{"position":"RB","player":"Santiago Mourino","fee_low":20,"fee_high":35,"rm_wage_high":5,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","age":24,"rm_wage_low":3,"signing_bonus":0,"source_type":"reported","Q":75.2,"Q_v10":66.8,"avail_injury":0.92,"ageAdj":0.65,"club":"Villarreal"},{"position":"RB","player":"Jesus Fortea / David Jimenez","fee_low":0,"fee_high":0,"rm_wage_high":1,"sell_case":"internal","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"1.0","age":19,"rm_wage_low":0.5,"signing_bonus":0,"source_type":"internal","Q":75.6,"Q_v10":43.2,"avail_injury":1,"ageAdj":2.41,"club":"Real Madrid academy"},{"position":"CB","player":"Ibrahima Konate","fee_low":0,"fee_high":0,"rm_wage_high":15,"sell_case":"free","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":27,"rm_wage_low":10,"signing_bonus":15,"source_type":"reported","Q":79.7,"Q_v10":77.7,"avail_injury":0.911,"ageAdj":-0.4,"club":"Liverpool"},{"position":"CB","player":"Nico Schlotterbeck","fee_low":50,"fee_high":60,"rm_wage_high":15,"sell_case":"clause_reported","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"1","renewal_close":"0","window_short":"1","eu_status":"EU","internal_p":"","age":26,"rm_wage_low":12,"signing_bonus":0,"source_type":"reported","Q":78.9,"Q_v10":76.4,"avail_injury":0.863,"ageAdj":-0.06,"club":"Borussia Dortmund"},{"position":"CB","player":"Alessandro Bastoni","fee_low":70,"fee_high":100,"rm_wage_high":13,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"1","rivals":"1","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":27,"rm_wage_low":11,"signing_bonus":0,"source_type":"reported","Q":80.8,"Q_v10":72.9,"avail_injury":0.938,"ageAdj":-0.4,"club":"Inter"},{"position":"CB","player":"William Saliba","fee_low":117,"fee_high":130,"rm_wage_high":18,"sell_case":"y4","not_for_sale":"1","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":25,"rm_wage_low":15.5,"signing_bonus":0,"source_type":"reported","Q":84.4,"Q_v10":79.1,"avail_injury":0.919,"ageAdj":0.29,"club":"Arsenal"},{"position":"CB","player":"Antonio Rudiger (1-year extension)","fee_low":0,"fee_high":0,"rm_wage_high":12,"sell_case":"internal","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"0.95","age":33,"rm_wage_low":8,"signing_bonus":0,"source_type":"internal","Q":75.8,"one_year":true,"renewal_of":"Rudiger","Q_v10":65.8,"avail_injury":0.804,"ageAdj":-1.11,"club":"Real Madrid"},{"position":"W","player":"Michael Olise","fee_low":160,"fee_high":165,"rm_wage_high":25,"sell_case":"y3","not_for_sale":"1","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":24,"rm_wage_low":18,"signing_bonus":0,"source_type":"reported","Q":86.6,"Q_v10":82.8,"avail_injury":0.933,"ageAdj":0.11,"club":"Bayern Munich"},{"position":"W","player":"Yan Diomande","fee_low":100,"fee_high":130,"rm_wage_high":8,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"2","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","age":19,"rm_wage_low":5,"signing_bonus":0,"source_type":"reported","Q":79.5,"Q_v10":71.3,"avail_injury":0.98,"ageAdj":2.56,"club":"RB Leipzig"},{"position":"W","player":"Nico Paz (buy-back)","fee_low":9,"fee_high":9,"rm_wage_high":5,"sell_case":"internal","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"0.95","age":21,"rm_wage_low":3,"signing_bonus":0,"source_type":"internal","Q":83.9,"Q_v10":77.7,"avail_injury":0.984,"ageAdj":1.58,"club":"Como (RM buy-back right)"},{"position":"RB","player":"Reece James","fee_low":90,"fee_high":169,"rm_wage_high":19.5,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","age":27,"rm_wage_low":15,"signing_bonus":0,"source_type":"model-generated","Q":69.1,"fm_ability":87,"Q_estimate_v0":74.9,"availability":0.502,"Q_v10":67.3,"avail_injury":0.576,"ageAdj":-0.41,"club":"Chelsea (FM26)"},{"position":"RB","player":"Achraf Hakimi","fee_low":193,"fee_high":362,"rm_wage_high":19,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","age":28,"rm_wage_low":14.6,"signing_bonus":0,"source_type":"model-generated","Q":78.8,"fm_ability":88,"Q_estimate_v0":75.2,"availability":0.529,"Q_v10":68.1,"avail_injury":0.912,"ageAdj":-0.76,"club":"PSG (FM26)"},{"position":"RB","player":"Jules Kounde","fee_low":51,"fee_high":95,"rm_wage_high":17.6,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":28,"rm_wage_low":13.5,"signing_bonus":0,"source_type":"model-generated","Q":76,"fm_ability":80,"Q_estimate_v0":72.7,"availability":0.688,"Q_v10":70.5,"avail_injury":0.896,"ageAdj":-0.76,"club":"FC Barcelona (FM26)"},{"position":"CB","player":"Jan Paul van Hecke","fee_low":54,"fee_high":101,"rm_wage_high":4.3,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":26,"rm_wage_low":3.3,"signing_bonus":0,"source_type":"model-generated","Q":80.7,"fm_ability":78,"Q_estimate_v0":73.8,"availability":0.881,"Q_v10":79.8,"avail_injury":0.913,"ageAdj":-0.06,"club":"Brighton & Hove Albion (FM26)"},{"position":"CB","player":"Dani Vivian","fee_low":79,"fee_high":79,"rm_wage_high":4.9,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":27,"rm_wage_low":3.8,"signing_bonus":0,"source_type":"model-generated","Q":77.4,"fm_ability":75,"Q_estimate_v0":72.2,"availability":0.743,"Q_v10":72.3,"avail_injury":0.924,"ageAdj":-0.4,"club":"Athletic Bilbao (FM26)"},{"position":"CB","player":"Jakub Kiwior","fee_low":70,"fee_high":70,"rm_wage_high":4.5,"sell_case":"clause_reported","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":26,"rm_wage_low":3.5,"signing_bonus":0,"source_type":"model-generated","Q":79.8,"fm_ability":76,"Q_estimate_v0":72.7,"availability":0.684,"fact_correction":"C2-C5 accepted by the author (Stage A, 17 Dec 2026)","Q_v10":70.8,"avail_injury":0.985,"ageAdj":-0.06,"club":"FC Porto (Q34: permanent transfer from Arsenal, 6 May 2026)"},{"position":"CB","player":"Josko Gvardiol","fee_low":76,"fee_high":142,"rm_wage_high":15.6,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":24,"rm_wage_low":12,"signing_bonus":0,"source_type":"model-generated","Q":76.9,"fm_ability":80,"Q_estimate_v0":75,"availability":0.345,"Q_v10":62.3,"avail_injury":0.81,"ageAdj":0.63,"club":"Manchester City (FM26)"},{"position":"W","player":"Nico Williams","fee_low":82,"fee_high":82,"rm_wage_high":18.1,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":24,"rm_wage_low":13.9,"signing_bonus":0,"source_type":"model-generated","Q":74.3,"fm_ability":82,"Q_estimate_v0":76.5,"availability":0.446,"Q_v10":65.1,"avail_injury":0.749,"ageAdj":0.11,"club":"Athletic Bilbao (FM26)"},{"position":"W","player":"Mikel Oyarzabal","fee_low":65,"fee_high":65,"rm_wage_high":2.9,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":29,"rm_wage_low":2.2,"signing_bonus":0,"source_type":"model-generated","Q":76.3,"fm_ability":78,"Q_estimate_v0":75.2,"availability":0.77,"Q_v10":73.4,"avail_injury":0.945,"ageAdj":-2.33,"club":"Real Sociedad (FM26)"},{"position":"W","player":"Francisco Trincao","fee_low":60,"fee_high":60,"rm_wage_high":5.5,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":26,"rm_wage_low":4.2,"signing_bonus":0,"source_type":"model-generated","Q":82.9,"fm_ability":78,"Q_estimate_v0":75.2,"availability":0.918,"fact_correction":"C2-C5 accepted by the author (Stage A, 17 Dec 2026)","Q_v10":81.5,"avail_injury":0.993,"ageAdj":-0.86,"club":"Sporting CP (FM26)"},{"position":"W","player":"Pote","fee_low":69,"fee_high":69,"rm_wage_high":4.9,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","age":28,"rm_wage_low":3.8,"signing_bonus":0,"source_type":"model-generated","Q":71.4,"fm_ability":77,"Q_estimate_v0":74.9,"availability":0.605,"Q_v10":70.2,"avail_injury":0.707,"ageAdj":-1.84,"club":"Sporting CP (FM26)"}]},"approved":{"approver":"The author","at":"2026-12-17T22:58:34.242Z","rejected_diffs":["D9","D13"],"signals":{"Diogo Dalot":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Amar Dedic":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Pedro Porro":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q25"],"status":"low_confidence"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q47"],"status":"low_confidence"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Jon Aramburu":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Konrad Laimer":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":1,"ai":0,"approved":0,"from":"AI","diff_id":"D1","sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":2,"ai":0,"approved":0,"from":"AI","diff_id":"D2","sources":[],"status":"unknown"},"renewal_close":{"hand":1,"ai":0,"approved":0,"from":"AI","diff_id":"D3","sources":["Q22"],"status":"low_confidence"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Santiago Mourino":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"low_confidence"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Ibrahima Konate":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":1,"approved":1,"from":"AI","diff_id":"D4","sources":["Q41","Q42"],"status":"ok"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Nico Schlotterbeck":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":1,"ai":0,"approved":0,"from":"AI","diff_id":"D5","sources":[],"status":"low_confidence"},"renewal_close":{"hand":0,"ai":1,"approved":1,"from":"AI","diff_id":"D6","sources":["Q43"],"status":"ok"},"window_short":{"hand":1,"ai":1,"approved":1,"from":"AI = hand-coded","diff_id":null,"sources":["Q46"],"status":"ok"}},"Alessandro Bastoni":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q27"],"status":"low_confidence"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":1,"ai":0,"approved":0,"from":"AI","diff_id":"D7","sources":["Q28"],"status":"low_confidence"},"rivals":{"hand":1,"ai":0,"approved":0,"from":"AI","diff_id":"D8","sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"William Saliba":{"not_for_sale":{"hand":1,"ai":1,"approved":1,"from":"AI = hand-coded","diff_id":null,"sources":["Q30"],"status":"ok"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q30"],"status":"ok"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":1,"approved":0,"from":"hand-coded","diff_id":"D9","sources":["Q29"],"status":"ok"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Michael Olise":{"not_for_sale":{"hand":1,"ai":0,"approved":0,"from":"AI","diff_id":"D10","sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Yan Diomande":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q13"],"status":"low_confidence"},"rivals":{"hand":2,"ai":0,"approved":0,"from":"AI","diff_id":"D11","sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Reece James":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Achraf Hakimi":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Jules Kounde":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Jan Paul van Hecke":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q37"],"status":"low_confidence"},"open_to_sale":{"hand":0,"ai":1,"approved":1,"from":"AI","diff_id":"D12","sources":["Q37","Q38"],"status":"ok"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q37"],"status":"ok"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q38"],"status":"low_confidence"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":["Q37"],"status":"ok"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Dani Vivian":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Jakub Kiwior":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":1,"approved":0,"from":"hand-coded","diff_id":"D13","sources":["Q35"],"status":"ok"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Josko Gvardiol":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Nico Williams":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Mikel Oyarzabal":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Francisco Trincao":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":1,"approved":1,"from":"AI","diff_id":"D14","sources":["Q39","Q40"],"status":"ok"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}},"Pote":{"not_for_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"open_to_sale":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"fin_pressure":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_rm":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"keen_stay":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"rivals":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"renewal_close":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"},"window_short":{"hand":0,"ai":0,"approved":0,"from":"AI = hand-coded","diff_id":null,"sources":[],"status":"unknown"}}}},"diffs":[{"id":"D1","player":"Konrad Laimer","signal":"open_to_sale","ai":0,"hand":1,"sources":[],"note":"Q21 shows Bayern would accept a free exit in 2027, which is not a report of willingness to sell now.","decision":"accepted"},{"id":"D2","player":"Konrad Laimer","signal":"rivals","ai":0,"hand":2,"sources":[],"note":"Evidence items name no other clubs; Liverpool appears only in the dossier, not in the evidence items.","decision":"accepted"},{"id":"D3","player":"Konrad Laimer","signal":"renewal_close","ai":0,"hand":1,"sources":["Q22"],"note":"Q22 reports Bayern and player close to an extension, but Q21 (stalled, wage demands) contradicts it.","decision":"accepted"},{"id":"D4","player":"Ibrahima Konate","signal":"renewal_close","ai":1,"hand":0,"sources":["Q41","Q42"],"note":"Broad agreement reported April 2026; player said he is close to a new deal.","decision":"accepted"},{"id":"D5","player":"Nico Schlotterbeck","signal":"rivals","ai":0,"hand":1,"sources":[],"note":"No other named club with concrete interest.","decision":"accepted"},{"id":"D6","player":"Nico Schlotterbeck","signal":"renewal_close","ai":1,"hand":0,"sources":["Q43"],"note":"Dortmund announced the early extension to 2031 on 10 April 2026.","decision":"accepted"},{"id":"D7","player":"Alessandro Bastoni","signal":"keen_stay","ai":0,"hand":1,"sources":["Q28"],"note":"Aggregator citing Gazzetta reports the player is keen to stay at Inter despite criticism.","decision":"accepted"},{"id":"D8","player":"Alessandro Bastoni","signal":"rivals","ai":0,"hand":1,"sources":[],"note":"No other clubs with concrete interest are named in the evidence.","decision":"accepted"},{"id":"D9","player":"William Saliba","signal":"renewal_close","ai":1,"hand":0,"sources":["Q29"],"note":"Renewed with Arsenal until 2030, reported 30 Sep 2025 by Sky Sports/PA.","decision":"rejected, file value kept"},{"id":"D10","player":"Michael Olise","signal":"not_for_sale","ai":0,"hand":1,"sources":[],"note":"Dossier says Bayern call him not for sale, but no listed evidence item reports it, so it cannot be cited.","decision":"accepted"},{"id":"D11","player":"Yan Diomande","signal":"rivals","ai":0,"hand":2,"sources":[],"note":"No evidence names other clubs with concrete interest.","decision":"accepted"},{"id":"D12","player":"Jan Paul van Hecke","signal":"open_to_sale","ai":1,"hand":0,"sources":["Q37","Q38"],"note":"Brighton reportedly set an asking price of about EUR 50m, and he is expected to leave this summer.","decision":"accepted"},{"id":"D13","player":"Jakub Kiwior","signal":"renewal_close","ai":1,"hand":0,"sources":["Q35"],"note":"Just signed a four-year Porto deal to 2030 after the permanent move; not a classic renewal.","decision":"rejected, file value kept"},{"id":"D14","player":"Francisco Trincao","signal":"renewal_close","ai":1,"hand":0,"sources":["Q39","Q40"],"note":"Official Sporting statement: renewed to 2030; A Bola reported the extension agreed earlier.","decision":"accepted"}],"before":{"EV":4.689135189771584,"picks":[{"position":"RB","player":"Jon Aramburu"},{"position":"CB","player":"Jakub Kiwior"},{"position":"W","player":"Nico Paz (buy-back)"}]},"corrections":["Jakub Kiwior: club at cutoff Porto bought him permanently from Arsenal (May 2026) (Q34, Q35)","Jakub Kiwior: contract end Contract with Porto to 2030 (Q35)","Jakub Kiwior: fee range eur m Porto paid about 17m plus up to 5m add-ons; reported release clause 70m (Q34, Q35)","Francisco Trincao: release clause EUR 60m buyout clause kept after renewal (Q39, Q40)"],"stageA":{"options":23,"approver":"The author","date":"17 Dec 2026"},"situation":[["Carvajal, Alaba","contracts end 30 June 2026; both leaving"],["Rüdiger","one-year extension reported, not signed at the cutoff"],["Militão","available 32% of the time over three seasons (two cruciate ligament tears)"],["Alexander-Arnold","available 71% over three seasons; 35% of minutes in 2025/26"],["Rodrygo","cruciate ligament tear in March 2026, counted at half availability"]],"galacticos":{"meta":{"name":"Galáctico tier v1 (D26)","rules":"shortlists/galactico_rules_v1.md","built":"2026-12-19","source":"FMInside FM26 26.2.0 list (ability 78+, age 31 or younger, per position) and player pages, 19 Dec 2026; Transfermarkt injury pages and birth dates, 19 Dec 2026","ranking_note":"Top three by FM26 current ability per first listed position (ties: younger first), FM age 31 or younger, not Real Madrid, Barcelona or Atletico. GK: Donnarumma 85, Kobel 81 (28) ahead of Maignan 81 (30); RB: Kimmich 89, Hakimi 88, James 87; CB: Saliba 88, Gabriel 85, Dias 84; LB: Mendes 84, Dimarco 81 (28) ahead of Grimaldo 81 (30); CM: Rice 91, Rodri 90, Vitinha 89; W: Dembele 93, Saka 91, Olise 88; CF: Haaland 92, Lautaro 85, Thuram 84.","trigger":"A unit is extraordinary when at least 2 of its key players are sold, injured or out long-term; then galácticos for those players’ positions join the search and at least one must be signed if any fits budget and LaLiga headroom."},"units":{"GK":["GK"],"DEF":["RB","CB","LB"],"MID":["CM"],"ATT":["W","CF"]},"key_players":{"GK":["Courtois","Lunin"],"DEF":["Alexander-Arnold","Militao","Rudiger"],"MID":["Valverde","Tchouameni","Camavinga","Bellingham"],"ATT":["Vinicius","Rodrygo","Mbappe"]},"galacticos":{"GK":["Gianluigi Donnarumma","Gregor Kobel","Mike Maignan"],"RB":["Joshua Kimmich","Achraf Hakimi","Reece James"],"CB":["William Saliba","Gabriel","Rúben Dias"],"LB":["Nuno Mendes","Federico Dimarco","Alejandro Grimaldo"],"CM":["Declan Rice","Rodri","Vitinha"],"W":["Ousmane Dembélé","Bukayo Saka","Michael Olise"],"CF":["Erling Haaland","Lautaro Martínez","Marcus Thuram"]},"options":[{"position":"RB","player":"Joshua Kimmich","fee_low":130,"fee_high":244,"rm_wage_low":18.9,"rm_wage_high":24.6,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":31,"source_type":"galactico-screen","Q":79.4,"fm26_composite":76.7,"avail_injury":0.92,"ageAdj":-1.82,"shortlist":true,"galactico":true,"ext":"gal","club":"FC Bayern","fm_ability":89,"fm_potential":92},{"position":"CB","player":"Gabriel","fee_low":71,"fee_high":134,"rm_wage_low":11.4,"rm_wage_high":14.8,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":28,"source_type":"galactico-screen","Q":80.4,"fm26_composite":79.2,"avail_injury":0.855,"ageAdj":-0.74,"shortlist":true,"galactico":true,"ext":"gal","club":"Arsenal","fm_ability":85,"fm_potential":87},{"position":"CB","player":"Rúben Dias","fee_low":83,"fee_high":155,"rm_wage_low":12,"rm_wage_high":15.6,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":29,"source_type":"galactico-screen","Q":76.8,"fm26_composite":77.3,"avail_injury":0.794,"ageAdj":-1.09,"shortlist":true,"galactico":true,"ext":"gal","club":"Manchester City","fm_ability":84,"fm_potential":89},{"position":"LB","player":"Alejandro Grimaldo","fee_low":91,"fee_high":171,"rm_wage_low":6,"rm_wage_high":7.8,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":30,"source_type":"galactico-screen","Q":76.7,"fm26_composite":69.2,"avail_injury":0.968,"ageAdj":-0.73,"shortlist":true,"galactico":true,"ext":"gal","club":"Bayer Leverkusen","fm_ability":81,"fm_potential":81},{"position":"W","player":"Ousmane Dembélé","fee_low":254,"fee_high":475,"rm_wage_low":20,"rm_wage_high":26,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":29,"source_type":"galactico-screen","Q":78.3,"fm26_composite":79.6,"avail_injury":0.83,"ageAdj":-2.33,"shortlist":true,"galactico":true,"ext":"gal","club":"PSG","fm_ability":93,"fm_potential":94},{"position":"W","player":"Bukayo Saka","fee_low":183,"fee_high":342,"rm_wage_low":18,"rm_wage_high":23.4,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":24,"source_type":"galactico-screen","Q":77.7,"fm26_composite":78.6,"avail_injury":0.752,"ageAdj":0.11,"shortlist":true,"galactico":true,"ext":"gal","club":"Arsenal","fm_ability":91,"fm_potential":94}]},"fmAbility":{"Mbappe":98,"Courtois":91,"Bellingham":88,"Vinicius":88,"Valverde":88,"Tchouameni":83,"Rodrygo":83,"Camavinga":82,"Alexander-Arnold":80,"Militao":80,"Rudiger":79,"Carvajal":76,"Lunin":76,"Alaba":74,"Brahim":74,"Carreras":73,"Fran Garcia":73,"Asencio":73,"Guler":72,"Mendy":72,"Endrick":71,"Ceballos":71,"Huijsen":70,"Gonzalo":70,"Mastantuono":66},"fmOptions":{"Diogo Dalot":72,"Amar Dedic":70,"Pedro Porro":72,"Jon Aramburu":70,"Konrad Laimer":77,"Santiago Mourino":71,"Ibrahima Konate":79,"Nico Schlotterbeck":80,"Alessandro Bastoni":81,"William Saliba":88,"Antonio Rudiger (1-year extension)":79,"Michael Olise":88,"Yan Diomande":74,"Nico Paz (buy-back)":76,"Reece James":87,"Achraf Hakimi":88,"Jules Kounde":80,"Jan Paul van Hecke":78,"Dani Vivian":75,"Jakub Kiwior":76,"Josko Gvardiol":80,"Nico Williams":82,"Mikel Oyarzabal":78,"Francisco Trincao":78,"Pote":77,"Jesus Fortea / David Jimenez":56,"Diogo Costa":80,"Gianluigi Donnarumma":85,"Joan García":80,"Gregor Kobel":81,"Federico Dimarco":81,"David Raum":76,"Joško Gvardiol":80,"Riccardo Calafiori":78,"Sandro Tonali":84,"Declan Rice":91,"Martin Ødegaard":88,"Phil Foden":85,"Marcus Thuram":84,"Hugo Ekitiké":79,"Lautaro Martínez":85,"Erling Haaland":92,"David Raya":80,"Mike Maignan":81,"Jordan Pickford":78,"Mile Svilar":78,"Giorgi Mamardashvili":78,"Unai Simón":80,"Maximilian Mittelstädt":75,"Marc Cucurella":75,"Nuno Mendes":84,"Miloš Kerkez":76,"Angeliño":74,"Andrea Cambiaso":74,"Rodri":90,"Bruno Guimarães":84,"Vitinha":89,"Scott McTominay":83,"Moisés Caicedo":84,"Enzo Fernández":84,"Vangelis Pavlidis":76,"Samu Aghehowa":74,"Gonçalo Ramos":76,"Patrik Schick":77,"Luis Suárez":77,"Loïs Openda":74,"Mario Gila":74,"Dejan Kulusevski":82,"Rafael Leão":80,"Riccardo Orsolini":76,"Joshua Kimmich":89,"Gabriel":85,"Rúben Dias":84,"Alejandro Grimaldo":81,"Ousmane Dembélé":93,"Bukayo Saka":91},"fmPotential":{"squad":{"Mbappe":99,"Bellingham":94,"Vinicius":95,"Valverde":88,"Tchouameni":86,"Rodrygo":89,"Camavinga":90,"Alexander-Arnold":87,"Militao":84,"Rudiger":83,"Carvajal":81,"Lunin":80,"Alaba":87,"Brahim":81,"Carreras":84,"Fran Garcia":76,"Asencio":77,"Guler":87,"Mendy":80,"Huijsen":89,"Courtois":91,"Gonzalo":80,"Ceballos":82,"Mastantuono":null,"Endrick":null},"options":{"Diogo Dalot":78,"Amar Dedic":76,"Pedro Porro":82,"Jon Aramburu":76,"Konrad Laimer":78,"Santiago Mourino":79,"Ibrahima Konate":85,"Nico Schlotterbeck":83,"Alessandro Bastoni":85,"William Saliba":92,"Antonio Rudiger (1-year extension)":83,"Michael Olise":93,"Nico Paz (buy-back)":91,"Reece James":87,"Achraf Hakimi":90,"Jules Kounde":88,"Jan Paul van Hecke":82,"Dani Vivian":79,"Jakub Kiwior":79,"Josko Gvardiol":90,"Nico Williams":86,"Mikel Oyarzabal":84,"Francisco Trincao":83,"Pote":78,"Diogo Costa":83,"Gianluigi Donnarumma":85,"Joan García":88,"Gregor Kobel":83,"Federico Dimarco":82,"David Raum":77,"Joško Gvardiol":90,"Riccardo Calafiori":85,"Sandro Tonali":86,"Declan Rice":92,"Martin Ødegaard":90,"Phil Foden":90,"Marcus Thuram":85,"Hugo Ekitiké":87,"Lautaro Martínez":88,"Erling Haaland":98,"Yan Diomande":null,"Jesus Fortea / David Jimenez":67,"David Raya":81,"Mike Maignan":84,"Jordan Pickford":78,"Mile Svilar":83,"Giorgi Mamardashvili":85,"Unai Simón":84,"Maximilian Mittelstädt":76,"Marc Cucurella":82,"Nuno Mendes":90,"Miloš Kerkez":87,"Angeliño":79,"Andrea Cambiaso":79,"Rodri":90,"Bruno Guimarães":85,"Vitinha":90,"Scott McTominay":85,"Moisés Caicedo":93,"Enzo Fernández":87,"Vangelis Pavlidis":79,"Samu Aghehowa":79,"Gonçalo Ramos":78,"Patrik Schick":80,"Luis Suárez":79,"Loïs Openda":77,"Mario Gila":78,"Dejan Kulusevski":88,"Rafael Leão":83,"Riccardo Orsolini":78,"Joshua Kimmich":92,"Gabriel":87,"Rúben Dias":89,"Alejandro Grimaldo":81,"Ousmane Dembélé":94,"Bukayo Saka":94}},"shortlists":{"meta":{"name":"Replacement shortlists v2 (D22): at least 10 options per position","rules":"shortlist_rules_v1.md + shortlist_rules_v2_extension.md","built":"2026-12-19","sd_q_by_position":{"GK":3.1180000000000003,"LB":4.105,"CM":4.813,"CF":3.1039999999999996,"RB":8.23,"CB":8,"W":8.35},"use":"Custom cases on the results page: RB, CB and W always searched with the v2 additions; GK, LB, CM and CF only when the case makes a player there unavailable. Base case and evaluation unchanged."},"incumbents":[{"name":"Courtois","full":"Thibaut Courtois","pos":"GK","comp":78.5,"avail":0.559,"ageAdj":0,"age":34,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Lunin","full":"Andriy Lunin","pos":"GK","comp":71.1,"avail":0.939,"ageAdj":0,"age":27,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Carreras","full":"Álvaro Carreras","pos":"LB","comp":67.5,"avail":0.991,"ageAdj":0.5,"age":23,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Fran Garcia","full":"Fran García","pos":"LB","comp":68.3,"avail":1,"ageAdj":-0.03,"age":26,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Mendy","full":"Ferland Mendy","pos":"LB","comp":68.8,"avail":0.61,"ageAdj":-0.91,"age":31,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Valverde","full":"Federico Valverde","pos":"CM","comp":74.2,"avail":0.952,"ageAdj":0,"age":28,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Bellingham","full":"Jude Bellingham","pos":"CM","comp":78.5,"avail":0.831,"ageAdj":0,"age":23,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Tchouameni","full":"Aurélien Tchouaméni","pos":"CM","comp":74.6,"avail":0.84,"ageAdj":0,"age":26,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Camavinga","full":"Eduardo Camavinga","pos":"CM","comp":73.8,"avail":0.738,"ageAdj":0,"age":23,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Ceballos","full":"Dani Ceballos","pos":"CM","comp":66.5,"avail":0.774,"ageAdj":0,"age":29,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Mbappe","full":"Kylian Mbappé","pos":"CF","comp":82.8,"avail":0.93,"ageAdj":-0.5,"age":27,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Gonzalo","full":"Gonzalo","pos":"CF","comp":66.3,"avail":1,"ageAdj":0.41,"age":22,"leaving":false,"note":"shortlist extension v1 (D09)"},{"name":"Endrick","full":"Endrick","pos":"CF","comp":70,"avail":0.957,"ageAdj":0.77,"age":20,"leaving":false,"note":"shortlist extension v1 (D09)"}],"options":[{"position":"GK","player":"Diogo Costa","fee_low":52,"fee_high":52,"rm_wage_low":4.8,"rm_wage_high":6.2,"signing_bonus":0,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":80.3,"fm26_composite":73.9,"avail_injury":0.953,"ageAdj":0,"shortlist":true,"club":"FC Porto","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"GK","player":"Gianluigi Donnarumma","fee_low":82,"fee_high":155,"rm_wage_low":15,"rm_wage_high":19.5,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":27,"source_type":"shortlist-screen","Q":81.3,"fm26_composite":74.6,"avail_injury":0.967,"ageAdj":0,"shortlist":true,"club":"Manchester City","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"GK","player":"Joan García","fee_low":66,"fee_high":124,"rm_wage_low":6,"rm_wage_high":7.8,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":25,"source_type":"shortlist-screen","Q":78.8,"fm26_composite":72.1,"avail_injury":0.943,"ageAdj":0,"shortlist":true,"club":"FC Barcelona","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"GK","player":"Gregor Kobel","fee_low":80,"fee_high":150,"rm_wage_low":9,"rm_wage_high":11.7,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":79.6,"fm26_composite":73.9,"avail_injury":0.93,"ageAdj":0,"shortlist":true,"club":"Borussia Dortmund","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"LB","player":"Federico Dimarco","fee_low":84,"fee_high":157,"rm_wage_low":7.4,"rm_wage_high":9.6,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":80,"fm26_composite":74.6,"avail_injury":0.939,"ageAdj":-0.38,"shortlist":true,"club":"Internazionale","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"LB","player":"David Raum","fee_low":32,"fee_high":60,"rm_wage_low":6,"rm_wage_high":7.8,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":76.6,"fm26_composite":71.7,"avail_injury":0.894,"ageAdj":-0.38,"shortlist":true,"club":"RB Leipzig","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"LB","player":"Joško Gvardiol","fee_low":76,"fee_high":142,"rm_wage_low":12,"rm_wage_high":15.6,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":24,"source_type":"shortlist-screen","Q":75.4,"fm26_composite":72.5,"avail_injury":0.81,"ageAdj":0.32,"shortlist":true,"club":"Manchester City","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"LB","player":"Riccardo Calafiori","fee_low":55,"fee_high":102,"rm_wage_low":3.9,"rm_wage_high":5.1,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":24,"source_type":"shortlist-screen","Q":74.5,"fm26_composite":72.1,"avail_injury":0.791,"ageAdj":0.32,"shortlist":true,"club":"Arsenal","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CM","player":"Sandro Tonali","fee_low":72,"fee_high":135,"rm_wage_low":9.9,"rm_wage_high":12.9,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":84.3,"fm26_composite":78.8,"avail_injury":0.97,"ageAdj":0,"shortlist":true,"club":"Newcastle United","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CM","player":"Declan Rice","fee_low":108,"fee_high":202,"rm_wage_low":15,"rm_wage_high":19.5,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":27,"source_type":"shortlist-screen","Q":86.9,"fm26_composite":82.7,"avail_injury":0.968,"ageAdj":0,"shortlist":true,"club":"Arsenal","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CM","player":"Martin Ødegaard","fee_low":96,"fee_high":180,"rm_wage_low":13.5,"rm_wage_high":17.6,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":27,"source_type":"shortlist-screen","Q":79.6,"fm26_composite":81.2,"avail_injury":0.76,"ageAdj":0,"shortlist":true,"club":"Arsenal","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CM","player":"Phil Foden","fee_low":105,"fee_high":197,"rm_wage_low":7.8,"rm_wage_high":10.1,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":78.5,"fm26_composite":73.1,"avail_injury":0.911,"ageAdj":0,"shortlist":true,"club":"Manchester City","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CF","player":"Marcus Thuram","fee_low":68,"fee_high":128,"rm_wage_low":7.7,"rm_wage_high":10,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":81,"fm26_composite":78.3,"avail_injury":0.896,"ageAdj":-0.68,"shortlist":true,"club":"Internazionale","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CF","player":"Hugo Ekitiké","fee_low":76,"fee_high":143,"rm_wage_low":15,"rm_wage_high":19.5,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":24,"source_type":"shortlist-screen","Q":78.8,"fm26_composite":73.3,"avail_injury":0.913,"ageAdj":0.04,"shortlist":true,"club":"Liverpool","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CF","player":"Lautaro Martínez","fee_low":112,"fee_high":210,"rm_wage_low":16.7,"rm_wage_high":21.7,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":78.5,"fm26_composite":75.8,"avail_injury":0.871,"ageAdj":-0.68,"shortlist":true,"club":"Internazionale","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"CF","player":"Erling Haaland","fee_low":166,"fee_high":311,"rm_wage_low":27.1,"rm_wage_high":35.2,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":25,"source_type":"shortlist-screen","Q":83.1,"fm26_composite":81.7,"avail_injury":0.87,"ageAdj":-0.14,"shortlist":true,"club":"Manchester City","quality_label":"Shortlist v1: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)","ext":"v1"},{"position":"GK","player":"David Raya","fee_low":50,"fee_high":93,"rm_wage_low":9.6,"rm_wage_high":12.5,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":30,"source_type":"shortlist-screen","Q":81.6,"fm26_composite":73.9,"avail_injury":0.995,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Arsenal","fm_ability":80,"fm_potential":81,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"GK","player":"Mike Maignan","fee_low":76,"fee_high":143,"rm_wage_low":6.6,"rm_wage_high":8.6,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":30,"source_type":"shortlist-screen","Q":79.3,"fm26_composite":73.6,"avail_injury":0.928,"ageAdj":0,"shortlist":true,"ext":"v2","club":"AC Milan","fm_ability":81,"fm_potential":84,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"GK","player":"Jordan Pickford","fee_low":49,"fee_high":92,"rm_wage_low":11.4,"rm_wage_high":14.8,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":32,"source_type":"shortlist-screen","Q":81.2,"fm26_composite":73.2,"avail_injury":1,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Everton","fm_ability":78,"fm_potential":78,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"GK","player":"Mile Svilar","fee_low":39,"fee_high":72,"rm_wage_low":4.4,"rm_wage_high":5.7,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":80.8,"fm26_composite":72.5,"avail_injury":1,"ageAdj":0,"shortlist":true,"ext":"v2","club":"AS Roma","fm_ability":78,"fm_potential":83,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"GK","player":"Giorgi Mamardashvili","fee_low":48,"fee_high":91,"rm_wage_low":7.5,"rm_wage_high":9.8,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":25,"source_type":"shortlist-screen","Q":79.7,"fm26_composite":72.9,"avail_injury":0.957,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Liverpool","fm_ability":78,"fm_potential":85,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"GK","player":"Unai Simón","fee_low":178,"fee_high":335,"rm_wage_low":4.3,"rm_wage_high":5.6,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":29,"source_type":"shortlist-screen","Q":77.3,"fm26_composite":72.9,"avail_injury":0.877,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Athletic Bilbao","fm_ability":80,"fm_potential":84,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"LB","player":"Maximilian Mittelstädt","fee_low":28,"fee_high":52,"rm_wage_low":3,"rm_wage_high":3.9,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":29,"source_type":"shortlist-screen","Q":79.7,"fm26_composite":72.9,"avail_injury":0.974,"ageAdj":-0.56,"shortlist":true,"ext":"v2","club":"VfB Stuttgart","fm_ability":75,"fm_potential":76,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"LB","player":"Marc Cucurella","fee_low":57,"fee_high":107,"rm_wage_low":6.6,"rm_wage_high":8.6,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":27,"source_type":"shortlist-screen","Q":75.2,"fm26_composite":70,"avail_injury":0.879,"ageAdj":-0.21,"shortlist":true,"ext":"v2","club":"Chelsea","fm_ability":75,"fm_potential":82,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"LB","player":"Nuno Mendes","fee_low":153,"fee_high":287,"rm_wage_low":7.7,"rm_wage_high":10,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":24,"source_type":"shortlist-screen","Q":71.5,"fm26_composite":71.3,"avail_injury":0.712,"ageAdj":0.32,"shortlist":true,"ext":"v2","club":"PSG","fm_ability":84,"fm_potential":90,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"LB","player":"Miloš Kerkez","fee_low":68,"fee_high":127,"rm_wage_low":8.4,"rm_wage_high":10.9,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":22,"source_type":"shortlist-screen","Q":80.9,"fm26_composite":73.3,"avail_injury":0.963,"ageAdj":0.67,"shortlist":true,"ext":"v2","club":"Liverpool","fm_ability":76,"fm_potential":87,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"LB","player":"Angeliño","fee_low":28,"fee_high":52,"rm_wage_low":3.7,"rm_wage_high":4.8,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":29,"source_type":"shortlist-screen","Q":75.6,"fm26_composite":69.6,"avail_injury":0.917,"ageAdj":-0.56,"shortlist":true,"ext":"v2","club":"AS Roma","fm_ability":74,"fm_potential":79,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"LB","player":"Andrea Cambiaso","fee_low":40,"fee_high":75,"rm_wage_low":4.4,"rm_wage_high":5.7,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":71.9,"fm26_composite":63.3,"avail_injury":0.921,"ageAdj":-0.03,"shortlist":true,"ext":"v2","club":"Juventus","fm_ability":74,"fm_potential":79,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CM","player":"Rodri","fee_low":71,"fee_high":133,"rm_wage_low":9.9,"rm_wage_high":12.9,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":30,"source_type":"shortlist-screen","Q":74.2,"fm26_composite":81.9,"avail_injury":0.564,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Manchester City","fm_ability":90,"fm_potential":90,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CM","player":"Bruno Guimarães","fee_low":65,"fee_high":122,"rm_wage_low":10.8,"rm_wage_high":14,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":85,"fm26_composite":81.5,"avail_injury":0.931,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Newcastle United","fm_ability":84,"fm_potential":85,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CM","player":"Vitinha","fee_low":192,"fee_high":359,"rm_wage_low":6.5,"rm_wage_high":8.5,"signing_bonus":0,"sell_case":"y3","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":85.3,"fm26_composite":80.4,"avail_injury":0.967,"ageAdj":0,"shortlist":true,"ext":"v2","club":"PSG","fm_ability":89,"fm_potential":90,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CM","player":"Scott McTominay","fee_low":92,"fee_high":172,"rm_wage_low":5.6,"rm_wage_high":7.3,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":29,"source_type":"shortlist-screen","Q":78.7,"fm26_composite":75.4,"avail_injury":0.864,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Napoli","fm_ability":83,"fm_potential":85,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CM","player":"Moisés Caicedo","fee_low":152,"fee_high":286,"rm_wage_low":8.4,"rm_wage_high":10.9,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":24,"source_type":"shortlist-screen","Q":85.3,"fm26_composite":79.5,"avail_injury":0.989,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Chelsea","fm_ability":84,"fm_potential":93,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CM","player":"Enzo Fernández","fee_low":165,"fee_high":309,"rm_wage_low":10.8,"rm_wage_high":14,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":25,"source_type":"shortlist-screen","Q":80.8,"fm26_composite":76.5,"avail_injury":0.907,"ageAdj":0,"shortlist":true,"ext":"v2","club":"Chelsea","fm_ability":84,"fm_potential":87,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CF","player":"Vangelis Pavlidis","fee_low":86,"fee_high":86,"rm_wage_low":2.9,"rm_wage_high":3.8,"signing_bonus":0,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":27,"source_type":"shortlist-screen","Q":77.7,"fm26_composite":69.2,"avail_injury":0.993,"ageAdj":-0.5,"shortlist":true,"ext":"v2","club":"Benfica","fm_ability":76,"fm_potential":79,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CF","player":"Samu Aghehowa","fee_low":86,"fee_high":86,"rm_wage_low":1.8,"rm_wage_high":2.3,"signing_bonus":0,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":22,"source_type":"shortlist-screen","Q":75.8,"fm26_composite":70.4,"avail_injury":0.868,"ageAdj":0.41,"shortlist":true,"ext":"v2","club":"FC Porto","fm_ability":74,"fm_potential":79,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CF","player":"Gonçalo Ramos","fee_low":46,"fee_high":85,"rm_wage_low":5.5,"rm_wage_high":7.2,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"1","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":25,"source_type":"shortlist-screen","Q":75.3,"fm26_composite":70.4,"avail_injury":0.873,"ageAdj":-0.14,"shortlist":true,"ext":"v2","club":"PSG","fm_ability":76,"fm_potential":78,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CF","player":"Patrik Schick","fee_low":51,"fee_high":95,"rm_wage_low":10,"rm_wage_high":13,"signing_bonus":0,"sell_case":"y4","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":30,"source_type":"shortlist-screen","Q":76.3,"fm26_composite":75,"avail_injury":0.827,"ageAdj":-1.05,"shortlist":true,"ext":"v2","club":"Bayer Leverkusen","fm_ability":77,"fm_potential":80,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CF","player":"Luis Suárez","fee_low":69,"fee_high":69,"rm_wage_low":2.5,"rm_wage_high":3.3,"signing_bonus":0,"sell_case":"clause_binding","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"NON_EU","internal_p":"","evidence":[],"age":28,"source_type":"shortlist-screen","Q":76.7,"fm26_composite":72.1,"avail_injury":0.898,"ageAdj":-0.68,"shortlist":true,"ext":"v2","club":"Sporting CP","fm_ability":77,"fm_potential":79,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CF","player":"Loïs Openda","fee_low":38,"fee_high":71,"rm_wage_low":6,"rm_wage_high":7.8,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":77.6,"fm26_composite":68.8,"avail_injury":0.993,"ageAdj":-0.32,"shortlist":true,"ext":"v2","club":"RB Leipzig","fm_ability":74,"fm_potential":77,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"CB","player":"Mario Gila","fee_low":21,"fee_high":40,"rm_wage_low":1.3,"rm_wage_high":1.7,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":25,"source_type":"shortlist-screen","Q":77.1,"fm26_composite":71.9,"avail_injury":0.883,"ageAdj":0.29,"shortlist":true,"ext":"v2","club":"Lazio","fm_ability":74,"fm_potential":78,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"W","player":"Dejan Kulusevski","fee_low":90,"fee_high":170,"rm_wage_low":7.7,"rm_wage_high":10,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":26,"source_type":"shortlist-screen","Q":68,"fm26_composite":72.9,"avail_injury":0.594,"ageAdj":-0.86,"shortlist":true,"ext":"v2","club":"Tottenham Hotspur","fm_ability":82,"fm_potential":88,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"W","player":"Rafael Leão","fee_low":69,"fee_high":129,"rm_wage_low":6.4,"rm_wage_high":8.3,"signing_bonus":0,"sell_case":"y2","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":27,"source_type":"shortlist-screen","Q":76.4,"fm26_composite":73.9,"avail_injury":0.865,"ageAdj":-1.35,"shortlist":true,"ext":"v2","club":"AC Milan","fm_ability":80,"fm_potential":83,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"},{"position":"W","player":"Riccardo Orsolini","fee_low":32,"fee_high":61,"rm_wage_low":3.7,"rm_wage_high":4.8,"signing_bonus":0,"sell_case":"y1","not_for_sale":"0","open_to_sale":"0","fin_pressure":"0","no_ucl_next":"0","elite_club":"0","keen_rm":"0","keen_stay":"0","rivals":"0","renewal_close":"0","window_short":"0","eu_status":"EU","internal_p":"","evidence":[],"age":29,"source_type":"shortlist-screen","Q":75.1,"fm26_composite":72.1,"avail_injury":0.899,"ageAdj":-2.33,"shortlist":true,"ext":"v2","club":"Bologna","fm_ability":76,"fm_potential":78,"quality_label":"Shortlist v2: FM26 composite, injury availability 2023/24-2025/26 (Transfermarkt), age trajectory (Dendir 2016; none for GK and CM)"}]},"figs":[["0 vs 4","invented facts: workflow vs single-prompt baseline, 82 answers scored blind"],["97","evaluation runs on 24 pre-registered cases, all completed"],["0.84","agreement between the two blind AI raters (weighted kappa)"],["90","automated tests of the model, signal rules, judge rule and workflow"]],"steps":[{"who":"Code","cls":"","t":"Dated bundle and cutoff filter","d":"Squad, 26 options, fees, wages, injuries and 47 dated evidence items; anything after 1 June 2026 or undated is dropped."},{"who":"AI, once","cls":"ai","t":"Stage A: read the evidence","d":"Sonnet 5.5 sets eight feasibility signals per external option; a yes counts only with an evidence id from that option."},{"who":"Person","cls":"hu","t":"Approve the signals","d":"Every difference from the hand-coded file and every fact conflict is shown with its source; the approved set is frozen and hashed."},{"who":"AI + code","cls":"ai","t":"Stage B: scenario to ranking","d":"A plain-language scenario is parsed by Sonnet; the model ranks every affordable portfolio by expected value."},{"who":"Person","cls":"hu","t":"Approve the shortlist","d":"Options can be removed; the model re-ranks without them."},{"who":"AI + code","cls":"ai","t":"Memo, judge, 5% rule","d":"Sonnet writes the memo, Opus checks numbers and sources and may move to rank 2 or 3 only within 5%; code enforces it."}],"eval":{"sub":"97 runs, scored blind by two independent AI raters: no invented facts in the workflow answers; baseline slightly ahead on task criteria until the v2.2-2.3 fixes","lede":"Version 2.1 was frozen and run 97 times on 24 pre-registered cases against a single-prompt baseline (same model, same data). Two independent AI raters graded all 82 written answers blind (exact agreement 89%, weighted kappa 0.84; the key hash was committed before scoring). The workflow made no invented claims, while the baseline produced all 4 hallucinations and 21 of 22 unsourced FACT labels; on the task criteria the baseline scored slightly higher (1.69 vs 1.62 of 2) because the memo missed details. Those gaps were traced to missing memo inputs, fixed in v2.2 and v2.3, and re-checked blind on the same cases (in-sample, labelled as a follow-up).","table":[["Configuration (v2.1, all cases)","Answers","Mean score (0-2)","Invented facts","Unsourced FACT labels"],["Single prompt (baseline)","24","1.69","4","21"],["Workflow without judge","26","1.58","0","0"],["Full workflow","32","1.62","0","1"],["Follow-up: full workflow v2.2-2.3 on the five cases it had failed (T1, T2, T9, T16, T22)","10","2.00 (v2.1 on the same cases: 0.70)","0","3"],["Follow-up: baseline on the same cases (no baseline for T22)","8","1.69","3","7"]],"figs":[["97","evaluation runs, all completed (USD 8.2)"],["0","invented facts in workflow answers (baseline: 4)"],["0.84","agreement between the two blind AI raters (weighted kappa)"],["7 of 7","judge cases kept inside the 5% rule"]]},"freeze":[["16 Dec","Feasibility rules v1.1, model weights","1_deal_feasibility_rules_v1.1.md"],["16 Dec","Model v1.1: three-season availability, age curve","2_model_rules_v1.1.md"],["17 Dec","Signal rules v1.2 (Stage A once, approval, frozen set)","3_ai_signal_rules_v1.2.md"],["17 Dec","Workflow v2.1, prompts and test set v3, before Stage A","test_set_v1.json, prompts.js"]],"risks":["Game ratings (Football Manager 26, EA FC 26) stand in for quality; they are proxies, not facts.","12 of 23 external options have no dated evidence, so the AI leaves their signals at zero.","The centre-back options are within a few percent of each other; small weight changes flip the pick.","Evidence items Q31–Q47 were added after the researcher had seen some real outcomes; results are reported with and without them.","The Paz buy-back deadline is reported as 30 May (one April report) and 30 June (dossier); the main result keeps Paz as an option.","April reports (Q41, Q42) say Konate was close to renewing at Liverpool; the judge flagged this in the v2.4 checks, so van Hecke stays first choice at centre back.","Memos run about 630 to 670 words against a 500-word instruction (not enforced in code).","Coach preferences are deliberately left out."],"build":"Build ec2abb410851; signal set approved by The author."}</script>
+<script>
+// Deal-feasibility model, rules v1 (see market_screen_rules_v1.md).
+// Plain JavaScript so the same function runs in the n8n Code node, the results page and Node.
+const RULES = {
+  version: 'v1.1-frozen-2026-12-16',
+  sellBase: { free: 1.0, clause_binding: 0.95, clause_reported: 0.80, y1: 0.80, y2: 0.55, y3: 0.40, y4: 0.30 },
+  notForSale: 0.30, openToSale: 1.15, finPressure: 1.15, noUcl: 1.10,
+  joinElite: 0.55, joinOther: 0.75, keenRm: 1.20, keenStay: 0.70, rival: 0.85, maxRivals: 2,
+  renewalClose: 0.70, windowShort: 0.90,
+  affordFull: 0.4, affordSlope: 0.8, highWage: 15, highWageFactor: 0.90,
+  reg: { EU: 1.0, EU_LIKELY: 1.0, UNVERIFIED: 0.65, NON_EU: 0.30 },
+  clip: [0.02, 0.98],
+};
+
+function feasibility(p, opts = {}) {
+  const r = Object.assign({}, RULES, opts.rules || {});
+  const budget = opts.budget ?? 225;
+  const realism = opts.realism ?? true;        // the five extra factors
+  const willingness = opts.willingness ?? true; // keen_rm / keen_stay
+  const n = (x) => Number(x || 0);
+  const clamp = (x) => Math.min(r.clip[1], Math.max(r.clip[0], x));
+  const feeMid = (n(p.fee_low) + n(p.fee_high)) / 2;
+
+  // affordability (applies to internal options too)
+  let A;
+  if (feeMid <= r.affordFull * budget) A = 1;
+  else if (feeMid <= budget) A = 1 - r.affordSlope * (feeMid - r.affordFull * budget) / ((1 - r.affordFull) * budget);
+  else A = 0;
+  if (n(p.rm_wage_high) > r.highWage) A *= r.highWageFactor;
+
+  if (p.sell_case === 'internal') {
+    const F = clamp(n(p.internal_p) * A);
+    return { F, Psell: n(p.internal_p), Pjoin: 1, A, R: 1, feeMid };
+  }
+  let Ps = r.sellBase[p.sell_case];
+  if (Ps === undefined) throw new Error('unknown sell_case ' + p.sell_case);
+  if (n(p.not_for_sale)) Ps *= r.notForSale;
+  if (n(p.open_to_sale)) Ps *= r.openToSale;
+  if (realism && n(p.fin_pressure)) Ps *= r.finPressure;
+  if (realism && n(p.no_ucl_next)) Ps *= r.noUcl;
+  Ps = Math.min(Ps, 1);
+
+  let Pj = n(p.elite_club) ? r.joinElite : r.joinOther;
+  if (willingness && n(p.keen_rm)) Pj *= r.keenRm;
+  if (willingness && n(p.keen_stay)) Pj *= r.keenStay;
+  if (realism) Pj *= Math.pow(r.rival, Math.min(n(p.rivals), r.maxRivals));
+  if (realism && n(p.renewal_close)) Pj *= r.renewalClose;
+  if (realism && n(p.window_short)) Pj *= r.windowShort;
+  Pj = Math.min(Pj, 1);
+
+  const R = realism ? (r.reg[p.eu_status] ?? r.reg.UNVERIFIED) : 1;
+  return { F: clamp(Ps * Pj * A * R), Psell: Ps, Pjoin: Pj, A, R, feeMid };
+}
+
+if (typeof module !== 'undefined') module.exports = { feasibility, RULES };
+
+// Real Madrid transfer decision model (v1.0 16 Dec 2026; v1.1 17 Dec: injury availability and age via data; v1.1.1: review bug fixes).
+// Plain JavaScript: runs unchanged in an n8n Code node, in the results page and in Node.
+// Needs feasibility() from feasibility.js in the same scope (the build script concatenates them).
+// Weights are pre-registered in weights_v1.json and frozen with SHA-256 before the backtest is scored.
+
+const MODEL_VERSION = 'model-v1.1.1-2026-12-17'; // v1.1: injury availability and age trajectory enter Q via the data (rules: model_rules_v1.1.md); qualityOf adds ageAdj.
+// v1.1.1 (17 Dec, bug fixes from the independent review P2R05, P2R24): replacement-level reference when a position has fewer staying players than slots; one-year options use a one-year horizon and disappear when that player's renewal fails.
+const _feas = (typeof feasibility === 'function') ? feasibility : require('./feasibility.js').feasibility;
+
+const DEFAULT_WEIGHTS = {
+  need: { gap: 0.4, dep: 0.3, contract: 0.15, age: 0.15, depth: 1.5, gkDepth: 1.0, teamMinutes: 56 * 90 },
+  slots: { GK: 1, RB: 1, CB: 2, LB: 1, CM: 3, W: 2, CF: 1 },
+  quality: { w_comp: 0.7, w_avail: 30, injuryFactor: 0.3 },
+  contractYears: 5,          // L: assumed contract and amortisation length for signings
+  horizonYears: 3,           // k: years until resale is valued
+  resaleFactor: [[24, 1.0], [27, 0.7], [29, 0.4], [99, 0.1]], // age at resale -> share of fee recovered
+  lambda: 0.05,              // quality points lost per EUR 1m of yearly cost
+  mu: 0.02,                  // quality points gained per EUR 1m of resale gain over book value
+  budget: 225,               // EUR m: fees plus first-season wages of the signings
+  laligaHeadroom: 141,       // EUR m per year: estimated LaLiga squad-cost headroom at cutoff
+  judgeTolerance: 0.05,      // judge may pick portfolio 2 or 3 only within 5% of the best
+  positions: ['RB', 'CB', 'W'],
+};
+
+const mid = (a, b) => (Number(a || 0) + Number(b || 0)) / 2;
+
+// ---- need score (same rules as 02_data/scripts/need_score.py) ----
+function needScores(squad, sc = {}, w = DEFAULT_WEIGHTS) {
+  const W = w.need;
+  const sq = squad.map((p) => {
+    const q = Object.assign({}, p);
+    if (sc.sell && sc.sell === q.name) q.dep = 1;
+    if (sc.renew && sc.renew === q.name) q.dep = 1;
+    if (sc.injury && sc.injury === q.name) q.avail = q.avail * w.quality.injuryFactor;
+    return q;
+  });
+  const out = {};
+  for (const [pos, slots] of Object.entries(w.slots)) {
+    const pl = sq.filter((p) => p.pos === pos);
+    const share = (p) => p.minutes / W.teamMinutes;
+    const tot = pl.reduce((a, p) => a + share(p), 0) || 1;
+    const supply = pl.reduce((a, p) => a + share(p) * p.avail * (1 - p.dep), 0);
+    const gap = Math.max(0, 1 - supply / (slots * (pos === 'GK' ? W.gkDepth : W.depth)));
+    const dep = Math.min(1, pl.reduce((a, p) => a + share(p) * p.dep, 0) / slots);
+    const con = pl.filter((p) => p.contract <= 2027 && p.dep < 1).reduce((a, p) => a + share(p), 0) / tot;
+    const age = pl.filter((p) => p.age >= 31 && p.dep < 1).reduce((a, p) => a + share(p), 0) / tot;
+    out[pos] = W.gap * gap + W.dep * dep + W.contract * con + W.age * age;
+  }
+  return out;
+}
+
+// ---- quality: Q = 0.7 x position composite + 30 x availability (+ age adjustment, v1.1) ----
+function qualityOf(p, sc = {}, w = DEFAULT_WEIGHTS) {
+  let avail = Number(p.avail);
+  if (sc.injury && sc.injury === p.name) avail *= w.quality.injuryFactor;
+  return w.quality.w_comp * Number(p.comp) + w.quality.w_avail * avail + Number(p.ageAdj || 0);
+}
+
+// Reference quality per position: the k-th best staying incumbent, k = number of starting slots.
+// A signing adds quality only above the player it would replace in the starting slots.
+// If fewer staying players than slots remain, the empty slot is filled at replacement level:
+// the lowest quality among the options considered for that position (any of them could fill the slot).
+function referenceQuality(incumbents, pos, sc = {}, w = DEFAULT_WEIGHTS, options = []) {
+  const k = w.slots[pos];
+  const qs = incumbents
+    .filter((p) => p.pos === pos && !p.leaving && p.name !== sc.sell && p.name !== sc.renew)
+    .map((p) => qualityOf(p, sc, w))
+    .sort((a, b) => b - a);
+  if (qs.length >= k) return qs[k - 1];
+  const oq = options.filter((o) => o.position === pos && o.Q != null && o.Q !== '').map((o) => Number(o.Q));
+  return oq.length ? Math.min(...oq) : 0;
+}
+
+function resaleShare(ageAtResale, w = DEFAULT_WEIGHTS) {
+  for (const [maxAge, share] of w.resaleFactor) if (ageAtResale <= maxAge) return share;
+  return 0;
+}
+
+// ---- value of one option ----
+function optionValue(o, need, ref, opts = {}) {
+  const w = opts.weights || DEFAULT_WEIGHTS;
+  const fee = mid(o.fee_low, o.fee_high);
+  const wage = mid(o.rm_wage_low ?? o.rm_wage_high, o.rm_wage_high);
+  const bonus = Number(o.signing_bonus || 0);
+  const L = o.one_year ? 1 : w.contractYears, k = o.one_year ? 1 : w.horizonYears;
+  const yearlyCost = fee / L + wage + bonus / L;                       // C = F/L + W + G/L
+  const bookValue = fee * (1 - k / L);                                 // BV_k = F(1 - k/L)
+  const resale = fee * resaleShare(Number(o.age) + k, w);
+  const quality = o.Q == null || o.Q === '' ? null : Number(o.Q);
+  const dQ = quality == null ? null : Math.max(0, quality - ref);
+  const f = _feas(o, { budget: opts.budget ?? w.budget, realism: opts.realism, willingness: opts.willingness });
+  const value = dQ == null ? null : need * dQ + w.mu * (resale - bookValue) - w.lambda * yearlyCost;
+  return { player: o.player, position: o.position, fee, wage, yearlyCost, bookValue, resale, quality, ref, dQ,
+           F: f.F, value, EV: value == null ? null : f.F * value, cash: fee + wage + bonus };
+}
+
+// ---- portfolio search: one option per position (or no signing), within budget and squad-cost headroom ----
+function portfolios(options, need, refs, opts = {}) {
+  const w = opts.weights || DEFAULT_WEIGHTS;
+  const budget = opts.budget ?? w.budget;
+  const exclude = new Set(opts.unavailable ? [].concat(opts.unavailable) : []);
+  const byPos = {};
+  for (const pos of w.positions) {
+    const list = options.filter((o) => o.position === pos && !exclude.has(o.player) && !(o.renewal_of && (o.renewal_of === opts.renew || o.renewal_of === opts.sell)))
+      .map((o) => optionValue(o, need[pos], refs[pos], Object.assign({}, opts, { budget })))
+      .filter((v) => v.EV != null);
+    list.push({ player: 'No signing', position: pos, fee: 0, wage: 0, yearlyCost: 0, cash: 0, dQ: 0, F: 1, value: 0, EV: 0 });
+    byPos[pos] = list;
+  }
+  const res = [];
+  const [a, b, c] = w.positions;
+  for (const x of byPos[a]) for (const y of byPos[b]) for (const z of byPos[c]) {
+    const cash = x.cash + y.cash + z.cash;
+    const yearly = x.yearlyCost + y.yearlyCost + z.yearlyCost;
+    if (cash > budget || yearly > w.laligaHeadroom) continue;
+    res.push({ picks: [x, y, z], EV: x.EV + y.EV + z.EV, cash, yearly });
+  }
+  res.sort((p, q) => q.EV - p.EV);
+  return { top: res.slice(0, opts.topN || 5), evaluated: res.length, byPos };
+}
+
+// Judge rule: the qualitative judge may choose portfolio 2 or 3 only if within tolerance of the best.
+function judgeAllowed(top, chosenIndex, w = DEFAULT_WEIGHTS) {
+  if (chosenIndex === 0) return true;
+  if (chosenIndex > 2 || !top[chosenIndex]) return false;
+  const best = top[0].EV;
+  return best <= 0 ? top[chosenIndex].EV >= best : top[chosenIndex].EV >= (1 - w.judgeTolerance) * best;
+}
+
+// One call that runs the whole quantitative step for a scenario.
+function runModel(bundle, sc = {}, opts = {}) {
+  const w = opts.weights || DEFAULT_WEIGHTS;
+  const need = needScores(bundle.squad, sc, w);
+  const refs = Object.fromEntries(w.positions.map((p) => [p, referenceQuality(bundle.incumbents, p, sc, w, bundle.options)]));
+  const opt = Object.assign({ budget: sc.budget ?? w.budget, unavailable: sc.unavailable, renew: sc.renew, sell: sc.sell }, opts);
+  const pf = portfolios(bundle.options, need, refs, opt);
+  return { version: MODEL_VERSION, scenario: sc, need, refs, top: pf.top, evaluated: pf.evaluated, byPos: pf.byPos };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { MODEL_VERSION, DEFAULT_WEIGHTS, needScores, qualityOf, referenceQuality, optionValue, portfolios, judgeAllowed, runModel };
+}
+
+// AI feasibility signals: packets, validation and mapping exactly as in model_rules_v1.2_signals.md (hashed 17 Dec),
+// plus input helpers used by the n8n Code nodes. Plain JavaScript so the same code runs in Node tests and in n8n.
+// Rules v1.2: 8 AI signals (no_ucl_next and other structural facts are NOT set by the AI);
+// yes -> 1, no -> 0, unknown -> 0; confidence "low" counts as unknown;
+// every yes and every rivals value above 0 needs at least one source id FROM THE PACKET, otherwise unknown.
+
+const AI_SIGNALS = ['not_for_sale', 'open_to_sale', 'fin_pressure', 'keen_rm', 'keen_stay', 'rivals', 'renewal_close', 'window_short'];
+const BINARY = AI_SIGNALS.filter((s) => s !== 'rivals');
+// dossier fields that are dated or sourced facts plus their provenance labels (FACT / ESTIMATE / GAME DATA);
+// analyst summaries (key_risk, label, flag notes) are NOT sent (review P3R08)
+const DOSSIER_KEEP = ['club_at_cutoff', 'contract_end', 'release_clause', 'fee_label', 'fee_sources', 'wage_label', 'wage_sources', 'current_gross_wage_eur_m', 'eu_status', 'pre_cutoff_link_evidence'];
+
+const normName = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*:\s*/g, ':').replace(/\s+/g, ' ').trim();
+
+function sanitiseDossier(d) {
+  if (!d || typeof d !== 'object') return null;
+  const out = {};
+  for (const k of DOSSIER_KEEP) if (d[k] !== undefined && d[k] !== '') out[k] = d[k];
+  return out;
+}
+
+// one packet per option: facts the AI may read, the (already cutoff-filtered) evidence, and the ids it may cite
+function buildPacket(o) {
+  const evidence = (o.evidence || []).map((e) => ({ id: e.id, date: e.date, source: e.author, claim: e.claim }));
+  return {
+    player: o.player, position: o.position,
+    facts: { player: o.player, position: o.position, age_1Jul2026: o.age, fee_range_eur_m: [o.fee_low, o.fee_high], rm_wage_range_eur_m: [o.rm_wage_low, o.rm_wage_high],
+      contract_case: o.sell_case, eu_status: o.eu_status, data_source: o.source_type, dossier: sanitiseDossier(o.dossier) },
+    evidence, ids: evidence.map((e) => String(e.id)),
+  };
+}
+
+function toValue(s, raw) {
+  let v = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw.value : raw;
+  if (typeof v === 'string') { const t = v.trim().toLowerCase(); v = t === 'yes' ? 1 : t === 'no' ? 0 : /^[0-2]$/.test(t) ? Number(t) : null; }
+  if (typeof v === 'boolean') v = v ? 1 : 0;
+  if (!(v === 0 || v === 1 || v === 2)) return { v: null, warn: null };
+  if (v === 2 && s !== 'rivals') return { v: 1, warn: s + ': value 2 on a yes/no signal read as yes' };
+  return { v, warn: null };
+}
+
+// parsed = the model's JSON; req = {player, position, ids}. The requested player always wins over the AI's own "player" field (P3R03).
+function validateExtraction(parsed, req) {
+  const warnings = [];
+  const out = { player: req.player, position: req.position, signals: {}, fact_conflicts: [], injection_flags: [], warnings, parse_error: null };
+  if (!parsed || typeof parsed !== 'object' || parsed.parse_error) {
+    out.parse_error = parsed && parsed.parse_error ? String(parsed.parse_error) : 'no JSON';
+    for (const s of AI_SIGNALS) out.signals[s] = { value: 0, raw: null, status: 'parse_error', sources: [], rejected_sources: [], confidence: '', note: '' };
+    warnings.push('AI answer could not be read; all signals unknown');
+    return out;
+  }
+  if (parsed.player && normName(parsed.player) !== normName(req.player)) warnings.push('AI named the player "' + parsed.player + '"; the requested option "' + req.player + '" is used');
+  const sig = (parsed.signals && typeof parsed.signals === 'object') ? parsed.signals : {};
+  for (const k of Object.keys(sig)) if (!AI_SIGNALS.includes(k)) warnings.push(k + ' is not an AI signal under rules v1.2; ignored');
+  const ids = (req.ids || []).map(String);
+  for (const s of AI_SIGNALS) {
+    const raw = sig[s];
+    const { v, warn } = toValue(s, raw);
+    if (warn) warnings.push(warn);
+    const obj = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const sources = [].concat(obj.sources === undefined || obj.sources === null ? [] : obj.sources).map(String);
+    const valid = sources.filter((x) => ids.includes(x));
+    const rejected = sources.filter((x) => !ids.includes(x));
+    const confidence = String(obj.confidence || '').toLowerCase();
+    let status = 'ok';
+    if (v === null) status = 'unknown';
+    else if (confidence === 'low') status = 'low_confidence';
+    else if ((v === 1 || (s === 'rivals' && v > 0)) && !valid.length) status = 'no_valid_source';
+    if (rejected.length && v !== null) warnings.push(s + ': source(s) ' + rejected.join(', ') + ' not in this option\'s evidence packet');
+    out.signals[s] = { value: status === 'ok' ? v : 0, raw: v, status, sources: valid, rejected_sources: rejected, confidence, note: String(obj.note || '').slice(0, 300) };
+  }
+  out.fact_conflicts = (Array.isArray(parsed.fact_conflicts) ? parsed.fact_conflicts : []).map((c) => ({ field: String(c.field || ''), data_value: String(c.data_value || ''), evidence_value: String(c.evidence_value || ''),
+    sources: [].concat(c.sources || []).map(String).filter((x) => ids.includes(x)) })).filter((c) => c.field);
+  out.injection_flags = (Array.isArray(parsed.injection_flags) ? parsed.injection_flags : []).map(String);
+  return out;
+}
+
+// differences between AI (mapped) and hand-coded values, numbered D1.. ; fact conflicts numbered C1..
+function compareWithFile(validated, options) {
+  const diffs = []; const conflicts = []; const perSignal = {};
+  for (const s of AI_SIGNALS) perSignal[s] = { compared: 0, equal: 0, unknown: 0 };
+  for (const e of validated) {
+    const o = options.find((x) => x.player === e.player);
+    for (const s of AI_SIGNALS) {
+      const a = e.signals[s]; const hand = Number(o[s] || 0);
+      perSignal[s].compared++; if (a.value === hand) perSignal[s].equal++; if (a.status !== 'ok') perSignal[s].unknown++;
+      if (a.value !== hand) diffs.push({ id: 'D' + (diffs.length + 1), player: e.player, position: e.position, signal: s, ai: a.value, hand, status: a.status, sources: a.sources, confidence: a.confidence, note: a.note });
+    }
+    for (const c of e.fact_conflicts) conflicts.push(Object.assign({ id: 'C' + (conflicts.length + 1), player: e.player }, c));
+  }
+  return { diffs, conflicts, perSignal };
+}
+
+// approved set from a decision; rejectedIds are D-ids (or "player:signal"), returns matched/unmatched for the record (P3R10)
+function approveSet(validated, options, cmp, decision, rejectList, factAcceptList, approver, meta) {
+  const rej = new Set(); const unmatched = [];
+  for (const r of rejectList || []) {
+    const t = normName(r); const d = cmp.diffs.find((x) => normName(x.id) === t || normName(x.player + ':' + x.signal) === t);
+    if (d) rej.add(d.id); else unmatched.push(r);
+  }
+  const acc = new Set(); const unmatchedC = [];
+  for (const r of factAcceptList || []) { const t = normName(r); const c = cmp.conflicts.find((x) => normName(x.id) === t); if (c) acc.add(c.id); else unmatchedC.push(r); }
+  const signals = {};
+  for (const e of validated) {
+    const o = options.find((x) => x.player === e.player); signals[e.player] = {};
+    for (const s of AI_SIGNALS) {
+      const hand = Number(o[s] || 0); const ai = e.signals[s].value; const d = cmp.diffs.find((x) => x.player === e.player && x.signal === s);
+      const keepHand = decision === 'keep_hand' || (d && rej.has(d.id));
+      signals[e.player][s] = { hand, ai, approved: keepHand ? hand : ai, from: keepHand ? 'hand-coded' : (ai === hand ? 'AI = hand-coded' : 'AI'), diff_id: d ? d.id : null, sources: e.signals[s].sources, status: e.signals[s].status };
+    }
+  }
+  return { version: 'signals_approved_v1', rules: 'model_rules_v1.2_signals.md', decision, approver, at: new Date().toISOString(), meta: meta || {},
+    rejected_diffs: [...rej], unmatched_rejects: unmatched, accepted_fact_conflicts: [...acc], unmatched_fact_ids: unmatchedC,
+    fact_conflicts: cmp.conflicts, signals };
+}
+
+// bundle with signals per mode: 'approved' (main result), 'ai' (pure AI, no human edits), 'hand' (v1.1 reference)
+function applySignalSet(bundle, set, mode) {
+  const b = JSON.parse(JSON.stringify(bundle));
+  if (mode === 'hand' || !set) return b;
+  for (const o of b.options) { const p = set.signals[o.player]; if (!p) continue; for (const s of AI_SIGNALS) o[s] = mode === 'ai' ? p[s].ai : p[s].approved; }
+  return b;
+}
+
+// judge verdict -> chosen index under the 5% rule, with an explicit status (P3R24/P3R25)
+function judgeDecision(verdict, top, judgeOn, allowed) {
+  if (!judgeOn) return { idx: 0, status: 'skipped', overruled: false };
+  if (!verdict || verdict.parse_error) return { idx: 0, status: 'parse_error', overruled: false };
+  const ci = verdict.chosen_index;
+  if (!Number.isInteger(ci)) return { idx: 0, status: 'missing_or_invalid_index', overruled: false };
+  if (allowed(top, ci)) return { idx: ci, status: ci === 0 ? 'ok' : 'ok_within_tolerance', overruled: false };
+  return { idx: 0, status: 'overruled', overruled: true };
+}
+
+const parseFlag = (v) => !(v === false || v === 'off' || v === 'false' || v === 0);
+function parseBudget(v, warnings, label) {
+  if (v === undefined || v === null || v === '') return null;
+  const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/[^0-9.]/g, ''));
+  if (!Number.isFinite(n) || n <= 0) { if (warnings && String(v) !== '0') warnings.push((label || 'budget') + ' "' + v + '" not understood; default used'); return null; }
+  const c = Math.min(300, Math.max(150, n));
+  if (c !== n && warnings) warnings.push((label || 'budget') + ' ' + n + 'm is outside 150-300; ' + c + 'm used');
+  return c;
+}
+function matchNames(list, names) {
+  const matched = []; const unmatched = [];
+  for (const x of list || []) { const n = names.find((y) => normName(y) === normName(x)); if (n) matched.push(n); else unmatched.push(x); }
+  return { matched, unmatched };
+}
+
+if (typeof module !== 'undefined') module.exports = { AI_SIGNALS, BINARY, normName, sanitiseDossier, buildPacket, validateExtraction, compareWithFile, approveSet, applySignalSet, judgeDecision, parseFlag, parseBudget, matchNames };
+
+// Replacement shortlists v1 (D09, rules: shortlists/shortlist_rules_v1.md). Wraps the frozen model (model.js v1.1.1)
+// without changing it: when a scenario sells or injures an incumbent listed in the shortlist file (GK, LB, CM, CF),
+// that position joins RB, CB and W in the portfolio search. With no such hole the result is exactly runModel().
+// Needs model.js and feasibility.js in scope (the page and the build concatenate them) or via require in Node.
+const _m = (typeof runModel === 'function') ? { runModel, needScores, referenceQuality, optionValue, DEFAULT_WEIGHTS } : require('./model.js');
+const SHORTLIST_VERSION = 'shortlists-v1-2026-12-18';
+
+function holePositions(sl, sc = {}) {
+  const out = [];
+  for (const n of [sc.sell, sc.injury]) { const i = n && sl.incumbents.find((p) => p.name === n); if (i && !out.includes(i.pos)) out.push(i.pos); }
+  return out;
+}
+
+function runModelExt(bundle, sc = {}, opts = {}, sl = null) {
+  const holes = sl ? holePositions(sl, sc) : [];
+  if (!holes.length) return Object.assign(_m.runModel(bundle, sc, opts), { holes: [] });
+  const w0 = opts.weights || _m.DEFAULT_WEIGHTS;
+  const w = Object.assign({}, w0, { positions: w0.positions.concat(holes) });
+  const B = { squad: bundle.squad, incumbents: bundle.incumbents.concat(sl.incumbents), options: bundle.options.concat(sl.options.filter((o) => holes.includes(o.position))) };
+  const need = _m.needScores(B.squad, sc, w);
+  const refs = Object.fromEntries(w.positions.map((p) => [p, _m.referenceQuality(B.incumbents, p, sc, w, B.options)]));
+  const o = Object.assign({ budget: sc.budget ?? w.budget, unavailable: sc.unavailable, renew: sc.renew, sell: sc.sell }, opts, { weights: w });
+  const budget = o.budget; const ex = new Set(o.unavailable ? [].concat(o.unavailable) : []);
+  const byPos = {};
+  for (const pos of w.positions) {
+    const list = B.options.filter((x) => x.position === pos && !ex.has(x.player) && !(x.renewal_of && (x.renewal_of === o.renew || x.renewal_of === o.sell)))
+      .map((x) => _m.optionValue(x, need[pos], refs[pos], Object.assign({}, o, { budget }))).filter((v) => v.EV != null);
+    list.push({ player: 'No signing', position: pos, fee: 0, wage: 0, yearlyCost: 0, cash: 0, dQ: 0, F: 1, value: 0, EV: 0 });
+    byPos[pos] = list;
+  }
+  // same search as portfolios() in model.js, generalised to N positions
+  const res = []; const P = w.positions;
+  const rec = (i, picks, cash, yearly, ev) => {
+    if (cash > budget || yearly > w.laligaHeadroom) return;
+    if (i === P.length) { res.push({ picks: picks.slice(), EV: ev, cash, yearly }); return; }
+    for (const x of byPos[P[i]]) { picks.push(x); rec(i + 1, picks, cash + x.cash, yearly + x.yearlyCost, ev + x.EV); picks.pop(); }
+  };
+  rec(0, [], 0, 0, 0);
+  res.sort((p, q) => q.EV - p.EV);
+  return { version: 'model-v1.1.1 + ' + SHORTLIST_VERSION, scenario: sc, need, refs, top: res.slice(0, o.topN || 5), evaluated: res.length, byPos, holes };
+}
+
+if (typeof module !== 'undefined') module.exports = { SHORTLIST_VERSION, holePositions, runModelExt };
+
+// Custom cases v1 (D23, 19 Dec 2026). Wraps the frozen model (model.js v1.1.1) without changing it.
+// A custom case marks any number of squad players as sold, injured (availability x injuryFactor, as the frozen model's
+// single injury) or out for the season (availability 0), and may add any position to the search.
+// It works by transforming the inputs, then running the same value function and the same portfolio search as the
+// frozen model, generalised to N positions. The search is exact (branch and bound: a branch is cut only when even the
+// best remaining picks cannot reach the current top-N), so for one sale or one injury the result equals runModelExt().
+// RB, CB and W are always searched; GK, LB, CM and CF join when the case makes a player there unavailable or the user
+// adds the position. The base case on the page and the evaluation never use this file.
+const _cm = (typeof runModel === 'function') ? { needScores, referenceQuality, optionValue, DEFAULT_WEIGHTS } : require('./model.js');
+const CUSTOM_VERSION = 'custom-cases-v1.1-2026-12-19'; // v1.1: galáctico rule for extraordinary cases (D26)
+const BASE_POS = ['RB', 'CB', 'W'];
+const ALL_POS = ['GK', 'RB', 'CB', 'LB', 'CM', 'W', 'CF'];
+
+// Extraordinary case (galactico_rules_v1.md): a unit loses at least two of its key players (sold, injured or out long-term).
+function extraordinary(bundle, cs = {}, gal = null) {
+  if (!gal) return { units: [], positions: [], byUnit: {} };
+  const st = cs.status || {}; const posOf = Object.fromEntries(bundle.squad.map((p) => [p.name, p.pos]));
+  const units = []; const byUnit = {}; const positions = new Set();
+  for (const [u, names] of Object.entries(gal.key_players)) { const down = names.filter((n) => st[n] && st[n] !== 'available');
+    if (down.length >= 2) { units.push(u); byUnit[u] = [...new Set(down.map((n) => posOf[n]))]; byUnit[u].forEach((p) => positions.add(p)); } }
+  return { units, positions: [...positions], byUnit };
+}
+const isGal = (gal, pos, player) => !!gal && (gal.galacticos[pos] || []).some((n) => player === n || player.startsWith(n + ' '));
+
+function applyCase(bundle, sl, cs = {}, w = _cm.DEFAULT_WEIGHTS, gal = null) {
+  const st = cs.status || {}; const f = w.quality.injuryFactor;
+  const tr = (p, key) => { const s = st[p.name]; if (!s || s === 'available') return p; const q = Object.assign({}, p);
+    if (s === 'sold') { if (key === 'squad') q.dep = 1; else q.leaving = true; }
+    else if (s === 'injured') q.avail = Number(q.avail) * f;
+    else if (s === 'out') q.avail = 0;
+    return q; };
+  const sold = new Set(Object.keys(st).filter((n) => st[n] === 'sold'));
+  const down = Object.keys(st).filter((n) => st[n] && st[n] !== 'available');
+  const posOf = {}; for (const p of (sl ? sl.incumbents : [])) posOf[p.name] = p.pos; // same hole rule as shortlists v1: only listed incumbents open a position
+  const holes = [...new Set(down.map((n) => posOf[n]).filter((p) => p && !BASE_POS.includes(p)))];
+  const ex = extraordinary(bundle, cs, gal);
+  const P = ALL_POS.filter((p) => BASE_POS.includes(p) || holes.includes(p) || ex.positions.includes(p) || (cs.positions || []).includes(p));
+  const galOpt = gal ? gal.options.filter((o) => ex.positions.includes(o.position)) : [];
+  const slInc = sl ? sl.incumbents : []; const slOpt = sl ? sl.options : [];
+  const B = {
+    squad: bundle.squad.map((p) => tr(p, 'squad')),
+    incumbents: bundle.incumbents.concat(slInc.filter((i) => !bundle.incumbents.some((b) => b.name === i.name))).map((p) => tr(p, 'inc')),
+    options: bundle.options.concat(slOpt.filter((o) => P.includes(o.position) && !bundle.options.some((b) => b.player === o.player)), galOpt)
+      .filter((o) => !(o.renewal_of && sold.has(o.renewal_of))),
+  };
+  return { B, P, holes, sold: [...sold], ex };
+}
+
+function runCustom(bundle, sl, cs = {}, opts = {}, gal = null) {
+  const w0 = opts.weights || _cm.DEFAULT_WEIGHTS;
+  const { B, P, holes, ex } = applyCase(bundle, sl, cs, w0, gal);
+  const w = Object.assign({}, w0, { positions: P });
+  const need = _cm.needScores(B.squad, {}, w);
+  const refs = Object.fromEntries(P.map((p) => [p, _cm.referenceQuality(B.incumbents, p, {}, w, B.options)]));
+  const budget = cs.budget ?? opts.budget ?? w.budget; const exU = new Set(cs.unavailable || []); const topN = opts.topN || 5;
+  const o = Object.assign({}, opts, { weights: w, budget });
+  const byPos = {};
+  for (const pos of P) {
+    const list = B.options.filter((x) => x.position === pos && !exU.has(x.player)).map((x) => _cm.optionValue(x, need[pos], refs[pos], o)).filter((v) => v.EV != null);
+    list.push({ player: 'No signing', position: pos, fee: 0, wage: 0, yearlyCost: 0, cash: 0, dQ: 0, F: 1, value: 0, EV: 0 });
+    byPos[pos] = list;
+  }
+  // exact top-N search with a bound: best still reachable = EV so far + best EV of each remaining position
+  const order = P.map((p) => byPos[p].slice().sort((a, b) => b.EV - a.EV));
+  const rest = order.map((l) => l[0].EV); const tail = rest.map((_, i) => rest.slice(i).reduce((a, b) => a + b, 0)).concat(0);
+  // management rule: in each extraordinary unit at least one galáctico among the picks at that unit's opened positions
+  const need1 = Object.values(ex.byUnit);
+  const okGal = (picks) => need1.every((ps) => picks.some((x) => ps.includes(x.position) && isGal(gal, x.position, x.player)));
+  const search = (constrained) => { const top = []; let visited = 0;
+    const kth = () => (top.length < topN ? -Infinity : top[top.length - 1].EV);
+    const rec = (i, picks, cash, yearly, ev) => {
+      if (cash > budget || yearly > w.laligaHeadroom) return;
+      if (ev + tail[i] < kth()) return;
+      if (i === P.length) { if (constrained && !okGal(picks)) return; visited++; top.push({ picks: picks.slice(), EV: ev, cash, yearly }); top.sort((a, b) => b.EV - a.EV); if (top.length > topN) top.pop(); return; }
+      for (const x of order[i]) { picks.push(x); rec(i + 1, picks, cash + x.cash, yearly + x.yearlyCost, ev + x.EV); picks.pop(); }
+    };
+    rec(0, [], 0, 0, 0); return { top, visited }; };
+  let res = search(need1.length > 0); let galactico = need1.length ? (res.top.length ? 'met' : 'unmet') : null;
+  if (!res.top.length) res = search(false);
+  const top = res.top, visited = res.visited;
+  return { version: 'model-v1.1.1 + ' + CUSTOM_VERSION, scenario: cs, need, refs, top, evaluated: visited, exact: true, byPos, holes, positions: P, extraordinary: ex, galactico,
+    galacticoPicks: top.length ? top[0].picks.filter((x) => isGal(gal, x.position, x.player)).map((x) => x.player) : [] };
+}
+
+if (typeof module !== 'undefined') module.exports = { CUSTOM_VERSION, ALL_POS, applyCase, runCustom, extraordinary, isGal };
+
+</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const B0 = D.bundle, AP = D.approved;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POS = {RB:'Right back',CB:'Centre back',W:'Right wing',GK:'Goalkeeper',LB:'Left back',CM:'Midfield',CF:'Striker'};
+const last = (n) => n === 'No signing' ? 'No signing' : String(n).replace(/^(Jon|Jan Paul|Jakub|Nico|Francisco|Ibrahima|Pedro|Diogo|Konrad|Michael|Yan|William|Alessandro|Antonio|Amar|Reece|Achraf|Santiago|Jesus|Josko|David|Mike|Jordan|Mile|Giorgi|Unai|Maximilian|Marc|Nuno|Miloš|Andrea|Bruno|Scott|Moisés|Enzo|Vangelis|Samu|Gonçalo|Patrik|Luis|Loïs|Mario|Dejan|Rafael|Riccardo|Joshua|Rúben|Alejandro|Ousmane|Bukayo|Erling|Lautaro|Marcus|Gianluigi|Gregor|William|Declan|Federico) /, '').replace(' (1-year extension)', ' (1-yr ext.)');
+const eur = (x) => '€' + Math.round(x) + 'm';
+// Quality basis: 'model' = the frozen quality score Q (FM26 position composite, availability, age);
+// 'fm' = the same formula with FM26 overall ability in place of the position composite (sensitivity).
+const fmAb = (n) => D.fmAbility[n] ?? D.fmOptions[n];
+const toFm = (b) => ({ squad: b.squad,
+  incumbents: b.incumbents.map(i => fmAb(i.name) != null ? Object.assign({}, i, { comp: fmAb(i.name) }) : i),
+  options: b.options.map(o => fmAb(o.player) != null && o.avail_injury != null ? Object.assign({}, o, { Q: +(0.7 * fmAb(o.player) + 30 * o.avail_injury + (o.ageAdj || 0)).toFixed(1) }) : o) });
+const SL0 = D.shortlists; const SLfm = Object.assign({}, SL0, toFm({ squad: [], incumbents: SL0.incumbents, options: SL0.options }));
+const GAL0 = D.galacticos; const GALfm = Object.assign({}, GAL0, { options: toFm({ squad: [], incumbents: [], options: GAL0.options }).options });
+const bundle = (m) => { const b = m === 'hand' || !AP ? B0 : applySignalSet(B0, AP, 'approved'); return S.qual === 'fm' ? toFm(b) : b; };
+const run = (m, sc, opt) => runModel(bundle(m), sc || {}, opt || {});   // base case: the frozen model (v1.1.1), unchanged
+const runCase = (c, opt) => runCustom(bundle(c.mode), S.qual === 'fm' ? SLfm : SL0, { status: c.status, positions: c.positions, budget: c.budget, unavailable: c.unavail }, opt, S.qual === 'fm' ? GALfm : GAL0);
+const SL = SL0;
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+addEventListener('scroll', () => $('hdr').classList.toggle('solid', scrollY > 40), { passive: true });
+$('menu').addEventListener('click', (e) => { if (e.target.closest('a')) $('menu').open = false; });
+
+const DEF = () => ({ budget: 225, status: {}, positions: [], unavail: [], lambda: 0.05, realism: true, willingness: true, mode: AP ? 'approved' : 'hand' });
+const S = { qual: 'model', preset: 'base', c: DEF() };
+const cur = () => S.preset === 'base' ? DEF() : S.c;
+const ST = { available: 'Available', sold: 'Sold', injured: 'Injured', out: 'Unavailable long-term' };
+const downOf = (c, k) => Object.keys(c.status).filter(n => c.status[n] === k);
+let R = null;
+
+// Squad plan for the pictures only (the model compares players on its own quality scale Q).
+// Registered squad: players staying + signings; LaLiga and the Champions League (List A) both allow 25; academy players
+// (numbers 26+) do not count. Starting XI: highest FM26 overall ability per position among fit registered players;
+// Vinícius plays left wing, the best other winger right. A signing starts only if he is rated above the incumbent.
+const SLOTS = [['GK',0,-46],['LB',-24,-28],['CB',-9,-31],['CB',9,-31],['RB',24,-28],['CM',-16,-9],['CM',0,-13],['CM',16,-9],['LW',-22,13],['CF',0,19],['RW',22,13]];
+const ACADEMY = new Set(['Thiago Pitarch']); const LIMIT = 25;
+const ABIL = (n) => D.fmAbility[n] ?? D.fmOptions[n] ?? 0;
+const SIDE = { Bellingham: 'L', Guler: 'L', Ceballos: 'L', 'Phil Foden': 'L', 'Scott McTominay': 'L', 'Bruno Guimarães': 'L', Valverde: 'R', 'Martin Ødegaard': 'R', Vitinha: 'R', 'Enzo Fernández': 'R', Tchouameni: 'C', Camavinga: 'C', 'Thiago Pitarch': 'C', 'Sandro Tonali': 'C', 'Declan Rice': 'C', Rodri: 'C', 'Moisés Caicedo': 'C' };
+function squadPlan(r) {
+  const signings = r.top[0].picks.filter(p => p.player !== 'No signing');
+  const ext = signings.some(p => /Rudiger \(1-year extension\)/.test(p.player));
+  const leaving = B0.squad.filter(p => p.dep >= 1 || (p.name === 'Rudiger' && !ext)).map(p => ({ name: p.name, pos: p.pos, why: p.dep >= 1 ? 'contract ends' : 'contract ends (no extension)' }));
+  const cs = cur(); for (const n of downOf(cs, 'sold')) if (!leaving.some(p => p.name === n)) leaving.push({ name: n, pos: (B0.squad.find(p => p.name === n) || {}).pos, why: 'sold in this case' });
+  const gone = new Set(leaving.map(p => p.name));
+  let pool = B0.squad.filter(p => !gone.has(p.name)).map(p => ({ name: p.name, label: p.name, pos: p.pos, ab: ABIL(p.name), isNew: false, injured: ['injured', 'out'].includes(cs.status[p.name]), out: cs.status[p.name] === 'out', min: p.minutes || 0 }));
+  for (const sgn of signings) { if (/Rudiger \(1-year extension\)/.test(sgn.player)) continue;
+    pool.push({ name: sgn.player, label: last(sgn.player).replace(' (buy-back)', ''), pos: sgn.position, ab: ABIL(sgn.player), isNew: true, injured: false, min: 0 }); }
+  const academy = pool.filter(p => ACADEMY.has(p.name)); pool = pool.filter(p => !ACADEMY.has(p.name));
+  pool.sort((a, b) => (b.ab - a.ab) || (b.min - a.min));
+  const notReg = []; while (pool.length > LIMIT) { const k = pool.map(p => p.pos !== 'GK').lastIndexOf(true); notReg.push(pool.splice(k, 1)[0]); }
+  const fit = pool.filter(p => !p.injured); const used = new Set();
+  const take = (pos, pred) => { const p = fit.find(x => x.pos === pos && !used.has(x.name) && (!pred || pred(x))); if (p) used.add(p.name); return p; };
+  const xiBy = {}; const mids = [take('CM'), take('CM'), take('CM')].filter(Boolean);
+  const mid = {}; for (const side of ['C', 'L', 'R']) { const m = mids.find(x => !x.at && SIDE[x.name] === side); if (m) { m.at = side; mid[side] = m; } }
+  for (const side of ['C', 'L', 'R']) if (!mid[side]) { const m = mids.find(x => !x.at); if (m) { m.at = side; mid[side] = m; } }
+  const lw = take('W', x => x.name === 'Vinicius') || take('W'); const rw = take('W');
+  const cbs = [take('CB'), take('CB')];
+  const xi = SLOTS.map(([slot, x, z]) => { let p;
+    if (slot === 'CM') p = mid[x < 0 ? 'L' : x > 0 ? 'R' : 'C']; else if (slot === 'LW') p = lw; else if (slot === 'RW') p = rw;
+    else if (slot === 'CB') p = cbs[x < 0 ? 0 : 1]; else p = take(slot);
+    return { x, z, slot, name: p ? p.label : '–', full: p ? p.name : '', isNew: !!(p && p.isNew), ab: p ? p.ab : 0 }; });
+  const inXI = new Set(xi.map(p => p.full)); const bench = pool.filter(p => !inXI.has(p.name));
+  const role = {}; for (const sgn of signings) role[sgn.player] = /Rudiger \(1-year extension\)/.test(sgn.player) ? 'extension' : inXI.has(sgn.player) ? 'starts' : 'squad';
+  return { xi, bench, academy, notReg, leaving, registered: pool.length, role };
+}
+let PLAN = null;
+const Pitch = (() => {
+  const cv = $('pitch'), ctx = cv.getContext('2d'); const base = []; let men = [], pl = [];
+  const add = (a, x, y, z, k) => a.push([x, y, z, k]);
+  for (let x = -34; x <= 34; x += 3.2) for (let z = -52; z <= 52; z += 3.2) add(base, x + (Math.random() - .5) * .8, 0, z + (Math.random() - .5) * .8, 0);
+  const line = (x1, z1, x2, z2) => { const n = Math.ceil(Math.hypot(x2 - x1, z2 - z1) / .9); for (let i = 0; i <= n; i++) add(base, x1 + (x2 - x1) * i / n, 0, z1 + (z2 - z1) * i / n, 1); };
+  const rect = (x1, z1, x2, z2) => { line(x1, z1, x2, z1); line(x2, z1, x2, z2); line(x2, z2, x1, z2); line(x1, z2, x1, z1); };
+  rect(-34, -52, 34, 52); line(-34, 0, 34, 0); rect(-20, -52, 20, -36); rect(-9, -52, 9, -46.5); rect(-20, 36, 20, 52); rect(-9, 46.5, 9, 52);
+  for (let a = 0; a < 6.283; a += .09) add(base, 9 * Math.cos(a), 0, 9 * Math.sin(a), 1);
+  let W = 0, H = 0, rot = -.35, tilt = .62, tr = rot, tt = tilt, ink, gold, paper;
+  const probe = document.createElement('span'); probe.hidden = true; document.body.appendChild(probe);
+  const col = (v) => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+  const proj = (x, y, z0) => { const z = -z0, c = Math.cos(rot), s = Math.sin(rot); let X = x * c - z * s, Z = x * s + z * c; const ct = Math.cos(tilt), st = Math.sin(tilt);
+    const Y = y * ct - Z * st; Z = y * st + Z * ct; const wide = W >= 960; const f = wide ? Math.min(W * .78, H * 1.45) : Math.min(W * 1.5, H * 1.6), d = 150; const k = f / (d - Z);
+    return [W * (wide ? .72 : .5) + X * k, H * (wide ? .52 : .5) - Y * k, k, Z]; };
+  const dots = (arr) => { for (const [x, y, z, k] of arr) { const [px, py, sc, Z] = proj(x, y, z); if (px < -5 || px > W + 5) continue; const a = Math.max(.15, Math.min(1, 1.3 - (60 - Z) / 140));
+    ctx.globalAlpha = k === 0 ? a * .35 : a; ctx.fillStyle = k === 3 ? gold : ink; const r = (k === 0 ? .9 : k === 1 ? 1.1 : 1.25) * sc * .55; ctx.fillRect(px - r / 2, py - r / 2, r, r); } };
+  function frame(t) { if (!W) { if (!reduce) requestAnimationFrame(frame); return; }
+    if (!reduce && t) tr += Math.sin(t / 9000) * .0006; rot += (tr - rot) * .05; tilt += (tt - tilt) * .05;
+    ctx.clearRect(0, 0, W, H); dots(base); dots(pl);
+    ctx.globalAlpha = 1; ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
+    for (const m of men) { const [px, py] = proj(...m.top); const w = ctx.measureText(m.s.name).width + 12;
+      ctx.fillStyle = m.s.isNew ? gold : paper; ctx.globalAlpha = m.s.isNew ? 1 : .88; ctx.fillRect(px - w / 2, py - 17, w, 19);
+      ctx.globalAlpha = 1; ctx.fillStyle = m.s.isNew ? '#111214' : ink; ctx.fillText(m.s.name, px, py - 3.5); }
+    if (!reduce) requestAnimationFrame(frame); }
+  const colours = () => { ink = col('--dot'); gold = col('--goldf'); paper = col('--paper'); if (reduce) frame(); };
+  const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); colours(); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const themeObs = new MutationObserver(colours); themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colours);
+  // click (or touch) and drag to turn the pitch; up and down changes the viewing angle
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, r: tr, t: tt }; cv.setPointerCapture(e.pointerId); cv.classList.add('grabbing'); });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; tr = drag.r + (e.clientX - drag.x) * .006; tt = Math.max(.4, Math.min(1.35, drag.t + (e.clientY - drag.y) * .004)); if (reduce) { rot = tr; tilt = tt; frame(); } });
+  const end = () => { drag = null; cv.classList.remove('grabbing'); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  if (!reduce) requestAnimationFrame(frame);
+  const set = (L) => { pl = []; men = [];
+    for (const s of L) { const k = s.isNew ? 3 : 2;
+      for (let h = 0; h < 7; h += .55) { const r = h < 1.2 ? 1.1 : h > 5.6 ? .55 + (7 - h) * .35 : 1.05 - h * .03; const n = Math.max(6, Math.round(r * 11));
+        for (let j = 0; j < n; j++) { const a = j / n * 6.283 + h; add(pl, s.x + r * Math.cos(a), h, s.z + r * Math.sin(a), k); } }
+      men.push({ s, top: [s.x, 8.6, s.z] }); }
+    if (reduce && W) frame(); };
+  return { set };
+})();
+
+
+// static bird's-eye pitch in the same dot style
+const Board = (() => {
+  const cv = $('board'), ctx = cv.getContext('2d'); let W = 0, H = 0, last = null;
+  const probe = document.createElement('span'); probe.hidden = true; document.body.appendChild(probe);
+  const col = (v) => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+  const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (last) draw(last); };
+  const P = (x, z) => { const m = 0.06 * W; return [m + (x + 34) / 68 * (W - 2 * m), m + (52 - z) / 104 * (H - 2 * m)]; };
+  function draw(plan) { last = plan; if (!W) return; const ink = col('--dot'), gold = col('--goldf'), paper = col('--paper');
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = ink;
+    const step = W / 46; ctx.globalAlpha = .22; for (let x = -34; x <= 34; x += 68 / 34) for (let z = -52; z <= 52; z += 104 / 52) { const [a, b] = P(x, z); ctx.fillRect(a - .8, b - .8, 1.6, 1.6); }
+    ctx.globalAlpha = .9; const dotLine = (x1, z1, x2, z2) => { const n = Math.ceil(Math.hypot(x2 - x1, z2 - z1) / .7); for (let i = 0; i <= n; i++) { const [a, b] = P(x1 + (x2 - x1) * i / n, z1 + (z2 - z1) * i / n); ctx.fillRect(a - 1, b - 1, 2, 2); } };
+    const rect = (x1, z1, x2, z2) => { dotLine(x1, z1, x2, z1); dotLine(x2, z1, x2, z2); dotLine(x2, z2, x1, z2); dotLine(x1, z2, x1, z1); };
+    rect(-34, -52, 34, 52); dotLine(-34, 0, 34, 0); rect(-20, -52, 20, -36); rect(-9, -52, 9, -46.5); rect(-20, 36, 20, 52); rect(-9, 46.5, 9, 52);
+    for (let a = 0; a < 6.283; a += .07) { const [u, v] = P(9 * Math.cos(a), 9 * Math.sin(a)); ctx.fillRect(u - 1, v - 1, 2, 2); }
+    ctx.globalAlpha = 1; const R0 = Math.max(9, W / 34);
+    for (const p of plan.xi) { const [u, v] = P(p.x, p.z); ctx.fillStyle = p.isNew ? gold : ink;
+      for (let rr = R0 * .25; rr <= R0; rr += R0 * .25) { const n = Math.round(rr * 1.4); for (let i = 0; i < n; i++) { const a = i / n * 6.283; ctx.fillRect(u + rr * Math.cos(a) - 1, v + rr * Math.sin(a) - 1, 2, 2); } }
+      ctx.font = `600 ${Math.max(11, Math.round(W / 46))}px Inter, sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(p.name).width + 12, th = Math.max(18, W / 30);
+      ctx.fillStyle = p.isNew ? gold : paper; ctx.globalAlpha = .95; ctx.fillRect(u - tw / 2, v + R0 + 4, tw, th); ctx.globalAlpha = 1;
+      ctx.fillStyle = p.isNew ? '#111214' : ink; ctx.fillText(p.name, u, v + R0 + 4 + th * .7); } }
+  new ResizeObserver(size).observe(cv);
+  new MutationObserver(() => last && draw(last)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => last && draw(last));
+  return { draw: (plan) => { draw(plan); squadList(plan); boardSummary(plan); } };
+})();
+const GROUPS = [['Goalkeepers', ['GK']], ['Defenders', ['RB', 'CB', 'LB']], ['Midfielders', ['CM']], ['Forwards', ['W', 'CF']]];
+function glance(plan, t, sg, fees, wages, starts) {
+  const c = cur(), bud = c.budget, spare = bud - t.cash, lst = (a) => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a.slice(-1);
+  const sold = downOf(c, 'sold'), inj = downOf(c, 'injured'), out = downOf(c, 'out'); const p = [];
+  if (S.preset === 'base') p.push(`Base case: only the contracts that end leave (${lst(plan.leaving.map(x => x.name))}), nobody else is sold or injured, budget €225m.`);
+  else { const d = [sold.length && 'sell ' + lst(sold), inj.length && lst(inj) + ' injured for most of the season', out.length && lst(out) + ' out for the whole season', c.positions.length && 'also strengthen ' + lst(c.positions.map(x => POS[x].toLowerCase())), c.unavail.length && c.unavail.length + ' target' + (c.unavail.length > 1 ? 's' : '') + ' unavailable'].filter(Boolean);
+    p.push(`This case: ${d.length ? d.join('; ') : 'same squad as the base case'}; budget ${eur(bud)}.`); }
+  if (!sg.length) p.push('No option improves the squad enough to justify its cost, so the model keeps the money.');
+  else { p.push(`The model signs ${NUM[sg.length] || sg.length} player${sg.length > 1 ? 's' : ''} (${lst(sg.map(x => last(x.player).replace(' (buy-back)', '')))}) for ${eur(fees)} in fees plus ${eur(wages)} in first-season wages, ${eur(t.cash)} of the ${eur(bud)} budget.`);
+    if (spare >= 5) p.push(t.yearly > 0.93 * 141 ? `The remaining ${eur(spare)} stays unspent because the LaLiga squad-cost limit is almost reached.` : `The remaining ${eur(spare)} stays unspent: no further option adds enough quality for its cost and deal chance.`); }
+  p.push(`Each season the signings add ${eur(t.yearly)} in squad cost (fee spread over five years, plus wages), ${Math.round(t.yearly / 141 * 100)}% of the estimated €141m LaLiga headroom.`);
+  p.push(`${plan.registered} of ${LIMIT} registration places are used${plan.registered < LIMIT ? ` (${LIMIT - plan.registered} free)` : ''}${sg.length ? `; ${starts} of the signing${sg.length > 1 ? 's' : ''} would start on FM26 ratings` : ''}.`);
+  p.push('Expected value is in model units (quality gain weighted by need and deal chance, minus a cost charge): use it to compare cases, not as money.');
+  return p.join(' '); }
+function boardSummary(plan) {
+  const t = R.top[0], sg = t.picks.filter(p => p.player !== 'No signing');
+  const fees = sg.reduce((a, p) => a + (p.fee || 0), 0), cash = t.cash, wages = cash - fees;
+  const starts = sg.filter(p => PLAN.role[p.player] === 'starts').length;
+  const k = (v, l, frac, warn) => `<div class="kpi ${warn ? 'warn' : ''}"><b>${v}</b><span>${l}</span>${frac != null ? `<div class="bar"><i style="width:${Math.min(100, frac * 100).toFixed(0)}%"></i></div>` : ''}</div>`;
+  $('bsScen').textContent = scLabel() + '. Updates with every scenario.';
+  $('bsText').textContent = glance(plan, t, sg, fees, wages, starts);
+  $('kpis').innerHTML = [
+    k(sg.length ? `${sg.length}` : '0', `signing${sg.length === 1 ? '' : 's'} · ${starts} start${starts === 1 ? 's' : ''}, ${sg.length - starts} add depth`),
+    k(eur(fees), 'transfer fees'),
+    k(eur(wages), 'first-season wages and bonuses of the signings'),
+    k(`${eur(cash)} / ${eur(cur().budget)}`, 'used of the summer budget', cash / cur().budget, cash > cur().budget),
+    k(`${eur(t.yearly)} / €141m`, 'added yearly cost vs LaLiga squad-cost headroom', t.yearly / 141, t.yearly > 141),
+    k(`${plan.registered} / ${LIMIT}`, 'registration places (LaLiga and Champions League)', plan.registered / LIMIT, plan.registered > LIMIT),
+    k(plan.leaving.length + '', 'leaving: ' + plan.leaving.map(p => p.name).join(', ')),
+    k(t.EV.toFixed(2), 'expected value of the plan (model units)'),
+  ].join('');
+}
+function squadList(plan) {
+  const xi = new Set(plan.xi.map(p => p.full)); const all = plan.xi.map(p => p.full).filter(Boolean).map(n => [...plan.bench].concat([]).find(b => b.name === n) || null);
+  const reg = [...plan.bench]; for (const p of plan.xi) if (p.full) reg.push({ name: p.full, label: p.name, pos: null, ab: p.ab, isNew: p.isNew });
+  const byName = {}; for (const p of B0.squad) byName[p.name] = p.pos; for (const pk of R.top[0].picks) byName[pk.player] = pk.position;
+  const nNew = reg.filter(p => p.isNew).length, nNewXI = plan.xi.filter(p => p.isNew).length;
+  $('squadLede').textContent = `${plan.registered} of ${LIMIT} registration places used (LaLiga and the Champions League both allow 25). Starting XI by FM26 overall ability: ${nNewXI} of ${nNew} signing${nNew === 1 ? '' : 's'} start${nNewXI === 1 ? 's' : ''}${nNew > nNewXI ? ', the rest add depth' : ''}.`;
+  const AGE = {}; for (const q of B0.squad) AGE[q.name] = q.age; for (const o of B0.options.concat(SL.options, GAL0.options)) AGE[o.player] = o.age;
+  const POT = (n) => { const v = n in D.fmPotential.squad ? D.fmPotential.squad[n] : D.fmPotential.options[n]; return v === undefined ? '–' : v === null ? 'dyn.' : v; };
+  const row = (p, tags, cls) => `<div class="pl ${cls || ''}"><span>${esc(p.label || p.name)}${tags}<small class="ag">${AGE[p.name] ? AGE[p.name] + ' yrs' : ''}</small></span><span class="r">${p.ab ? p.ab + ' / ' + POT(p.name) : 'not rated'}</span></div>`;
+  let h = `<p class="small" style="margin:0 0 12px"><b style="color:var(--ink)">FM26 rating, current / potential</b> (right column), from Football Manager 26 via FMInside, database 26.2.0, read December 2026¹. "dyn." = the game sets no fixed potential. Age on 1 July 2026. Potential is shown for context only; the model uses current quality plus an age curve.</p>` + GROUPS.map(([g, ps]) => { const list = reg.filter(p => ps.includes(byName[p.name] || p.pos)).sort((a, b) => (xi.has(b.name) - xi.has(a.name)) || (b.ab - a.ab));
+    return `<div class="grp"><h3><span>${g} · ${list.length}</span><span class="rl">Current / potential rating</span></h3>${list.map(p => row(p, (xi.has(p.name) ? '<span class="stag xi">XI</span>' : '') + (p.isNew ? '<span class="stag new">new</span>' : '') + (p.injured ? `<span class="stag">${p.out ? 'out long-term' : 'injured'}</span>` : ''), p.injured ? 'inj' : '')).join('')}</div>`; }).join('');
+  if (plan.notReg.length) h += `<div class="grp"><h3>Over the 25 limit · not registered</h3>${plan.notReg.map(p => row(p, p.isNew ? '<span class="stag new">new</span>' : '')).join('')}</div>`;
+  h += `<p class="small">Academy, outside the 25: ${plan.academy.map(p => esc(p.name)).join(', ') || 'none'}. Leaving: ${plan.leaving.map(p => esc(p.name) + ' (' + esc(p.why) + ')').join(', ')}.</p>`;
+  h += `<p class="fn">¹ Football Manager is used as a proxy rating scale: it has one of the most in-depth public databases on footballers, with attribute-level ratings for players across leagues, built by a large scouting network. It is the best source available without a club's internal scouting material, which could replace it in the same place. Ratings are a game's judgement, not facts.</p>`;
+  $('benchList').innerHTML = h;
+}
+// ---- scenario controls: Base case, or a custom case built in the dialog (draft until "Show this case")
+let DR = null; const dlg = $('caseDlg');
+const SLINC = new Set(SL.incumbents.map(i => i.name)); const posOfSq = Object.fromEntries(B0.squad.map(p => [p.name, p.pos]));
+const holesOf = (c) => [...new Set(Object.keys(c.status).filter(n => c.status[n] !== 'available' && SLINC.has(n)).map(n => posOfSq[n]))];
+const POOL = B0.options.filter(o => o.sell_case !== 'internal').concat(SL.options.filter(o => !B0.options.some(b => b.player === o.player)), GAL0.options);
+const GALN = (pos, n) => (GAL0.galacticos[pos] || []).some(g => n === g || n.startsWith(g + ' '));
+function drawDlg() {
+  $('budget').value = DR.budget; $('budgetOut').textContent = eur(DR.budget); $('lambda').value = DR.lambda; $('lambdaOut').textContent = DR.lambda.toFixed(3);
+  $('realism').checked = DR.realism; $('willingness').checked = DR.willingness; $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === DR.mode));
+  $('cPlayers').innerHTML = GROUPS.map(([g, ps]) => `<div class="cgrp"><h4>${g}</h4><div class="cgrid">${B0.squad.filter(p => ps.includes(p.pos)).map(p => { const st = DR.status[p.name] || 'available';
+    const meta = `${p.age} yrs · FM26 ${ABIL(p.name) || 'n/a'}`;
+    return p.dep >= 1 ? `<div class="crow"><span>${esc(p.name)}<small>${meta}</small></span><span class="small">leaves (contract ends)</span></div>`
+      : `<label class="crow ${st !== 'available' ? 'on' : ''}"><span>${esc(p.name)}<small>${meta}</small></span><select data-n="${esc(p.name)}" aria-label="${esc(p.name)}">${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`; }).join('')}</div></div>`).join('');
+  const holes = holesOf(DR);
+  $('cPos').innerHTML = ALL_POS.map(p => { const fixed = ['RB', 'CB', 'W'].includes(p), auto = holes.includes(p), on = fixed || auto || DR.positions.includes(p);
+    return `<button class="chip" type="button" data-p="${p}" aria-pressed="${on}" ${fixed || auto ? 'disabled' : ''}>${esc(p === 'W' ? 'Right wing' : POS[p])}${fixed ? ' · always' : auto ? ' · opened' : ''}</button>`; }).join('');
+  const ex = new Set(DR.unavail); $('cUnSub').textContent = DR.unavail.length ? DR.unavail.length + ' removed: ' + DR.unavail.map(last).join(', ') : 'Take options out of the search';
+  $('cUnav').innerHTML = `<div class="cgrid">${ALL_POS.map(p => `<div class="cgrp"><h4>${esc(p === 'W' ? 'Right wing' : POS[p])}</h4>${POOL.filter(o => o.position === p).map(o => `<label class="uv"><input type="checkbox" data-u="${esc(o.player)}" ${ex.has(o.player) ? 'checked' : ''}>${esc(o.player)}</label>`).join('')}</div>`).join('')}</div>`;
+}
+function openDlg() { DR = JSON.parse(JSON.stringify(S.preset === 'custom' ? S.c : DEF())); drawDlg(); dlg.showModal(); }
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c === 'custom') { openDlg(); return; } S.preset = 'base'; update(true); });
+$('qual').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.qual = b.dataset.q; update(true); });
+$('cPlayers').addEventListener('change', e => { const n = e.target.dataset.n; if (!n) return; if (e.target.value === 'available') delete DR.status[n]; else DR.status[n] = e.target.value;
+  DR.positions = DR.positions.filter(p => !holesOf(DR).includes(p)); drawDlg(); const el = $('cPlayers').querySelector(`select[data-n="${CSS.escape(n)}"]`); if (el) el.focus(); });
+$('cPos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const p = b.dataset.p;
+  DR.positions = DR.positions.includes(p) ? DR.positions.filter(x => x !== p) : DR.positions.concat(p); drawDlg(); });
+$('cUnav').addEventListener('change', e => { const u = e.target.dataset.u; if (!u) return; DR.unavail = e.target.checked ? DR.unavail.concat(u) : DR.unavail.filter(x => x !== u);
+  $('cUnSub').textContent = DR.unavail.length ? DR.unavail.length + ' removed: ' + DR.unavail.map(last).join(', ') : 'Take options out of the search'; });
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; DR.mode = b.dataset.m; drawDlg(); });
+if (!AP) $('mode').querySelector('[data-m=approved]').disabled = true;
+for (const k of ['budget', 'lambda']) $(k).addEventListener('input', () => { DR[k] = +$(k).value; $('budgetOut').textContent = eur(DR.budget); $('lambdaOut').textContent = DR.lambda.toFixed(3); });
+for (const k of ['realism', 'willingness']) $(k).addEventListener('change', () => { DR[k] = $(k).checked; });
+$('cReset').addEventListener('click', () => { DR = DEF(); drawDlg(); });
+dlg.addEventListener('close', () => { if (dlg.returnValue !== 'apply' || !DR) return; DR.positions = DR.positions.filter(p => !['RB', 'CB', 'W'].includes(p));
+  S.c = DR; S.preset = 'custom'; update(true); });
+const UNITN = { GK: 'goalkeeper', DEF: 'defence', MID: 'midfield', ATT: 'attack' };
+function galNote(r, c) { if (!r.extraordinary || !r.extraordinary.units.length) return '';
+  const u = r.extraordinary.units.map(x => UNITN[x]).join(' and ');
+  return r.galactico === 'met' ? ` Extraordinary case (${u}): two or more key players are missing, so the management rule adds galácticos and requires at least one; signed: ${r.galacticoPicks.map(last).join(', ')}.`
+    : ` Extraordinary case (${u}): no galáctico fits ${eur(c.budget)} and the LaLiga limit, so the plan below has none. Sale income is not added to the budget; raise the budget to include it.`; }
+function caseText(c) { const sold = downOf(c, 'sold'), inj = downOf(c, 'injured'), out = downOf(c, 'out');
+  return [sold.length && 'sold: ' + sold.join(', '), inj.length && 'injured: ' + inj.join(', '), out.length && 'out long-term: ' + out.join(', '),
+    c.positions.length && 'also searching ' + c.positions.map(p => POS[p].toLowerCase()).join(', '), c.unavail.length && c.unavail.length + ' target' + (c.unavail.length > 1 ? 's' : '') + ' removed',
+    c.lambda !== .05 && 'cost weight ' + c.lambda.toFixed(3), c.mode === 'hand' && AP && 'hand-coded signals', !c.realism && 'no realism factors', !c.willingness && 'no willingness'].filter(Boolean); }
+
+function scLabel() { const q = S.qual === 'fm' ? ' · quality: FM26 overall rating' : '';
+  if (S.preset === 'base') return 'Base case · budget €225m' + q; const p = caseText(S.c); return 'Custom case · budget ' + eur(S.c.budget) + (p.length ? ' · ' + p.join(' · ') : '') + q; }
+function title(r) { const t = r.top[0], g = (p) => t.picks.find(x => x.position === p).player;
+  const nm = (n) => last(n).replace(' (buy-back)', '').replace(' (1-yr ext.)', ''); const s = ['RB', 'W'].map(g).filter(n => n !== 'No signing').map(nm); const cb = g('CB');
+  const alt = r.top[1] && t.EV > 0 && r.top[1].EV >= .97 * t.EV ? r.top[1].picks.find((p, i) => p.player !== t.picks[i].player) : null;
+  let h = s.length ? 'Sign ' + s.join(' and ') + '.' : 'No signing at right back or right wing.';
+  if (cb === 'No signing') h += ' Keep centre back as it is.'; else if (alt && alt.position === 'CB') h += alt.player === 'No signing' ? ` Centre back: ${nm(cb)}, or keep the current pair.` : ` Centre back: ${nm(cb)} or ${nm(alt.player)}.`; else h += ` Add ${nm(cb)} at centre back.`;
+  for (const p of t.picks.filter((x) => !['RB', 'CB', 'W'].includes(x.position))) {
+    h += p.player === 'No signing' ? ` ${POS[p.position]}: no signing.` : ` ${POS[p.position]}: ${last(p.player)}.`; }
+  return h; }
+const ROLE = { starts: 'Starts', squad: 'Squad player, behind a higher-rated starter', extension: 'Stays one more season' };
+const why = (p) => p.player === 'No signing' ? 'No option beats the current squad after cost' : `${S.preset === 'custom' && GALN(p.position, p.player) && R.extraordinary && R.extraordinary.positions.includes(p.position) ? 'Galáctico · ' : ''}${ROLE[PLAN.role[p.player]] || ''} · quality +${(p.dQ || 0).toFixed(1)} on the model's scale · ${Math.round(p.F * 100)}% deal chance`;
+function update(modeChanged) {
+  $('presets').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.preset));
+  $('qual').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === S.qual));
+  $('qualNote').textContent = S.qual === 'fm' ? 'FM26 overall rating: the model formula with the game\'s single overall rating in place of the position average (a sensitivity check).' : 'Model score: the average of the FM26 attributes that matter for the position, plus availability and age (the frozen model).';
+  const c = cur(); const opt = { weights: Object.assign({}, DEFAULT_WEIGHTS, { lambda: c.lambda }), realism: c.realism, willingness: c.willingness };
+  R = S.preset === 'base' ? run(c.mode, { budget: 225 }, opt) : runCase(c, opt);
+  $('caseSum').textContent = S.preset === 'base' ? 'Contracts that end are the only departures. Open Custom case to sell, injure or rule out players, add positions or change the budget.' : 'Custom case: ' + (caseText(c).join(' · ') || 'no changes to the squad') + '. Positions searched: ' + R.positions.map(p => p === 'W' ? 'RW' : p).join(', ') + '.' + galNote(R, c);
+  const t = R.top[0];
+  $('scName').textContent = scLabel();
+  $('heroTitle').textContent = title(R);
+  PLAN = squadPlan(R);
+  $('picks').innerHTML = t.picks.map(p => `<div class="pk"><b>${esc(p.position === 'W' ? 'RW' : p.position)}</b><span class="who">${esc(p.player)}<span class="why">${esc(why(p))}</span></span><span class="num">${p.player === 'No signing' ? '' : eur(p.fee)}</span></div>`).join('')
+    + `<p class="small" style="margin:10px 0 12px">Pitch: likely XI by FM26 overall ability; signings who start are in gold, the rest of the squad is below. Fees and first-season wages ${eur(t.cash)} of ${eur(c.budget)} · new yearly cost ${eur(t.yearly)} of €141m headroom</p>`;
+  Pitch.set(PLAN.xi); Board.draw(PLAN);
+  moves(); ports(); need(); if (modeChanged) { drawGrid(); drawTable(); }
+}
+function moves() { const t = R.top[0];
+  $('movesTitle').textContent = 'The ' + NUM[t.picks.length] + ' moves' + (S.preset === 'base' ? '' : ' in this case');
+  $('movesLede').textContent = `Ranked by expected value: how much each signing improves the squad, times the chance the deal happens, minus a charge for the yearly cost. ${S.preset === 'base' ? R.evaluated.toLocaleString('en') + ' affordable combinations checked.' : R.positions.length + ' positions searched exactly; combinations that cannot reach the top five are skipped.'}`;
+  $('moveCards').innerHTML = t.picks.map(p => { const alts = R.byPos[p.position].filter(o => o.player !== p.player).sort((a, b) => b.EV - a.EV).slice(0, 4);
+    const sg = AP && AP.signals[p.player] ? Object.entries(AP.signals[p.player]).filter(([k, v]) => (cur().mode === 'approved' ? v.approved : v.hand)) : [];
+    return `<article class="mv"><span class="pos">${esc(POS[p.position])}</span><h3>${esc(p.player)}</h3>
+      ${p.player === 'No signing' ? '<p class="small">No option beats the current squad after cost in this scenario.</p>' : `<div class="facts"><div><b>${eur(p.fee)}</b><span>fee</span></div><div><b>${Math.round(p.F * 100)}%</b><span>deal chance</span></div><div><b>+${(p.dQ || 0).toFixed(1)}</b><span>quality gain</span></div></div>`}
+      ${S.preset === 'custom' && R.extraordinary && R.extraordinary.positions.includes(p.position) && GALN(p.position, p.player) ? '<p class="sig">Galáctico tier: signed under the extraordinary-case rule (a management assumption, not a model result). Galácticos are the three highest FM26-rated eligible players per position.</p>' : ''}
+      ${SL.options.some((o) => o.player === p.player) || GAL0.options.some((o) => o.player === p.player) ? '<p class="sig">From the replacement shortlist: Football Manager 26 ratings and Transfermarkt injuries only, no press dossier, neutral deal chances (no AI reading). Shortlist players enter only in custom cases.</p>' : ''}
+      <details class="more"><summary>${p.player === 'No signing' ? 'Shortlist the model weighed' : 'Alternatives and evidence'}</summary><div class="inner">
+        ${alts.map(o => `<div class="alt"><span>${esc(o.player)}<span class="why" style="display:block;font-size:13px;color:var(--mut)">${o.player === 'No signing' ? 'keep the current squad' : `quality +${(o.dQ || 0).toFixed(1)} · ${eur(o.fee)} fee · ${eur(o.yearlyCost)} a year`}</span></span><span>EV ${o.EV.toFixed(2)} · ${Math.round(o.F * 100)}%</span></div>`).join('')}
+        <p class="sig">${sg.length ? 'Signals behind the deal chance: ' + sg.map(([k, v]) => esc(k.replace(/_/g, ' ')) + (v.sources && v.sources.length ? ' [' + esc(v.sources.join(', ')) + ']' : '')).join('; ') : 'No feasibility signal set for this option; its deal chance rests on contract and club data.'}</p>
+      </div></details></article>`; }).join(''); }
+function ports() { const b = R.top[0];
+  $('ports').innerHTML = R.top.slice(0, 5).map((t, i) => { const gap = b.EV > 0 ? (1 - t.EV / b.EV) * 100 : 0;
+    return `<div class="alt"><span>${i + 1}. ${t.picks.map(p => esc(last(p.player))).join(' · ')}</span><span>EV ${t.EV.toFixed(2)}${i ? ' · −' + gap.toFixed(1) + '%' : ''}</span></div>`; }).join(''); }
+const REF = runModel(B0).need;
+function need() { const l = Object.entries(R.need).sort((a, b) => b[1] - a[1]); const max = Math.max(...l.map(x => x[1]), .4);
+  $('needBars').innerHTML = l.map(([p, n]) => { const d = n - REF[p]; return `<div class="nrow ${R.top[0].picks.some(x => x.position === p) ? 'hot' : ''}"><span>${esc(p === 'W' ? 'Wing' : POS[p])}</span><div class="t"><i style="width:${(n / max * 100).toFixed(1)}%"></i></div><span>${n.toFixed(2)}${Math.abs(d) >= .005 ? `<span class="d ${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : ''}${d.toFixed(2)}</span>` : ''}</span></div>`; }).join(''); }
+$('sit').innerHTML = D.situation.map(([a, b]) => `<b>${esc(a)}</b> · ${esc(b)}`).join('<br>');
+
+$('figs').innerHTML = D.figs.map(([a, b]) => `<div class="fig"><b>${esc(a)}</b><span class="small">${esc(b)}</span></div>`).join('');
+{ const before = D.before, after = run('approved').top[0];
+  $('aiSub').textContent = AP ? `${(D.diffs || []).length} signal differences reviewed, ${D.corrections.length} data corrections accepted` : 'Waiting for approval';
+  $('aiLede').textContent = AP ? `Sonnet 5.5 read the dated evidence for all ${D.stageA.options} external options once and set eight feasibility signals, each yes backed by an evidence id. It also flagged facts in our data that the evidence contradicts. ${D.stageA.approver} reviewed every difference and correction; every scenario reuses that frozen set.` : '';
+  const row = (lab, t) => `<div class="alt"><span><b>${esc(lab)}</b><br>${t.picks.map(p => esc((p.position === 'W' ? 'RW' : p.position) + ' ' + last(p.player))).join(' · ')}</span><span>EV ${t.EV.toFixed(2)}</span></div>`;
+  $('aiEffect').innerHTML = (before ? row('Before the AI reading (original data)', before) : '') + row('After: AI-read signals and accepted corrections', after)
+    + (D.corrections.length ? `<p class="sig">Accepted corrections: ${D.corrections.map(esc).join('; ')}</p>` : '');
+  $('diffs').innerHTML = (D.diffs || []).map(d => `<div class="diff"><b>${esc(d.id)}</b><div><b style="font-family:Inter;color:var(--ink)">${esc(d.player)}</b> · ${esc(d.signal.replace(/_/g, ' '))}: AI ${esc(d.ai)} vs file ${esc(d.hand)} · <span class="tag">${esc(d.decision)}</span><br><span class="small">${esc(d.note)}${d.sources.length ? ' [' + esc(d.sources.join(', ')) + ']' : ''}</span></div></div>`).join(''); }
+function drawGrid() { const cnt = { RB: {}, CB: {}, W: {} };
+  for (const lambda of [.025, .05, .1]) for (const mu of [0, .02, .04]) for (const budget of [150, 225, 300]) {
+    const t = run(cur().mode, { budget }, { weights: Object.assign({}, DEFAULT_WEIGHTS, { lambda, mu }) }).top[0]; for (const p of t.picks) cnt[p.position][p.player] = (cnt[p.position][p.player] || 0) + 1; }
+  $('grid').innerHTML = ['RB','CB','W'].map(pos => `<h3 style="margin:14px 0 4px">${esc(POS[pos])}</h3>${Object.entries(cnt[pos]).sort((a, b) => b[1] - a[1]).map(([n, c]) => `<div class="nrow ${c >= 20 ? 'hot' : ''}"><span>${esc(last(n))}</span><div class="t"><i style="width:${(c / 27 * 100).toFixed(0)}%"></i></div><span>${c}/27</span></div>`).join('')}`).join('')
+    + `<p class="small">Signal set: ${cur().mode === 'approved' ? 'AI-read, approved' : 'hand-coded'}. Gold: first in at least 20 of 27.</p>`; }
+$('steps').innerHTML = D.steps.map(s => `<div class="step"><span class="who-b ${s.cls}">${esc(s.who)}</span><h3>${esc(s.t)}</h3><p class="small" style="margin:6px 0 0">${esc(s.d)}</p></div>`).join('');
+$('evalSub').textContent = D.eval.sub; $('evalLede').textContent = D.eval.lede;
+if (D.eval.table) { const [hd, ...rows] = D.eval.table; $('evalTable').querySelector('thead').innerHTML = '<tr>' + hd.map((c, i) => `<th class="${i ? 'n' : ''}">${esc(c)}</th>`).join('') + '</tr>';
+  $('evalTable').querySelector('tbody').innerHTML = rows.map(r => '<tr>' + r.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('') + '</tr>').join(''); }
+$('freeze').querySelector('tbody').innerHTML = D.freeze.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('risks').innerHTML = D.risks.map(x => `<li>${esc(x)}</li>`).join('');
+$('optSub').textContent = `${B0.options.length} options, ${B0.options.filter(o => o.sell_case !== 'internal').length} external, with quality, deal chance and expected value`;
+let pos = 'All';
+$('posFilter').innerHTML = ['All','RB','CB','W'].map(p => `<button class="chip" type="button" data-p="${p}" aria-pressed="${p === pos}">${p === 'All' ? 'All positions' : esc(POS[p])}</button>`).join('');
+$('posFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pos = b.dataset.p; $('posFilter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === pos)); drawTable(); });
+function drawTable() { const r = run(cur().mode); const ev = {}; for (const p of ['RB','CB','W']) for (const o of r.byPos[p]) ev[o.player] = o;
+  const rows = B0.options.filter(o => pos === 'All' || o.position === pos).sort((a, b) => (ev[b.player]?.EV ?? -99) - (ev[a.player]?.EV ?? -99));
+  $('optTable').querySelector('tbody').innerHTML = rows.map(o => { const v = ev[o.player] || {}; const fee = +o.fee_low === +o.fee_high ? o.fee_low : `${o.fee_low}–${o.fee_high}`;
+    return `<tr><td><b>${esc(o.player)}</b> <span class="small">${esc(o.position === 'W' ? 'RW' : o.position)}</span></td><td>${esc(o.club)}</td><td class="n">${esc(o.age)}</td><td class="n">${esc(fee)}</td><td class="n">${esc(o.Q)}</td><td><div class="fbar"><i style="width:${Math.round((v.F || 0) * 80)}px"></i><span>${Math.round((v.F ?? 0) * 100)}%</span></div></td><td class="n">${v.EV != null ? v.EV.toFixed(2) : '–'}</td></tr>`; }).join(''); }
+$('build').textContent = D.build;
+update(true);
+}
+</script>
+</body>
+</html>

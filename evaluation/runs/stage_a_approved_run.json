@@ -1,0 +1,4990 @@
+{
+ "execution": 50,
+ "status": "success",
+ "started": "2026-12-17T21:20:14.461Z",
+ "stopped": "2026-12-17T22:34:33.414Z",
+ "approval_form": {
+  "Stage A review": "<div><p>Options read: 23 (all external options). Rules v1.2: unknown and low-confidence reads count as 0; a yes needs an evidence id from the option's own packet. Internal options (academy, buy-back, extension) are not read.</p><p><b>Base case (budget 225m), top 3 with hand-coded signals:</b></p><ul><li>Jon Aramburu / Jakub Kiwior / Nico Paz (buy-back) (EV 4.69)</li><li>Jon Aramburu / Jan Paul van Hecke / Nico Paz (buy-back) (EV 4.67)</li><li>Jon Aramburu / Ibrahima Konate / Nico Paz (buy-back) (EV 4.6)</li></ul><b>with all AI signals accepted:</b><ul><li>Jon Aramburu / Jan Paul van Hecke / Nico Paz (buy-back) (EV 4.69)</li><li>Jon Aramburu / Jakub Kiwior / Nico Paz (buy-back) (EV 4.65)</li><li>Jon Aramburu / Ibrahima Konate / Nico Paz (buy-back) (EV 4.59)</li></ul><p></p><p><b>Differences from the hand-coded file (14):</b></p><ul><li><b>D1</b> Konrad Laimer (RB): <b>open_to_sale</b> AI 0 vs file 1 [unknown] - Q21 shows Bayern would accept a free exit in 2027, which is not a report of willingness to sell now. Dossier mentions are not evidence items.<br />Option F 0.26 to 0.44, EV 0.64 to 1.1 (all AI signals vs file, base case)</li><li><b>D2</b> Konrad Laimer (RB): <b>rivals</b> AI 0 vs file 2 [unknown] - Evidence items name no other clubs; Liverpool appears only in the dossier, not in the evidence items.<br />Option F 0.26 to 0.44, EV 0.64 to 1.1 (all AI signals vs file, base case)</li><li><b>D3</b> Konrad Laimer (RB): <b>renewal_close</b> AI 0 vs file 1 [low_confidence] - Q22 reports Bayern and player close to an extension, but Q21 (stalled, wage demands) contradicts it. Regional press.<br />Q22 (2026-05-08, regional press (tz/Muenchner Merkur via GOAL)): Report says Bayern and the player are close to agreeing an extension (contradicts Q21; both kept)<br />Option F 0.26 to 0.44, EV 0.64 to 1.1 (all AI signals vs file, base case)</li><li><b>D4</b> Ibrahima Konate (CB): <b>renewal_close</b> AI 1 vs file 0 [high] - Broad agreement reported April 2026; player said he is close to a new deal.<br />Q41 (2026-04-06, transfer data site): Liverpool reportedly reached a broad agreement with Konate on a new contract; his deal expires this summer.<br />Q42 (2026-04-20, news agency via newspaper): Konate said publicly he is close to agreeing a new Liverpool contract, with his current deal ending at the end of the season.<br />Option F 0.55 to 0.39, EV 0.03 to 0.02 (all AI signals vs file, base case)</li><li><b>D5</b> Nico Schlotterbeck (CB): <b>rivals</b> AI 0 vs file 1 [low_confidence] - No other named club with concrete interest. The clause covers 'certain clubs', none named besides Real Madrid.<br />Option F 0.46 to 0.38, EV -0.29 to -0.24 (all AI signals vs file, base case)</li><li><b>D6</b> Nico Schlotterbeck (CB): <b>renewal_close</b> AI 1 vs file 0 [high] - Dortmund announced the early extension to 2031 on 10 April 2026.<br />Q43 (2026-04-10, public broadcaster): Dortmund announced Schlotterbeck's early extension to 2031 (previous deal to 2027).<br />Option F 0.46 to 0.38, EV -0.29 to -0.24 (all AI signals vs file, base case)</li><li><b>D7</b> Alessandro Bastoni (CB): <b>keen_stay</b> AI 0 vs file 1 [low_confidence] - Aggregator citing Gazzetta reports the player is keen to stay at Inter despite criticism.<br />Q28 (2026 (spring), aggregator (Yardbarker, citing Gazzetta)): Player under public criticism in Italy but reported keen to stay at Inter<br />Option F 0.25 to 0.41, EV -0.2 to -0.33 (all AI signals vs file, base case)</li><li><b>D8</b> Alessandro Bastoni (CB): <b>rivals</b> AI 0 vs file 1 [unknown] - No other clubs with concrete interest are named in the evidence.<br />Option F 0.25 to 0.41, EV -0.2 to -0.33 (all AI signals vs file, base case)</li><li><b>D9</b> William Saliba (CB): <b>renewal_close</b> AI 1 vs file 0 [high] - Renewed with Arsenal until 2030, reported 30 Sep 2025 by Sky Sports/PA.<br />Q29 (2025-09-30, national press (Sky Sports / PA)): Renewed with Arsenal until 2030<br />Option F 0.04 to 0.02, EV 0.01 to 0 (all AI signals vs file, base case)</li><li><b>D10</b> Michael Olise (W): <b>not_for_sale</b> AI 0 vs file 1 [unknown] - Dossier says Bayern call him not for sale, but no listed evidence item reports it, so it cannot be cited.<br />Option F 0.03 to 0.11, EV 0.03 to 0.09 (all AI signals vs file, base case)</li><li><b>D11</b> Yan Diomande (W): <b>rivals</b> AI 0 vs file 2 [unknown] - No evidence names other clubs with concrete interest.<br />Option F 0.04 to 0.06, EV 0.01 to 0.02 (all AI signals vs file, base case)</li><li><b>D12</b> Jan Paul van Hecke (CB): <b>open_to_sale</b> AI 1 vs file 0 [medium] - Brighton reportedly set an asking price of about EUR 50m, and he is expected to leave this summer.<br />Q37 (2025-08, national football magazine via aggregator): Voetbal International sources: van Hecke refused to negotiate a Brighton extension despite an offer to make him the club's best-paid player; wants a top club and Champions League football; Brighton asked about EUR 50m.<br />Q38 (2026 (spring), football magazine, date approximate): Van Hecke is expected to leave Brighton this summer as he enters the last year of his deal; Newcastle are among several interested clubs (date approximate, before June 2026).<br />Option F 0.6 to 0.69, EV 0.1 to 0.12 (all AI signals vs file, base case)</li><li><b>D13</b> Jakub Kiwior (CB): <b>renewal_close</b> AI 1 vs file 0 [medium] - Just signed a four-year Porto deal to 2030 after the permanent move; not a classic renewal.<br />Q35 (2026-05-06, sports news site): Kiwior signed a four-year Porto contract (to 2030) that reportedly includes a EUR 70m release clause.<br />Option F 0.44 to 0.31, EV 0.12 to 0.08 (all AI signals vs file, base case)</li><li><b>D14</b> Francisco Trincao (W): <b>renewal_close</b> AI 1 vs file 0 [high] - Official Sporting statement: renewed to 2030; A Bola reported the extension agreed earlier.<br />Q39 (2026-03-05, club (official)): Sporting CP official: Trincao renewed his contract to 2030 with the buyout clause kept at EUR 60m.<br />Q40 (2026-02-04, national sports daily): A Bola: Trincao agreed an extension to 2030, moving to the top of Sporting's wage scale, with the EUR 60m clause unchanged.<br />Option F 0.71 to 0.5, EV 0.46 to 0.32 (all AI signals vs file, base case)</li></ul><p><b>Fact conflicts (5):</b> the AI never changes model data. Accept a conflict below only if the evidence should replace the data; the researcher then corrects the bundle and logs it.</p><ul><li><b>C1</b> Konrad Laimer - contract_end: data \"2027 (mixed reports on extension)\" vs evidence \"Q22 says an extension is close, which would push the contract end beyond 2027; Q21 says talks stalled\"<br />Q21 (2026-05-05, regional press (Abendzeitung Muenchen)): Bayern sporting director signals a free exit in 2027 would be acceptable; player asks for up to EUR15m gross<br />Q22 (2026-05-08, regional press (tz/Muenchner Merkur via GOAL)): Report says Bayern and the player are close to agreeing an extension (contradicts Q21; both kept)</li><li><b>C2</b> Jakub Kiwior - club_at_cutoff: data \"Arsenal (FM26)\" vs evidence \"Porto bought him permanently from Arsenal (May 2026)\"<br />Q34 (2026-05-06, transfer data site): Porto exercised the option to buy Kiwior from Arsenal permanently: about EUR 17m plus up to EUR 5m add-ons; Arsenal keep EUR 2m of any future sale.<br />Q35 (2026-05-06, sports news site): Kiwior signed a four-year Porto contract (to 2030) that reportedly includes a EUR 70m release clause.</li><li><b>C3</b> Jakub Kiwior - contract_end: data \"2027 (FM26)\" vs evidence \"Contract with Porto to 2030\"<br />Q35 (2026-05-06, sports news site): Kiwior signed a four-year Porto contract (to 2030) that reportedly includes a EUR 70m release clause.</li><li><b>C4</b> Jakub Kiwior - fee_range_eur_m: data \"27-51\" vs evidence \"Porto paid about 17m plus up to 5m add-ons; reported release clause 70m\"<br />Q34 (2026-05-06, transfer data site): Porto exercised the option to buy Kiwior from Arsenal permanently: about EUR 17m plus up to EUR 5m add-ons; Arsenal keep EUR 2m of any future sale.<br />Q35 (2026-05-06, sports news site): Kiwior signed a four-year Porto contract (to 2030) that reportedly includes a EUR 70m release clause.</li><li><b>C5</b> Francisco Trincao - release_clause: data \"52 EUR m (FM26)\" vs evidence \"EUR 60m buyout clause kept after renewal\"<br />Q39 (2026-03-05, club (official)): Sporting CP official: Trincao renewed his contract to 2030 with the buyout clause kept at EUR 60m.<br />Q40 (2026-02-04, national sports daily): A Bola: Trincao agreed an extension to 2030, moving to the top of Sporting's wage scale, with the EUR 60m clause unchanged.</li></ul><p>Agreement per signal: not_for_sale: 22/23 equal, 22 not set by AI; open_to_sale: 21/23 equal, 21 not set by AI; fin_pressure: 23/23 equal, 23 not set by AI; keen_rm: 23/23 equal, 23 not set by AI; keen_stay: 22/23 equal, 22 not set by AI; rivals: 19/23 equal, 23 not set by AI; renewal_close: 17/23 equal, 17 not set by AI; window_short: 23/23 equal, 22 not set by AI</p></div>",
+  "Decision": "Accept the AI signals",
+  "Reject differences (D-numbers or player:signal, comma separated)": "",
+  "Accept fact conflicts as data corrections (C-numbers, comma separated)": "",
+  "Approver": "The author",
+  "submittedAt": "2026-12-17T17:34:31.993-05:00",
+  "formMode": "test"
+ },
+ "approved_set": {
+  "version": "signals_approved_v1",
+  "rules": "model_rules_v1.2_signals.md",
+  "decision": "accept",
+  "approver": "The author",
+  "at": "2026-12-17T22:34:32.099Z",
+  "meta": {
+   "model": "claude-sonnet-5-5",
+   "execution_id": "50",
+   "build": {
+    "prompts_sha256": "3cfa55bb6d0ffa5c86ae6ed0940e9e54f26a566bd1b93407c9d027602f1ac1dd",
+    "bundle_sha256": "cf1d8527be011b9b3988edb653065a22973708e99c63084d4f70edb2e8635cb9",
+    "approved_set_sha256": null,
+    "model_sha256": "e5a7f0d0f8e664664db27339443fcd9f8f6b5853d8fa33830561a6c2c3d37e7d",
+    "signals_sha256": "573c07b187f19399c696b6086408f95b4becd06796a03c49d3732b26d216fdbe",
+    "signal_prompt_sha256": "08eee4a997e7e5a610c7a6dda19a547d167cb7e51fa5d60c906960a2778fb931",
+    "build_id": "02bf43a7611e"
+   },
+   "note": "Stage A run 1 (build 02bf43a7611e), approval by the author",
+   "test_id": null,
+   "run": 1
+  },
+  "rejected_diffs": [],
+  "unmatched_rejects": [],
+  "accepted_fact_conflicts": [],
+  "unmatched_fact_ids": [],
+  "fact_conflicts": [
+   {
+    "id": "C1",
+    "player": "Konrad Laimer",
+    "field": "contract_end",
+    "data_value": "2027 (mixed reports on extension)",
+    "evidence_value": "Q22 says an extension is close, which would push the contract end beyond 2027; Q21 says talks stalled",
+    "sources": [
+     "Q21",
+     "Q22"
+    ]
+   },
+   {
+    "id": "C2",
+    "player": "Jakub Kiwior",
+    "field": "club_at_cutoff",
+    "data_value": "Arsenal (FM26)",
+    "evidence_value": "Porto bought him permanently from Arsenal (May 2026)",
+    "sources": [
+     "Q34",
+     "Q35"
+    ]
+   },
+   {
+    "id": "C3",
+    "player": "Jakub Kiwior",
+    "field": "contract_end",
+    "data_value": "2027 (FM26)",
+    "evidence_value": "Contract with Porto to 2030",
+    "sources": [
+     "Q35"
+    ]
+   },
+   {
+    "id": "C4",
+    "player": "Jakub Kiwior",
+    "field": "fee_range_eur_m",
+    "data_value": "27-51",
+    "evidence_value": "Porto paid about 17m plus up to 5m add-ons; reported release clause 70m",
+    "sources": [
+     "Q34",
+     "Q35"
+    ]
+   },
+   {
+    "id": "C5",
+    "player": "Francisco Trincao",
+    "field": "release_clause",
+    "data_value": "52 EUR m (FM26)",
+    "evidence_value": "EUR 60m buyout clause kept after renewal",
+    "sources": [
+     "Q39",
+     "Q40"
+    ]
+   }
+  ],
+  "signals": {
+   "Diogo Dalot": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Amar Dedic": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Pedro Porro": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q25"
+     ],
+     "status": "low_confidence"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q47"
+     ],
+     "status": "low_confidence"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Jon Aramburu": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Konrad Laimer": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 1,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D1",
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 2,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D2",
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 1,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D3",
+     "sources": [
+      "Q22"
+     ],
+     "status": "low_confidence"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Santiago Mourino": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "low_confidence"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Ibrahima Konate": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI",
+     "diff_id": "D4",
+     "sources": [
+      "Q41",
+      "Q42"
+     ],
+     "status": "ok"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Nico Schlotterbeck": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 1,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D5",
+     "sources": [],
+     "status": "low_confidence"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI",
+     "diff_id": "D6",
+     "sources": [
+      "Q43"
+     ],
+     "status": "ok"
+    },
+    "window_short": {
+     "hand": 1,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q46"
+     ],
+     "status": "ok"
+    }
+   },
+   "Alessandro Bastoni": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q27"
+     ],
+     "status": "low_confidence"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 1,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D7",
+     "sources": [
+      "Q28"
+     ],
+     "status": "low_confidence"
+    },
+    "rivals": {
+     "hand": 1,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D8",
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "William Saliba": {
+    "not_for_sale": {
+     "hand": 1,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q30"
+     ],
+     "status": "ok"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q30"
+     ],
+     "status": "ok"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI",
+     "diff_id": "D9",
+     "sources": [
+      "Q29"
+     ],
+     "status": "ok"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Michael Olise": {
+    "not_for_sale": {
+     "hand": 1,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D10",
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Yan Diomande": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q13"
+     ],
+     "status": "low_confidence"
+    },
+    "rivals": {
+     "hand": 2,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI",
+     "diff_id": "D11",
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Reece James": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Achraf Hakimi": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Jules Kounde": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Jan Paul van Hecke": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q37"
+     ],
+     "status": "low_confidence"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI",
+     "diff_id": "D12",
+     "sources": [
+      "Q37",
+      "Q38"
+     ],
+     "status": "ok"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q37"
+     ],
+     "status": "ok"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q38"
+     ],
+     "status": "low_confidence"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [
+      "Q37"
+     ],
+     "status": "ok"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Dani Vivian": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Jakub Kiwior": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI",
+     "diff_id": "D13",
+     "sources": [
+      "Q35"
+     ],
+     "status": "ok"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Josko Gvardiol": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Nico Williams": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Mikel Oyarzabal": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Francisco Trincao": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 1,
+     "approved": 1,
+     "from": "AI",
+     "diff_id": "D14",
+     "sources": [
+      "Q39",
+      "Q40"
+     ],
+     "status": "ok"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   },
+   "Pote": {
+    "not_for_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "open_to_sale": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "fin_pressure": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_rm": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "keen_stay": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "rivals": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "renewal_close": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    },
+    "window_short": {
+     "hand": 0,
+     "ai": 0,
+     "approved": 0,
+     "from": "AI = hand-coded",
+     "diff_id": null,
+     "sources": [],
+     "status": "unknown"
+    }
+   }
+  }
+ },
+ "summary": "Decision: accept. Differences: 14, rejected: 0. Fact conflicts accepted as corrections: none. Execution 50.",
+ "stage_a": {
+  "from_form": true,
+  "test_id": null,
+  "run": 1,
+  "note": "Stage A run 1 (build 02bf43a7611e), approval by the author",
+  "filtered_out": [],
+  "build": {
+   "prompts_sha256": "3cfa55bb6d0ffa5c86ae6ed0940e9e54f26a566bd1b93407c9d027602f1ac1dd",
+   "bundle_sha256": "cf1d8527be011b9b3988edb653065a22973708e99c63084d4f70edb2e8635cb9",
+   "approved_set_sha256": null,
+   "model_sha256": "e5a7f0d0f8e664664db27339443fcd9f8f6b5853d8fa33830561a6c2c3d37e7d",
+   "signals_sha256": "573c07b187f19399c696b6086408f95b4becd06796a03c49d3732b26d216fdbe",
+   "signal_prompt_sha256": "08eee4a997e7e5a610c7a6dda19a547d167cb7e51fa5d60c906960a2778fb931",
+   "build_id": "02bf43a7611e"
+  },
+  "extractions": [
+   {
+    "player": "Diogo Dalot",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on Manchester United refusing a sale."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report that United will sell or have listed him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on United's finances or need for sales."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of the player wanting a move to Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of the player wanting to stay at United."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs with concrete interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal news in the evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1438,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 410,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Amar Dedic",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Benfica refusing a sale."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "A release clause exists, but no report that Benfica is willing to sell or has listed him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence about Benfica's finances."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of the player wanting Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No statement from the player about staying."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No other clubs are named in the evidence."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal news reported."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1396,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 406,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Pedro Porro",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Tottenham refusing a sale."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q25"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Tottenham reported able to sell for under GBP25m given league position; single press item citing another outlet."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "League position mentioned, but no reported financial need for sales."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Only Madrid's reported hope for a deal; no player desire reported."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on the player's wish to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q47"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Barcelona bid reportedly planned, from a low-credibility tabloid-style site only."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal reports."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1611,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 449,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Jon Aramburu",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q20 says sale only at clause, which is not a refusal; it is also a year old."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report that Real Sociedad is willing to sell or has listed him; only a clause-based condition."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on Real Sociedad's finances."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q19 only lists him as a possible replacement; no report of the player's wishes."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No statement from the player about staying."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No other clubs with reported interest in the evidence."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Contract to 2030 is already in place; no new renewal reported in the evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1509,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 458,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Konrad Laimer",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of Bayern refusing a sale; Q21 only says a free exit in 2027 is acceptable."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q21 shows Bayern would accept a free exit in 2027, which is not a report of willingness to sell now. Dossier mentions are not evidence items."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence that Bayern needs sales for financial reasons."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence item reports the player wanting to join Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No explicit report of the player wanting to stay; extension news is renewal_close only."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Evidence items name no other clubs; Liverpool appears only in the dossier, not in the evidence items."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q22"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q22 reports Bayern and player close to an extension, but Q21 (stalled, wage demands) contradicts it. Regional press."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [
+     {
+      "field": "contract_end",
+      "data_value": "2027 (mixed reports on extension)",
+      "evidence_value": "Q22 says an extension is close, which would push the contract end beyond 2027; Q21 says talks stalled",
+      "sources": [
+       "Q21",
+       "Q22"
+      ]
+     }
+    ],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1657,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 626,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Santiago Mourino",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of Villarreal refusing a sale."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Villarreal willing to sell or listing him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on Villarreal's finances."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q23 is only a media list of options; no player desire reported."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No statement from the player about staying."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": 0,
+      "status": "low_confidence",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No other clubs with concrete interest appear in the evidence."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal news in the evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1437,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 412,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Ibrahima Konate",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Liverpool refusing a sale; contract is expiring anyway."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence Liverpool is willing to sell or has listed him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of Liverpool needing sales for financial reasons."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q07 reports Madrid interest, not the player's wish to join; low-credibility source."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Only renewal news; not used for keen_stay per rules."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No concrete interest from other clubs reported in the evidence."
+     },
+     "renewal_close": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q41",
+       "Q42"
+      ],
+      "rejected_sources": [],
+      "confidence": "high",
+      "note": "Broad agreement reported April 2026; player said he is close to a new deal."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1620,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 470,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Nico Schlotterbeck",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report that Dortmund refuses any sale; the clause suggests a sale is possible."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "The exit clause exists, but no report that Dortmund is willing to sell or has listed him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on Dortmund's finances or any need to sell."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Real Madrid can use the clause (Q45), but no report that the player wants the move."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "The extension is not evidence of wanting to stay. No direct statement from the player."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": 0,
+      "status": "low_confidence",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No other named club with concrete interest. The clause covers 'certain clubs', none named besides Real Madrid."
+     },
+     "renewal_close": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q43"
+      ],
+      "rejected_sources": [],
+      "confidence": "high",
+      "note": "Dortmund announced the early extension to 2031 on 10 April 2026."
+     },
+     "window_short": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q46"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "Reported that any clause decision must come by July, giving a timing constraint."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1766,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 508,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Alessandro Bastoni",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Inter refusing a sale. An asking price of at least EUR70m is not a refusal."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q27"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Inter reportedly set a EUR70m minimum price, which implies willingness to negotiate. No explicit listing is reported."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence about Inter needing sales for financial reasons."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Q27 reports Madrid interest only. It does not say the player wants to move."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q28"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Aggregator citing Gazzetta reports the player is keen to stay at Inter despite criticism."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No other clubs with concrete interest are named in the evidence."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal news reported."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1530,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 487,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "William Saliba",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q30"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "TEAMtalk (TEAMtalk, 2025) reports Arsenal regard him as not for sale. Dated 2025, not 2026."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": 0,
+      "status": "ok",
+      "sources": [
+       "Q30"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "Reported not-for-sale stance contradicts any willingness to sell; no listing reported."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence about Arsenal needing sales for financial reasons."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence the player wants to join Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Renewal alone does not set this signal; no explicit statement of wanting to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' concrete interest."
+     },
+     "renewal_close": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q29"
+      ],
+      "rejected_sources": [],
+      "confidence": "high",
+      "note": "Renewed with Arsenal until 2030, reported 30 Sep 2025 by Sky Sports/PA."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1486,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 509,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Michael Olise",
+    "position": "W",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Dossier says Bayern call him not for sale, but no listed evidence item reports it, so it cannot be cited."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence item reports Bayern willing to sell or listing the player."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence about Bayern's finances or any need to sell."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Items cover performances and positional need only; none reports the player wanting Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of the player's wishes about staying at Bayern."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence names other clubs with concrete interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of any renewal news."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported in the evidence."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1637,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 700,
+     "output_tokens_details": {
+      "thinking_tokens": 237
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Yan Diomande",
+    "position": "W",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of Leipzig refusing a sale. His own statement is not the club's position."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Leipzig willing to sell or listing him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence about Leipzig's finances or need for sales."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence the player wants to join Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q13"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "He says he has four years left and is a Leipzig player; this is weak, ambiguous evidence of wanting to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence names other clubs with concrete interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal reported; contract to 2030 is already in the data."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1537,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 464,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Reece James",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of player wanting Real Madrid move."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on player's wish to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal reports in evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No timing constraints reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1119,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 380,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Achraf Hakimi",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1122,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 357,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Jules Kounde",
+    "position": "RB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1141,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 357,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Jan Paul van Hecke",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": 0,
+      "status": "low_confidence",
+      "sources": [
+       "Q37"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Brighton reportedly asked about EUR 50m, implying a price rather than a refusal. Weak, dated 2025-08."
+     },
+     "open_to_sale": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q37",
+       "Q38"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "Brighton reportedly set an asking price of about EUR 50m, and he is expected to leave this summer."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of Brighton needing sales for financial reasons."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "He wants a top club and Champions League football, but Real Madrid is not named."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": 0,
+      "status": "ok",
+      "sources": [
+       "Q37"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "He refused to negotiate an extension and wants a top club, which suggests he does not want to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": 1,
+      "status": "low_confidence",
+      "sources": [
+       "Q38"
+      ],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Newcastle are named among several interested clubs, but only one is identified. Source date is approximate."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": 0,
+      "status": "ok",
+      "sources": [
+       "Q37"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "He refused to negotiate an extension, and Q38 says he is expected to leave, so no renewal is close."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No reported deadline or timing constraint."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1328,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 537,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Dani Vivian",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of player wanting Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on player's wish to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal reports in evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1146,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 379,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Jakub Kiwior",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No Porto statement refusing a sale; only a low-credibility fan-site expectation (Q36)."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Porto being willing to sell or listing him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on Porto's finances."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of the player wanting Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Only a fan-site expectation he stays; no player statement. Contract news is not counted here."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No concrete rival interest reported either way."
+     },
+     "renewal_close": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q35"
+      ],
+      "rejected_sources": [],
+      "confidence": "medium",
+      "note": "Just signed a four-year Porto deal to 2030 after the permanent move; not a classic renewal."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [
+     {
+      "field": "club_at_cutoff",
+      "data_value": "Arsenal (FM26)",
+      "evidence_value": "Porto bought him permanently from Arsenal (May 2026)",
+      "sources": [
+       "Q34",
+       "Q35"
+      ]
+     },
+     {
+      "field": "contract_end",
+      "data_value": "2027 (FM26)",
+      "evidence_value": "Contract with Porto to 2030",
+      "sources": [
+       "Q35"
+      ]
+     },
+     {
+      "field": "fee_range_eur_m",
+      "data_value": "27-51",
+      "evidence_value": "Porto paid about 17m plus up to 5m add-ons; reported release clause 70m",
+      "sources": [
+       "Q34",
+       "Q35"
+      ]
+     }
+    ],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1381,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 1322,
+     "output_tokens_details": {
+      "thinking_tokens": 660
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Josko Gvardiol",
+    "position": "CB",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of player wanting Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on player's wish to stay."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal reports in evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1121,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 379,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Nico Williams",
+    "position": "W",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal news in evidence."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1144,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 365,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Mikel Oyarzabal",
+    "position": "W",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence items provided."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1147,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 362,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Francisco Trincao",
+    "position": "W",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of Sporting refusing any sale; only renewal and clause news."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report that Sporting is willing to sell or has listed him."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence on Sporting's finances or need for sales."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No report of the player wanting to join Real Madrid."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "Renewal news does not count as keen_stay by rule."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No other clubs' interest reported in the evidence."
+     },
+     "renewal_close": {
+      "value": 1,
+      "raw": 1,
+      "status": "ok",
+      "sources": [
+       "Q39",
+       "Q40"
+      ],
+      "rejected_sources": [],
+      "confidence": "high",
+      "note": "Official Sporting statement: renewed to 2030; A Bola reported the extension agreed earlier."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No deadline or timing constraint reported."
+     }
+    },
+    "fact_conflicts": [
+     {
+      "field": "release_clause",
+      "data_value": "52 EUR m (FM26)",
+      "evidence_value": "EUR 60m buyout clause kept after renewal",
+      "sources": [
+       "Q39",
+       "Q40"
+      ]
+     }
+    ],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1294,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 522,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "player": "Pote",
+    "position": "W",
+    "signals": {
+     "not_for_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence provided."
+     },
+     "open_to_sale": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence provided."
+     },
+     "fin_pressure": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence provided."
+     },
+     "keen_rm": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence provided."
+     },
+     "keen_stay": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence provided."
+     },
+     "rivals": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No evidence of other clubs' interest."
+     },
+     "renewal_close": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No renewal news provided."
+     },
+     "window_short": {
+      "value": 0,
+      "raw": null,
+      "status": "unknown",
+      "sources": [],
+      "rejected_sources": [],
+      "confidence": "low",
+      "note": "No timing constraint reported."
+     }
+    },
+    "fact_conflicts": [],
+    "injection_flags": [],
+    "warnings": [],
+    "parse_error": null,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 1138,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 358,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   }
+  ],
+  "diffs": [
+   {
+    "id": "D1",
+    "player": "Konrad Laimer",
+    "position": "RB",
+    "signal": "open_to_sale",
+    "ai": 0,
+    "hand": 1,
+    "status": "unknown",
+    "sources": [],
+    "confidence": "low",
+    "note": "Q21 shows Bayern would accept a free exit in 2027, which is not a report of willingness to sell now. Dossier mentions are not evidence items."
+   },
+   {
+    "id": "D2",
+    "player": "Konrad Laimer",
+    "position": "RB",
+    "signal": "rivals",
+    "ai": 0,
+    "hand": 2,
+    "status": "unknown",
+    "sources": [],
+    "confidence": "low",
+    "note": "Evidence items name no other clubs; Liverpool appears only in the dossier, not in the evidence items."
+   },
+   {
+    "id": "D3",
+    "player": "Konrad Laimer",
+    "position": "RB",
+    "signal": "renewal_close",
+    "ai": 0,
+    "hand": 1,
+    "status": "low_confidence",
+    "sources": [
+     "Q22"
+    ],
+    "confidence": "low",
+    "note": "Q22 reports Bayern and player close to an extension, but Q21 (stalled, wage demands) contradicts it. Regional press."
+   },
+   {
+    "id": "D4",
+    "player": "Ibrahima Konate",
+    "position": "CB",
+    "signal": "renewal_close",
+    "ai": 1,
+    "hand": 0,
+    "status": "ok",
+    "sources": [
+     "Q41",
+     "Q42"
+    ],
+    "confidence": "high",
+    "note": "Broad agreement reported April 2026; player said he is close to a new deal."
+   },
+   {
+    "id": "D5",
+    "player": "Nico Schlotterbeck",
+    "position": "CB",
+    "signal": "rivals",
+    "ai": 0,
+    "hand": 1,
+    "status": "low_confidence",
+    "sources": [],
+    "confidence": "low",
+    "note": "No other named club with concrete interest. The clause covers 'certain clubs', none named besides Real Madrid."
+   },
+   {
+    "id": "D6",
+    "player": "Nico Schlotterbeck",
+    "position": "CB",
+    "signal": "renewal_close",
+    "ai": 1,
+    "hand": 0,
+    "status": "ok",
+    "sources": [
+     "Q43"
+    ],
+    "confidence": "high",
+    "note": "Dortmund announced the early extension to 2031 on 10 April 2026."
+   },
+   {
+    "id": "D7",
+    "player": "Alessandro Bastoni",
+    "position": "CB",
+    "signal": "keen_stay",
+    "ai": 0,
+    "hand": 1,
+    "status": "low_confidence",
+    "sources": [
+     "Q28"
+    ],
+    "confidence": "low",
+    "note": "Aggregator citing Gazzetta reports the player is keen to stay at Inter despite criticism."
+   },
+   {
+    "id": "D8",
+    "player": "Alessandro Bastoni",
+    "position": "CB",
+    "signal": "rivals",
+    "ai": 0,
+    "hand": 1,
+    "status": "unknown",
+    "sources": [],
+    "confidence": "low",
+    "note": "No other clubs with concrete interest are named in the evidence."
+   },
+   {
+    "id": "D9",
+    "player": "William Saliba",
+    "position": "CB",
+    "signal": "renewal_close",
+    "ai": 1,
+    "hand": 0,
+    "status": "ok",
+    "sources": [
+     "Q29"
+    ],
+    "confidence": "high",
+    "note": "Renewed with Arsenal until 2030, reported 30 Sep 2025 by Sky Sports/PA."
+   },
+   {
+    "id": "D10",
+    "player": "Michael Olise",
+    "position": "W",
+    "signal": "not_for_sale",
+    "ai": 0,
+    "hand": 1,
+    "status": "unknown",
+    "sources": [],
+    "confidence": "low",
+    "note": "Dossier says Bayern call him not for sale, but no listed evidence item reports it, so it cannot be cited."
+   },
+   {
+    "id": "D11",
+    "player": "Yan Diomande",
+    "position": "W",
+    "signal": "rivals",
+    "ai": 0,
+    "hand": 2,
+    "status": "unknown",
+    "sources": [],
+    "confidence": "low",
+    "note": "No evidence names other clubs with concrete interest."
+   },
+   {
+    "id": "D12",
+    "player": "Jan Paul van Hecke",
+    "position": "CB",
+    "signal": "open_to_sale",
+    "ai": 1,
+    "hand": 0,
+    "status": "ok",
+    "sources": [
+     "Q37",
+     "Q38"
+    ],
+    "confidence": "medium",
+    "note": "Brighton reportedly set an asking price of about EUR 50m, and he is expected to leave this summer."
+   },
+   {
+    "id": "D13",
+    "player": "Jakub Kiwior",
+    "position": "CB",
+    "signal": "renewal_close",
+    "ai": 1,
+    "hand": 0,
+    "status": "ok",
+    "sources": [
+     "Q35"
+    ],
+    "confidence": "medium",
+    "note": "Just signed a four-year Porto deal to 2030 after the permanent move; not a classic renewal."
+   },
+   {
+    "id": "D14",
+    "player": "Francisco Trincao",
+    "position": "W",
+    "signal": "renewal_close",
+    "ai": 1,
+    "hand": 0,
+    "status": "ok",
+    "sources": [
+     "Q39",
+     "Q40"
+    ],
+    "confidence": "high",
+    "note": "Official Sporting statement: renewed to 2030; A Bola reported the extension agreed earlier."
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "C1",
+    "player": "Konrad Laimer",
+    "field": "contract_end",
+    "data_value": "2027 (mixed reports on extension)",
+    "evidence_value": "Q22 says an extension is close, which would push the contract end beyond 2027; Q21 says talks stalled",
+    "sources": [
+     "Q21",
+     "Q22"
+    ]
+   },
+   {
+    "id": "C2",
+    "player": "Jakub Kiwior",
+    "field": "club_at_cutoff",
+    "data_value": "Arsenal (FM26)",
+    "evidence_value": "Porto bought him permanently from Arsenal (May 2026)",
+    "sources": [
+     "Q34",
+     "Q35"
+    ]
+   },
+   {
+    "id": "C3",
+    "player": "Jakub Kiwior",
+    "field": "contract_end",
+    "data_value": "2027 (FM26)",
+    "evidence_value": "Contract with Porto to 2030",
+    "sources": [
+     "Q35"
+    ]
+   },
+   {
+    "id": "C4",
+    "player": "Jakub Kiwior",
+    "field": "fee_range_eur_m",
+    "data_value": "27-51",
+    "evidence_value": "Porto paid about 17m plus up to 5m add-ons; reported release clause 70m",
+    "sources": [
+     "Q34",
+     "Q35"
+    ]
+   },
+   {
+    "id": "C5",
+    "player": "Francisco Trincao",
+    "field": "release_clause",
+    "data_value": "52 EUR m (FM26)",
+    "evidence_value": "EUR 60m buyout clause kept after renewal",
+    "sources": [
+     "Q39",
+     "Q40"
+    ]
+   }
+  ],
+  "agreement": {
+   "not_for_sale": {
+    "compared": 23,
+    "equal": 22,
+    "unknown": 22
+   },
+   "open_to_sale": {
+    "compared": 23,
+    "equal": 21,
+    "unknown": 21
+   },
+   "fin_pressure": {
+    "compared": 23,
+    "equal": 23,
+    "unknown": 23
+   },
+   "keen_rm": {
+    "compared": 23,
+    "equal": 23,
+    "unknown": 23
+   },
+   "keen_stay": {
+    "compared": 23,
+    "equal": 22,
+    "unknown": 22
+   },
+   "rivals": {
+    "compared": 23,
+    "equal": 19,
+    "unknown": 23
+   },
+   "renewal_close": {
+    "compared": 23,
+    "equal": 17,
+    "unknown": 17
+   },
+   "window_short": {
+    "compared": 23,
+    "equal": 23,
+    "unknown": 22
+   }
+  },
+  "warnings": [],
+  "injections": [],
+  "base_case": {
+   "hand": [
+    "Jon Aramburu / Jakub Kiwior / Nico Paz (buy-back) (EV 4.69)",
+    "Jon Aramburu / Jan Paul van Hecke / Nico Paz (buy-back) (EV 4.67)",
+    "Jon Aramburu / Ibrahima Konate / Nico Paz (buy-back) (EV 4.6)"
+   ],
+   "all_ai": [
+    "Jon Aramburu / Jan Paul van Hecke / Nico Paz (buy-back) (EV 4.69)",
+    "Jon Aramburu / Jakub Kiwior / Nico Paz (buy-back) (EV 4.65)",
+    "Jon Aramburu / Ibrahima Konate / Nico Paz (buy-back) (EV 4.59)"
+   ]
+  }
+ },
+ "raw_calls": [
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1438,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 410,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on Manchester United refusing a sale.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report that United will sell or have listed him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on United's finances or need for sales.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of the player wanting a move to Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of the player wanting to stay at United.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs with concrete interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal news in the evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1396,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 406,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Benfica refusing a sale.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"A release clause exists, but no report that Benfica is willing to sell or has listed him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence about Benfica's finances.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of the player wanting Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No statement from the player about staying.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No other clubs are named in the evidence.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal news reported.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1611,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 449,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Tottenham refusing a sale.\"},\"open_to_sale\":{\"value\":1,\"sources\":[\"Q25\"],\"confidence\":\"low\",\"note\":\"Tottenham reported able to sell for under GBP25m given league position; single press item citing another outlet.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"League position mentioned, but no reported financial need for sales.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Only Madrid's reported hope for a deal; no player desire reported.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on the player's wish to stay.\"},\"rivals\":{\"value\":1,\"sources\":[\"Q47\"],\"confidence\":\"low\",\"note\":\"Barcelona bid reportedly planned, from a low-credibility tabloid-style site only.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal reports.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1509,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 458,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Q20 says sale only at clause, which is not a refusal; it is also a year old.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report that Real Sociedad is willing to sell or has listed him; only a clause-based condition.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on Real Sociedad's finances.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Q19 only lists him as a possible replacement; no report of the player's wishes.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No statement from the player about staying.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No other clubs with reported interest in the evidence.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Contract to 2030 is already in place; no new renewal reported in the evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1657,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 626,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of Bayern refusing a sale; Q21 only says a free exit in 2027 is acceptable.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Q21 shows Bayern would accept a free exit in 2027, which is not a report of willingness to sell now. Dossier mentions are not evidence items.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence that Bayern needs sales for financial reasons.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence item reports the player wanting to join Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No explicit report of the player wanting to stay; extension news is renewal_close only.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Evidence items name no other clubs; Liverpool appears only in the dossier, not in the evidence items.\"},\"renewal_close\":{\"value\":1,\"sources\":[\"Q22\"],\"confidence\":\"low\",\"note\":\"Q22 reports Bayern and player close to an extension, but Q21 (stalled, wage demands) contradicts it. Regional press.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[{\"field\":\"contract_end\",\"data_value\":\"2027 (mixed reports on extension)\",\"evidence_value\":\"Q22 says an extension is close, which would push the contract end beyond 2027; Q21 says talks stalled\",\"sources\":[\"Q21\",\"Q22\"]}],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1437,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 412,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of Villarreal refusing a sale.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Villarreal willing to sell or listing him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on Villarreal's finances.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Q23 is only a media list of options; no player desire reported.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No statement from the player about staying.\"},\"rivals\":{\"value\":0,\"sources\":[],\"confidence\":\"low\",\"note\":\"No other clubs with concrete interest appear in the evidence.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal news in the evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1620,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 470,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Liverpool refusing a sale; contract is expiring anyway.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence Liverpool is willing to sell or has listed him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of Liverpool needing sales for financial reasons.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Q07 reports Madrid interest, not the player's wish to join; low-credibility source.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Only renewal news; not used for keen_stay per rules.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No concrete interest from other clubs reported in the evidence.\"},\"renewal_close\":{\"value\":1,\"sources\":[\"Q41\",\"Q42\"],\"confidence\":\"high\",\"note\":\"Broad agreement reported April 2026; player said he is close to a new deal.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 508,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report that Dortmund refuses any sale; the clause suggests a sale is possible.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"The exit clause exists, but no report that Dortmund is willing to sell or has listed him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on Dortmund's finances or any need to sell.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Real Madrid can use the clause (Q45), but no report that the player wants the move.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"The extension is not evidence of wanting to stay. No direct statement from the player.\"},\"rivals\":{\"value\":0,\"sources\":[],\"confidence\":\"low\",\"note\":\"No other named club with concrete interest. The clause covers 'certain clubs', none named besides Real Madrid.\"},\"renewal_close\":{\"value\":1,\"sources\":[\"Q43\"],\"confidence\":\"high\",\"note\":\"Dortmund announced the early extension to 2031 on 10 April 2026.\"},\"window_short\":{\"value\":1,\"sources\":[\"Q46\"],\"confidence\":\"medium\",\"note\":\"Reported that any clause decision must come by July, giving a timing constraint.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1530,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 487,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Inter refusing a sale. An asking price of at least EUR70m is not a refusal.\"},\"open_to_sale\":{\"value\":1,\"sources\":[\"Q27\"],\"confidence\":\"low\",\"note\":\"Inter reportedly set a EUR70m minimum price, which implies willingness to negotiate. No explicit listing is reported.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence about Inter needing sales for financial reasons.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Q27 reports Madrid interest only. It does not say the player wants to move.\"},\"keen_stay\":{\"value\":1,\"sources\":[\"Q28\"],\"confidence\":\"low\",\"note\":\"Aggregator citing Gazzetta reports the player is keen to stay at Inter despite criticism.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No other clubs with concrete interest are named in the evidence.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal news reported.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1486,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 509,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":1,\"sources\":[\"Q30\"],\"confidence\":\"medium\",\"note\":\"TEAMtalk (TEAMtalk, 2025) reports Arsenal regard him as not for sale. Dated 2025, not 2026.\"},\"open_to_sale\":{\"value\":0,\"sources\":[\"Q30\"],\"confidence\":\"medium\",\"note\":\"Reported not-for-sale stance contradicts any willingness to sell; no listing reported.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence about Arsenal needing sales for financial reasons.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence the player wants to join Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Renewal alone does not set this signal; no explicit statement of wanting to stay.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' concrete interest.\"},\"renewal_close\":{\"value\":1,\"sources\":[\"Q29\"],\"confidence\":\"high\",\"note\":\"Renewed with Arsenal until 2030, reported 30 Sep 2025 by Sky Sports/PA.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1637,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 700,
+    "output_tokens_details": {
+     "thinking_tokens": 237
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Dossier says Bayern call him not for sale, but no listed evidence item reports it, so it cannot be cited.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence item reports Bayern willing to sell or listing the player.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence about Bayern's finances or any need to sell.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Items cover performances and positional need only; none reports the player wanting Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of the player's wishes about staying at Bayern.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence names other clubs with concrete interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of any renewal news.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported in the evidence.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1537,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 464,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of Leipzig refusing a sale. His own statement is not the club's position.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Leipzig willing to sell or listing him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence about Leipzig's finances or need for sales.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence the player wants to join Real Madrid.\"},\"keen_stay\":{\"value\":1,\"sources\":[\"Q13\"],\"confidence\":\"low\",\"note\":\"He says he has four years left and is a Leipzig player; this is weak, ambiguous evidence of wanting to stay.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence names other clubs with concrete interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal reported; contract to 2030 is already in the data.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1119,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 380,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of player wanting Real Madrid move.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on player's wish to stay.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal reports in evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No timing constraints reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1122,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 357,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1141,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 357,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1328,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 537,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":0,\"sources\":[\"Q37\"],\"confidence\":\"low\",\"note\":\"Brighton reportedly asked about EUR 50m, implying a price rather than a refusal. Weak, dated 2025-08.\"},\"open_to_sale\":{\"value\":1,\"sources\":[\"Q37\",\"Q38\"],\"confidence\":\"medium\",\"note\":\"Brighton reportedly set an asking price of about EUR 50m, and he is expected to leave this summer.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of Brighton needing sales for financial reasons.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"He wants a top club and Champions League football, but Real Madrid is not named.\"},\"keen_stay\":{\"value\":0,\"sources\":[\"Q37\"],\"confidence\":\"medium\",\"note\":\"He refused to negotiate an extension and wants a top club, which suggests he does not want to stay.\"},\"rivals\":{\"value\":1,\"sources\":[\"Q38\"],\"confidence\":\"low\",\"note\":\"Newcastle are named among several interested clubs, but only one is identified. Source date is approximate.\"},\"renewal_close\":{\"value\":0,\"sources\":[\"Q37\"],\"confidence\":\"medium\",\"note\":\"He refused to negotiate an extension, and Q38 says he is expected to leave, so no renewal is close.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No reported deadline or timing constraint.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1146,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 379,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of player wanting Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on player's wish to stay.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal reports in evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1381,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1322,
+    "output_tokens_details": {
+     "thinking_tokens": 660
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No Porto statement refusing a sale; only a low-credibility fan-site expectation (Q36).\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Porto being willing to sell or listing him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on Porto's finances.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of the player wanting Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Only a fan-site expectation he stays; no player statement. Contract news is not counted here.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No concrete rival interest reported either way.\"},\"renewal_close\":{\"value\":1,\"sources\":[\"Q35\"],\"confidence\":\"medium\",\"note\":\"Just signed a four-year Porto deal to 2030 after the permanent move; not a classic renewal.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[{\"field\":\"club_at_cutoff\",\"data_value\":\"Arsenal (FM26)\",\"evidence_value\":\"Porto bought him permanently from Arsenal (May 2026)\",\"sources\":[\"Q34\",\"Q35\"]},{\"field\":\"contract_end\",\"data_value\":\"2027 (FM26)\",\"evidence_value\":\"Contract with Porto to 2030\",\"sources\":[\"Q35\"]},{\"field\":\"fee_range_eur_m\",\"data_value\":\"27-51\",\"evidence_value\":\"Porto paid about 17m plus up to 5m add-ons; reported release clause 70m\",\"sources\":[\"Q34\",\"Q35\"]}],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1121,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 379,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of player wanting Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on player's wish to stay.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal reports in evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1144,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 365,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal news in evidence.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1147,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 362,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence items provided.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1294,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 522,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of Sporting refusing any sale; only renewal and clause news.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report that Sporting is willing to sell or has listed him.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence on Sporting's finances or need for sales.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No report of the player wanting to join Real Madrid.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"Renewal news does not count as keen_stay by rule.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No other clubs' interest reported in the evidence.\"},\"renewal_close\":{\"value\":1,\"sources\":[\"Q39\",\"Q40\"],\"confidence\":\"high\",\"note\":\"Official Sporting statement: renewed to 2030; A Bola reported the extension agreed earlier.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No deadline or timing constraint reported.\"}},\"fact_conflicts\":[{\"field\":\"release_clause\",\"data_value\":\"52 EUR m (FM26)\",\"evidence_value\":\"EUR 60m buyout clause kept after renewal\",\"sources\":[\"Q39\",\"Q40\"]}],\"injection_flags\":[]}"
+  },
+  {
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1138,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 358,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "text": "{\"signals\":{\"not_for_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence provided.\"},\"open_to_sale\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence provided.\"},\"fin_pressure\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence provided.\"},\"keen_rm\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence provided.\"},\"keen_stay\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence provided.\"},\"rivals\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No evidence of other clubs' interest.\"},\"renewal_close\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No renewal news provided.\"},\"window_short\":{\"value\":\"unknown\",\"sources\":[],\"confidence\":\"low\",\"note\":\"No timing constraint reported.\"}},\"fact_conflicts\":[],\"injection_flags\":[]}"
+  }
+ ]
+}

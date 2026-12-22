@@ -1,0 +1,27 @@
+player,pos,age_1Jul2026,contract_end_at_cutoff,minutes_2025_26_all_comps,minutes_share,availability_factor_2026_27,departure_probability
+Courtois,GK,34,2027,4005,0.795,1,0
+Lunin,GK,27,2030,1035,0.205,1,0
+Carvajal,RB,34,2026,1090,0.216,1,1
+Alexander-Arnold,RB,27,2031,1790,0.355,1,0
+Militao,CB,28,2028,1528,0.303,1,0
+Rudiger,CB,33,2026,2188,0.434,1,0.5
+Alaba,CB,34,2026,581,0.115,1,1
+Huijsen,CB,21,2030,3032,0.602,1,0
+Asencio,CB,23,2031,2511,0.498,1,0
+Mendy,LB,31,2028,454,0.09,0.6,0
+Carreras,LB,23,2031,3398,0.674,1,0
+Fran Garcia,LB,26,2027,1354,0.269,1,0
+Valverde,CM,28,2029,4148,0.823,1,0
+Tchouameni,CM,26,2028,3932,0.78,1,0
+Camavinga,CM,23,2029,2200,0.437,1,0
+Ceballos,CM,29,2027,830,0.165,1,0.5
+Bellingham,CM,23,2029,2720,0.54,1,0
+Guler,CM,21,2029,3232,0.641,1,0
+Thiago Pitarch,CM,18,2027,810,0.161,1,0
+Vinicius,W,26,2027,4235,0.84,1,0
+Rodrygo,W,25,2028,1115,0.221,0.5,0
+Brahim,W,26,2027,1673,0.332,1,0
+Mastantuono,W,18,2031,1483,0.294,1,0
+Mbappe,CF,27,2029,3616,0.717,1,0
+Gonzalo,CF,22,2030,1482,0.294,1,0
+Endrick,CF,20,2030,100,0.02,1,0

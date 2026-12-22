@@ -1,0 +1,39 @@
+kind;player;position;age_1Jul2026;fm26_composite;avail_v10_minutes;avail_injury_3s;age_adj;Q_v10;Q_v11
+inc;Trent Alexander-Arnold;RB;27;68.3;0.355;0.708;-0.41;58.5;68.6
+inc;Dani Carvajal;RB;34;72.5;0.216;0.573;-2.88;57.2;65.1
+inc;Antonio Rudiger;CB;33;75.4;0.434;0.804;-2.46;65.8;74.4
+inc;Eder Militao;CB;28;73.5;0.303;0.32;-0.74;60.5;60.3
+inc;Dean Huijsen;CB;21;68.1;0.602;0.92;1.66;65.7;76.9
+inc;Raul Asencio;CB;23;69.2;0.498;0.948;0.97;63.4;77.9
+inc;David Alaba;CB;34;67.3;0.115;0.502;-2.8;50.6;59.4
+inc;Vinicius Junior;W;26;77.1;0.84;0.875;-0.86;79.2;79.4
+inc;Rodrygo;W;25;75.7;0.221;0.819;-0.37;59.6;77.2
+inc;Brahim Diaz;W;26;72.1;0.332;0.943;-0.86;60.4;77.9
+inc;Franco Mastantuono;W;18;68.9;0.294;0.895;3.05;57.1;78.1
+inc;Arda Guler;W;21;73.6;0.641;0.811;1.58;70.8;77.4
+opt;Diogo Dalot;RB;27;66.2;;0.952;-0.41;69.6;74.5
+opt;Amar Dedic;RB;23;62.9;;0.863;1.0;62.8;70.9
+opt;Pedro Porro;RB;26;64.6;;0.941;-0.06;70.3;73.4
+opt;Jon Aramburu;RB;23;72.5;;1.0;1.0;74.5;81.7
+opt;Konrad Laimer;RB;29;73.7;;0.939;-1.12;71.5;78.6
+opt;Santiago Mourino;RB;24;67.1;;0.92;0.65;66.8;75.2
+opt;Jesus Fortea / David Jimenez;RB;19;61.7;;1.0;2.41;43.2;75.6
+opt;Ibrahima Konate;CB;27;75.4;;0.911;-0.4;77.7;79.7
+opt;Nico Schlotterbeck;CB;26;75.8;;0.863;-0.06;76.4;78.9
+opt;Alessandro Bastoni;CB;27;75.8;;0.938;-0.4;72.9;80.8
+opt;William Saliba;CB;25;80.8;;0.919;0.29;79.1;84.4
+opt;Antonio Rudiger (1-year extension);CB;33;75.4;;0.804;-1.11;65.8;75.8
+opt;Michael Olise;W;24;83.6;;0.933;0.11;82.8;86.6
+opt;Yan Diomande;W;19;67.9;;0.98;2.56;71.3;79.5
+opt;Nico Paz (buy-back);W;21;75.4;;0.984;1.58;77.7;83.9
+opt;Reece James;RB;27;74.6;0.502;0.576;-0.41;67.3;69.1
+opt;Achraf Hakimi;RB;28;74.6;0.529;0.912;-0.76;68.1;78.8
+opt;Jules Kounde;RB;28;71.3;0.688;0.896;-0.76;70.5;76.0
+opt;Jan Paul van Hecke;CB;26;76.2;0.881;0.913;-0.06;79.8;80.7
+opt;Dani Vivian;CB;27;71.5;0.743;0.924;-0.4;72.3;77.4
+opt;Jakub Kiwior;CB;26;71.9;0.684;0.985;-0.06;70.8;79.8
+opt;Josko Gvardiol;CB;24;74.2;0.345;0.81;0.63;62.3;76.9
+opt;Nico Williams;W;24;73.9;0.446;0.749;0.11;65.1;74.3
+opt;Mikel Oyarzabal;W;29;71.8;0.77;0.945;-2.33;73.4;76.3
+opt;Francisco Trincao;W;26;77.1;0.918;0.993;-0.86;81.5;82.9
+opt;Pote;W;28;74.3;0.605;0.707;-1.84;70.2;71.4

@@ -1,0 +1,1826 @@
+{
+ "version": "signals_approved_v1",
+ "rules": "model_rules_v1.2_signals.md",
+ "decision": "accept",
+ "approver": "The author",
+ "at": "2026-12-17T22:58:34.242Z",
+ "meta": {
+  "model": "claude-sonnet-5-5",
+  "execution_id": 50,
+  "note": "Form approval 17 Dec 23:34 (accept all) amended by the author: reject D9 and D13, accept C2-C5. Same Stage A reading, no new AI call.",
+  "form_approval_at": "2026-12-17T22:34:32.099Z"
+ },
+ "rejected_diffs": [
+  "D9",
+  "D13"
+ ],
+ "unmatched_rejects": [],
+ "accepted_fact_conflicts": [
+  "C2",
+  "C3",
+  "C4",
+  "C5"
+ ],
+ "unmatched_fact_ids": [],
+ "fact_conflicts": [
+  {
+   "id": "C1",
+   "player": "Konrad Laimer",
+   "field": "contract_end",
+   "data_value": "2027 (mixed reports on extension)",
+   "evidence_value": "Q22 says an extension is close, which would push the contract end beyond 2027; Q21 says talks stalled",
+   "sources": [
+    "Q21",
+    "Q22"
+   ]
+  },
+  {
+   "id": "C2",
+   "player": "Jakub Kiwior",
+   "field": "club_at_cutoff",
+   "data_value": "Arsenal (FM26)",
+   "evidence_value": "Porto bought him permanently from Arsenal (May 2026)",
+   "sources": [
+    "Q34",
+    "Q35"
+   ]
+  },
+  {
+   "id": "C3",
+   "player": "Jakub Kiwior",
+   "field": "contract_end",
+   "data_value": "2027 (FM26)",
+   "evidence_value": "Contract with Porto to 2030",
+   "sources": [
+    "Q35"
+   ]
+  },
+  {
+   "id": "C4",
+   "player": "Jakub Kiwior",
+   "field": "fee_range_eur_m",
+   "data_value": "27-51",
+   "evidence_value": "Porto paid about 17m plus up to 5m add-ons; reported release clause 70m",
+   "sources": [
+    "Q34",
+    "Q35"
+   ]
+  },
+  {
+   "id": "C5",
+   "player": "Francisco Trincao",
+   "field": "release_clause",
+   "data_value": "52 EUR m (FM26)",
+   "evidence_value": "EUR 60m buyout clause kept after renewal",
+   "sources": [
+    "Q39",
+    "Q40"
+   ]
+  }
+ ],
+ "signals": {
+  "Diogo Dalot": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Amar Dedic": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Pedro Porro": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q25"
+    ],
+    "status": "low_confidence"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q47"
+    ],
+    "status": "low_confidence"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Jon Aramburu": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Konrad Laimer": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 1,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D1",
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 2,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D2",
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 1,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D3",
+    "sources": [
+     "Q22"
+    ],
+    "status": "low_confidence"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Santiago Mourino": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "low_confidence"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Ibrahima Konate": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 1,
+    "approved": 1,
+    "from": "AI",
+    "diff_id": "D4",
+    "sources": [
+     "Q41",
+     "Q42"
+    ],
+    "status": "ok"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Nico Schlotterbeck": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 1,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D5",
+    "sources": [],
+    "status": "low_confidence"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 1,
+    "approved": 1,
+    "from": "AI",
+    "diff_id": "D6",
+    "sources": [
+     "Q43"
+    ],
+    "status": "ok"
+   },
+   "window_short": {
+    "hand": 1,
+    "ai": 1,
+    "approved": 1,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q46"
+    ],
+    "status": "ok"
+   }
+  },
+  "Alessandro Bastoni": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q27"
+    ],
+    "status": "low_confidence"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 1,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D7",
+    "sources": [
+     "Q28"
+    ],
+    "status": "low_confidence"
+   },
+   "rivals": {
+    "hand": 1,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D8",
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "William Saliba": {
+   "not_for_sale": {
+    "hand": 1,
+    "ai": 1,
+    "approved": 1,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q30"
+    ],
+    "status": "ok"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q30"
+    ],
+    "status": "ok"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 1,
+    "approved": 0,
+    "from": "hand-coded",
+    "diff_id": "D9",
+    "sources": [
+     "Q29"
+    ],
+    "status": "ok"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Michael Olise": {
+   "not_for_sale": {
+    "hand": 1,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D10",
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Yan Diomande": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q13"
+    ],
+    "status": "low_confidence"
+   },
+   "rivals": {
+    "hand": 2,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI",
+    "diff_id": "D11",
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Reece James": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Achraf Hakimi": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Jules Kounde": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Jan Paul van Hecke": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q37"
+    ],
+    "status": "low_confidence"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 1,
+    "approved": 1,
+    "from": "AI",
+    "diff_id": "D12",
+    "sources": [
+     "Q37",
+     "Q38"
+    ],
+    "status": "ok"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q37"
+    ],
+    "status": "ok"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q38"
+    ],
+    "status": "low_confidence"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [
+     "Q37"
+    ],
+    "status": "ok"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Dani Vivian": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Jakub Kiwior": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 1,
+    "approved": 0,
+    "from": "hand-coded",
+    "diff_id": "D13",
+    "sources": [
+     "Q35"
+    ],
+    "status": "ok"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Josko Gvardiol": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Nico Williams": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Mikel Oyarzabal": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Francisco Trincao": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 1,
+    "approved": 1,
+    "from": "AI",
+    "diff_id": "D14",
+    "sources": [
+     "Q39",
+     "Q40"
+    ],
+    "status": "ok"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  },
+  "Pote": {
+   "not_for_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "open_to_sale": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "fin_pressure": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_rm": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "keen_stay": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "rivals": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "renewal_close": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   },
+   "window_short": {
+    "hand": 0,
+    "ai": 0,
+    "approved": 0,
+    "from": "AI = hand-coded",
+    "diff_id": null,
+    "sources": [],
+    "status": "unknown"
+   }
+  }
+ }
+}

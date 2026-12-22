@@ -1,0 +1,60 @@
+{
+ "version": "model-v1.0-2026-12-16",
+ "frozen": "2026-12-16",
+ "note": "Round, generic values set before any backtest scoring; sensitivity grid lambda {0.025,0.05,0.1} x mu {0,0.02,0.04} reported",
+ "weights": {
+  "need": {
+   "gap": 0.4,
+   "dep": 0.3,
+   "contract": 0.15,
+   "age": 0.15,
+   "depth": 1.5,
+   "gkDepth": 1,
+   "teamMinutes": 5040
+  },
+  "slots": {
+   "GK": 1,
+   "RB": 1,
+   "CB": 2,
+   "LB": 1,
+   "CM": 3,
+   "W": 2,
+   "CF": 1
+  },
+  "quality": {
+   "w_comp": 0.7,
+   "w_avail": 30,
+   "injuryFactor": 0.3
+  },
+  "contractYears": 5,
+  "horizonYears": 3,
+  "resaleFactor": [
+   [
+    24,
+    1
+   ],
+   [
+    27,
+    0.7
+   ],
+   [
+    29,
+    0.4
+   ],
+   [
+    99,
+    0.1
+   ]
+  ],
+  "lambda": 0.05,
+  "mu": 0.02,
+  "budget": 225,
+  "laligaHeadroom": 141,
+  "judgeTolerance": 0.05,
+  "positions": [
+   "RB",
+   "CB",
+   "W"
+  ]
+ }
+}

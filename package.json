@@ -1,0 +1,20 @@
+{
+  "name": "transfer-decision-ai",
+  "version": "2.4.0",
+  "private": true,
+  "description": "AI workflow for football transfer decisions: Claude reads the evidence, code calculates, a person approves",
+  "author": "Stephan Danler",
+  "license": "MIT",
+  "homepage": "https://stephandanler.github.io/transfer-decision-ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stephandanler/transfer-decision-ai.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node workflow/model/run_tests.js",
+    "build": "node workflow/build/build_workflow.js && node workflow/build/build_eval.js && node page/build_page.js"
+  }
+}
