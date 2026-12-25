@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real Madrid transfer decision, summer 2026 | AI workflow backtest</title>
-<meta name="description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves.">
+<meta name="description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves. Master’s assignment at WHU.">
 <meta name="author" content="Stephan Danler">
 <link rel="canonical" href="https://stephandanler.github.io/transfer-decision-ai/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://stephandanler.github.io/transfer-decision-ai/">
-<meta property="og:title" content="Real Madrid transfer decision, summer 2026"><meta property="og:description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves.">
+<meta property="og:title" content="Real Madrid transfer decision, summer 2026"><meta property="og:description" content="Which players should Real Madrid have signed in summer 2026? An interactive backtest: AI reads the evidence, code calculates, a person approves. Master’s assignment at WHU.">
 <meta property="og:image" content="https://stephandanler.github.io/transfer-decision-ai/img/social_preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111214'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9a227'/%3E%3C/svg%3E">
@@ -137,7 +137,7 @@ ul.clean{padding-left:18px;margin:0}ul.clean li{margin:7px 0}
 footer{padding-bottom:40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
 footer img{height:30px;width:auto}
-@media(max-width:600px){.word small{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){.word small{font-size:11px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .qrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 6px}.qrow > .small{font-weight:600;color:var(--ink)}
 .chip.pri{background:var(--goldf);color:#111214;border-color:var(--goldf);font-weight:600}
 dialog#caseDlg{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
@@ -163,7 +163,7 @@ dialog#caseDlg::backdrop{background:rgba(10,11,14,.55);backdrop-filter:blur(3px)
 </head>
 <body>
 <header class="top" id="hdr">
-  <a class="word" href="#top"><span><b>Summer window 2026</b><small>Real Madrid transfer decision · backtest at 1 June 2026</small></span></a>
+  <a class="word" href="#top"><span><b>Summer window 2026</b><small>Real Madrid backtest at 1 June 2026 · Master’s assignment at WHU</small></span></a>
   <details class="menu" id="menu"><summary aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/></g></svg></summary>
     <nav aria-label="Sections"><a href="#top">The decision<span>Lineup and the three signings</span></a><a href="#board-summary">At a glance<span>Spend, wages, cost limit, registration</span></a><a href="#squad">The squad<span>Starting XI, bench and the 25 registration places</span></a><a href="#moves">The moves<span>Why each player, and the alternatives</span></a><a href="#trust">Why it holds<span>AI reading, robustness, tests, limits</span></a><a href="https://github.com/stephandanler/transfer-decision-ai">Code and report<span>GitHub repository</span></a></nav></details>
 </header>
@@ -222,7 +222,7 @@ dialog#caseDlg::backdrop{background:rgba(10,11,14,.55);backdrop-filter:blur(3px)
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
-  <p class="small" style="margin:0">Built by <a href="https://github.com/stephandanler">Stephan Danler</a>, WHU Otto Beisheim School of Management, December 2026. <a href="https://github.com/stephandanler/transfer-decision-ai">Code, report and evaluation on GitHub</a>. An independent student project, not affiliated with or endorsed by Real Madrid or any other club. Data dated on or before 1 June 2026; game ratings are proxies, not facts. <span id="build"></span></p>
+  <p class="small" style="margin:0">Built by <a href="https://github.com/stephandanler">Stephan Danler</a> as the individual final assignment for the course Gen AI for Business, MSc in Management at WHU Otto Beisheim School of Management, December 2026. <a href="https://github.com/stephandanler/transfer-decision-ai">Code, report and evaluation on GitHub</a>. A student assignment, not commissioned by, affiliated with or endorsed by Real Madrid or any other club. Data dated on or before 1 June 2026; game ratings are proxies, not facts. <span id="build"></span></p>
 </div></footer>
 <dialog id="caseDlg" aria-labelledby="caseH">
   <form method="dialog" class="dlg">

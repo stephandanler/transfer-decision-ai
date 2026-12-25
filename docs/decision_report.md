@@ -1,6 +1,6 @@
 # Decision report: Real Madrid summer 2026 transfer window
 
-Stephan Danler, WHU Otto Beisheim School of Management, December 2026
+Stephan Danler, December 2026. Individual final assignment for the course Gen AI for Business, MSc in Management, WHU Otto Beisheim School of Management
 
 Backtest with a research cutoff of 1 June 2026. [Interactive version](https://stephandanler.github.io/transfer-decision-ai/) · [Appendix](appendix.md) · [PDF](decision_report.pdf)
 

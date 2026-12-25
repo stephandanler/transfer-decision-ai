@@ -2,6 +2,8 @@
 
 **Which players should Real Madrid have signed in summer 2026? An LLM workflow that reads the evidence, a deterministic model that does the numbers, and a person who approves the evidence and the shortlist. Built in n8n with Claude and evaluated on 24 pre-registered test cases.**
 
+**Context:** individual final assignment for the course *Gen AI for Business*, part of my MSc in Management at [WHU Otto Beisheim School of Management](https://www.whu.edu) (December 2026).
+
 [![Tests](https://github.com/stephandanler/transfer-decision-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/stephandanler/transfer-decision-ai/actions/workflows/tests.yml)
 [![Live demo](https://img.shields.io/badge/live_demo-open-c9a227)](https://stephandanler.github.io/transfer-decision-ai/)
 [![Report](https://img.shields.io/badge/report-PDF-111214)](docs/decision_report.pdf)
@@ -86,8 +88,8 @@ To run the workflows, import the files in `workflow/n8n/` into n8n and add your 
 
 ## About
 
-Built by [Stephan Danler](https://github.com/stephandanler), MSc in Management at WHU Otto Beisheim School of Management, as an individual project for the course Gen AI for Business (December 2026).
+Built by [Stephan Danler](https://github.com/stephandanler), MSc in Management at WHU Otto Beisheim School of Management, as the individual final assignment for the course Gen AI for Business (December 2026).
 
 I set the question, the rules and the evaluation design, approved or rejected the AI signals and own the recommendation. Claude was my research and coding assistant and wrote most of the code and tests under my direction.
 
-Independent student project, not affiliated with or endorsed by Real Madrid C.F., LaLiga, UEFA or any player. Code under [MIT](LICENSE); text, figures and derived data under [CC BY 4.0](LICENSE-CONTENT.md).
+Student assignment, not commissioned by, affiliated with or endorsed by Real Madrid C.F., LaLiga, UEFA or any player. Code under [MIT](LICENSE); text, figures and derived data under [CC BY 4.0](LICENSE-CONTENT.md).
